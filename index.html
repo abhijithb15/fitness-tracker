@@ -38,7 +38,7 @@ section.tab { display: none; } section.tab.on { display: block; animation: fade 
 @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* hero: photo with the weight journey and streak on it */
-.hero { position: relative; height: calc(498px + var(--safe-t)); overflow: hidden; background: radial-gradient(120% 55% at 50% 25%, #8A4A1C 0%, #2A1A16 50%, var(--bg) 85%); }
+.hero { position: relative; height: calc(528px + var(--safe-t)); overflow: hidden; background: radial-gradient(120% 55% at 50% 25%, #8A4A1C 0%, #2A1A16 50%, var(--bg) 85%); }
 .hero .ph { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: calc(340px + var(--safe-t)); object-fit: cover; object-position: 42% 40%; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
 .hero .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,15,22,.65) 0%, rgba(11,15,22,.1) 22%, rgba(11,15,22,0) 40%); }
 .hello { position: absolute; left: 18px; right: 18px; top: calc(var(--safe-t) + 22px); }
@@ -46,7 +46,7 @@ section.tab { display: none; } section.tab.on { display: block; animation: fade 
 .hello h1 { margin: 2px 0 0; font: 800 32px/1.05 var(--txt); letter-spacing: -.7px; text-shadow: 0 4px 24px rgba(0,0,0,.45); }
 .hero .streak .days i.d { width: 24px; height: 24px; } .hero .streak .flame { width: 42px; height: 42px; } .hero .streak b { font-size: 20px; }
 .credit { position: absolute; right: 12px; top: calc(var(--safe-t) + 8px); font-size: 9px; color: rgba(255,255,255,.4); }
-.wj { position: absolute; left: 14px; right: 14px; top: calc(var(--safe-t) + 262px); padding: 14px 16px 12px; border-radius: 20px; background: rgba(11,15,22,.42); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.12); }
+.wj { position: absolute; left: 14px; right: 14px; top: calc(var(--safe-t) + 228px); padding: 14px 16px 12px; border-radius: 20px; background: rgba(11,15,22,.42); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.12); }
 .wv { display: grid; grid-template-columns: 1fr 1.3fr 1fr; align-items: end; }
 .wv label { display: block; font-size: 11px; color: rgba(245,247,251,.65); }
 .wv b { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -57,8 +57,17 @@ section.tab { display: none; } section.tab.on { display: block; animation: fade 
 .wf { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 4px; background: linear-gradient(90deg, #FF7A1A, #FFC56A); box-shadow: 0 0 12px rgba(255,154,31,.7); transition: width 1.8s cubic-bezier(.2,.8,.2,1); }
 .wd { position: absolute; top: 50%; left: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #fff; border: 4px solid #FF9A1F; box-shadow: 0 0 14px rgba(255,154,31,.9); transition: left 1.8s cubic-bezier(.2,.8,.2,1); animation: ring 1.8s ease-out infinite; }
 .wflag { position: absolute; right: -6px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 10px rgba(74,222,128,.8); }
-.wpc { margin-top: 9px; text-align: center; font-size: 12px; color: rgba(245,247,251,.75); } .wpc b { color: #FFB547; }
-.hero .streak { position: absolute; left: 14px; right: 14px; bottom: 12px; margin: 0; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 20px; background: rgba(24,29,40,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.1); }
+.wst { display: flex; justify-content: space-between; align-items: center; margin: -2px 0 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.wst .sf { display: flex; align-items: center; gap: 6px; font-size: 13px; color: rgba(245,247,251,.8); } .wst .sf i { width: 20px; height: 20px; color: var(--or); filter: drop-shadow(0 0 6px rgba(255,154,31,.7)); } .wst .sf b { color: var(--tx); font-size: 15px; }
+.dots { display: flex; gap: 5px; } .dots i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 9.5px; font-weight: 600; color: var(--t2); border: 1.5px solid rgba(255,255,255,.22); }
+.dots i.on { background: var(--or-g); border-color: transparent; color: #1A1206; box-shadow: 0 0 8px rgba(255,154,31,.45); } .dots i.td { border-color: var(--or); color: var(--or); }
+.wbmi { position: absolute; top: 50%; width: 3px; height: 16px; margin: -8px 0 0 -1.5px; background: #fff; border-radius: 2px; opacity: .85; }
+.wbmi em { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 9.5px; line-height: 1.15; color: rgba(245,247,251,.7); text-align: center; white-space: nowrap; } .wbmi em b { color: var(--tx); font-size: 10.5px; }
+.wbf { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+.wbf span { font-size: 11.5px; color: rgba(245,247,251,.7); background: rgba(255,255,255,.08); padding: 4px 10px; border-radius: 10px; } .wbf b { color: var(--tx); }
+.wj .tick { margin-top: 10px; height: 38px; }
+.wpc { margin-top: 30px; text-align: center; font-size: 12px; color: rgba(245,247,251,.75); } .wpc b { color: #FFB547; }
+.hero .streak-old { position: absolute; left: 14px; right: 14px; bottom: 12px; margin: 0; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 20px; background: rgba(24,29,40,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.1); }
 
 /* animated hero */
 .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -309,17 +318,16 @@ nav.tabs button[aria-selected=true] { color: var(--or); font-weight: 600; } nav.
         <h1>Stay Consistent</h1>
       </div>
       <div class="wj" id="wj">
+        <div class="wst"><span class="sf"><i data-i="flame"></i><b id="s-num">0 days</b> streak</span><span class="dots" id="days"></span></div>
         <div class="wv">
           <div><label>Start</label><b id="wj-s">76.0</b></div>
           <div class="now"><label>Now</label><b id="wj-n">76.00</b><span class="chg2" id="wj-d"></span></div>
           <div class="tg"><label>Target</label><b id="wj-t">70.5</b></div>
         </div>
-        <div class="wtr"><div class="wf" id="wj-f"></div><i class="wd" id="wj-dot"></i><i class="wflag"></i></div>
+        <div class="wtr"><div class="wf" id="wj-f"></div><i class="wbmi" id="wj-bmi"><em>Normal BMI<br><b id="wj-bmik"></b></em></i><i class="wd" id="wj-dot"></i><i class="wflag"></i></div>
         <div class="wpc" id="wj-p"></div>
-      </div>
-      <div class="streak">
-        <div class="fl"><span class="flame"><i data-i="flame"></i></span><div><label>Current streak</label><b id="s-num">0 days</b><small id="s-best"></small></div></div>
-        <div class="days" id="days"></div>
+        <div class="wbf" id="b3"></div>
+        <div class="tick" id="tick"><div class="tk" id="tk"></div></div>
       </div>
       <a class="credit" href="https://unsplash.com/photos/HJ7QJ9VSyy4" target="_blank" rel="noopener">Photo: Burak Başgöze / Unsplash</a>
     </div>
@@ -327,12 +335,6 @@ nav.tabs button[aria-selected=true] { color: var(--or); font-weight: 600; } nav.
     <div class="pad">
       <div class="status" id="status"></div>
       <div class="card connect" id="keybox"><b>Connect your sheet</b><div class="sub">Open the app link from Claude, or paste the key here.</div><input id="keyin" placeholder="Key" autocomplete="off"><button class="btn" id="keysave">Connect</button></div>
-
-      <div class="card bodyc">
-        <div class="hd"><b>Body</b><span id="bd-date"></span></div>
-        <div class="b3" id="b3"></div>
-        <div class="tick" id="tick"><div class="tk" id="tk"></div></div>
-      </div>
 
       <div class="card jc">
         <div class="hd"><b>Your journey</b><span id="hj-day"></span></div>
@@ -687,12 +689,13 @@ function render(d) {
     $('wj-s').textContent = START_KG.toFixed(1); $('wj-t').textContent = GOALW.toFixed(1);
     const lostW = START_KG - lastW;
     $('wj-d').textContent = lostW > 0.005 ? `−${lostW.toFixed(2)} kg` : '';
+    m.wj.bmiFrac = Math.max(0, Math.min(1, (START_KG - BMI_KG) / (START_KG - GOALW))); $('wj-bmik').textContent = BMI_KG.toFixed(1) + ' kg';
+    $('wj-bmi').style.left = (m.wj.bmiFrac * 100).toFixed(1) + '%';
     $('wj-p').innerHTML = `<b>${Math.round(m.wj.frac * 100)}%</b> of the way · ${(lastW - GOALW).toFixed(2)} kg to go`; }
 
   // Streak
-  $('s-num').textContent = `${st || 0} ${st === 1 ? 'Day' : 'Days'}`;
-  $('s-best').textContent = st && st >= m.best ? 'Best ever' : m.best ? `Best ${m.best}` : '';
-  $('days').innerHTML = wk.map((w) => `<div><span>${w.l[0]}</span><i class="d ${w.v > 0 ? 'on' : w.t ? 'td' : ''}">${w.v > 0 ? TICK : ''}</i></div>`).join('');
+  $('s-num').textContent = `${st || 0}-day`;
+  $('days').innerHTML = wk.map((w) => `<i class="${w.v > 0 ? 'on' : w.t ? 'td' : ''}" title="${w.l}">${w.l[0]}</i>`).join('');
 
   // Activity ring and today's numbers
   m.fr = [t.kcal / GOAL_CAL, t.km / tgt, t.steps / GOAL_STEPS];
@@ -748,15 +751,13 @@ function render(d) {
     R.forEach((p) => { if (p[0] >= cur[0]) return; const dd = Math.abs(p[0] - tgt) / 864e5; if (dd <= tol && (!best || dd < best.d)) best = { p, d: dd }; }); return best && best.p; };
   const dl = (a, b, dg) => { if (b == null) return '<span class="na">—</span>'; const v = a - b; if (Math.abs(v) < Math.pow(10, -dg) / 2) return '<span class="na">0</span>'; return `<span class="${v < 0 ? 'dn' : 'upc'}">${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(dg)}</span>`; };
   if (cur) { const w = cur[1], yv = near(1, 1.5);
-    $('bd-date').textContent = `Weighed ${cur[0].getDate()} ${MON[cur[0].getMonth()]}`;
-    $('b3').innerHTML = [[LI.scale, `${w.toFixed(2)}<small>kg</small>`], [LI.gauge, bmiOf(w).toFixed(1)], [LI.zap, `${fatOf(w).toFixed(1)}<small>%</small>`]]
-      .map(([ic, v], i) => `<div><label><i>${svgI(ic)}</i>${['Weight', 'BMI', 'Body fat'][i]}</label><b>${v}</b></div>`).join('');
+    $('b3').innerHTML = `<span>BMI <b>${bmiOf(w).toFixed(1)}</b></span><span>Body fat <b>${fatOf(w).toFixed(1)}%</b> <span style="padding:0;background:none">est.</span></span>`;
     const P = [['Yesterday', near(1, 1.5)], ['1 week', near(7, 2)], ['2 weeks', near(14, 2)], ['3 weeks', near(21, 2)], ['4 weeks', near(28, 3)], ['1 month', near(30, 4)], ['2 months', near(61, 6)], ['4 months', near(122, 10)], ['6 months', near(183, 12)], ['12 months', near(365, 20)]];
     m.tick = P.filter(([, p]) => p).map(([l, p]) => `<span class="p">${l}</span><b>${dl(w, p[1], 2)} kg</b><span class="sep">·</span>BMI <b>${dl(bmiOf(w), bmiOf(p[1]), 2)}</b><span class="sep">·</span>fat <b>${dl(fatOf(w), fatOf(p[1]), 1)}%</b>`);
     $('tick').style.display = m.tick.length ? '' : 'none';
     startTicker(m.tick);
   }
-  document.querySelector('.bodyc').style.display = cur ? '' : 'none';
+
 
   m.gfr = [];
 
@@ -815,11 +816,11 @@ function render(d) {
     const MS = [[BMI_KG, 'Normal BMI', '#FF9A1F'], [71, 'Fit', '#3B82F6'], [GOAL, 'Good body', '#4ADE80']];
     const nextMs = MS.find(([k]) => kgNow > k + .01), lost = Math.max(0, START_KG - kgNow);
     $('hj-day').textContent = `Day ${dayN}`;
-    $('hj-top').innerHTML = `<div class="l"><b>${lost.toFixed(1)} kg</b><span>lost of ${(START_KG - GOAL).toFixed(1)} kg</span></div>${nextMs ? `<span class="nx">${nextMs[1]} in ${(kgNow - nextMs[0]).toFixed(1)} kg</span>` : '<span class="nx">Goal reached</span>'}`;
+    $('hj-top').innerHTML = `<div class="l"><b>${lost.toFixed(2)} kg</b><span>lost of ${(START_KG - GOAL).toFixed(1)} kg</span></div>${nextMs ? `<span class="nx">${nextMs[1]} in ${(kgNow - nextMs[0]).toFixed(2)} kg</span>` : '<span class="nx">Goal reached</span>'}`;
     m.jpos = pos(kgNow);
     $('jt').innerHTML = `<div class="bar"><div class="fill"></div></div>` +
       MS.map(([k, n, c], i) => `<div class="ms${kgNow <= k + .01 ? ' hit' : ''}${i === MS.length - 1 ? ' end' : ''}" style="left:${pos(k).toFixed(1)}%;--c:${c}"><i></i><span>${n}</span><b>${k.toFixed(1)} kg</b></div>`).join('') +
-      `<div class="yo"><em>You ${kgNow.toFixed(1)}</em><i></i></div>`;
+      `<div class="yo"><em>You ${kgNow.toFixed(2)}</em><i></i></div>`;
     $('hj-plan').innerHTML = `<span>Plan: <b>Normal BMI</b> by 31 Dec</span><span><b>Fit</b> by Mar 2027</span><span><b>Good body</b> by Nov 2027</span>`;
   }
   document.querySelectorAll('[data-date]').forEach((el) => { el.textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); });
