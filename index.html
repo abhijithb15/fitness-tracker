@@ -59,6 +59,58 @@ section.tab { display: none; } section.tab.on { display: block; animation: fade 
 .hello p { margin: 0; color: rgba(245,247,251,.82); font-size: 14px; }
 .credit { position: absolute; right: 14px; top: calc(var(--safe-t) + 62px); font-size: 9px; color: rgba(255,255,255,.4); }
 
+/* animated hero */
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene .far { animation: pan 26s linear infinite; } .scene .near { animation: pan 11s linear infinite; }
+@keyframes pan { to { transform: translateX(-390px); } }
+.scene .track { animation: dash .5s linear infinite; } @keyframes dash { to { stroke-dashoffset: -24; } }
+.scene .sun { animation: glow 4s ease-in-out infinite alternate; } @keyframes glow { to { opacity: .8; } }
+.runner { fill: #0a090d; stroke: #0a090d; stroke-linecap: round; animation: bob .36s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-3.5px); } }
+.runner .limb, .runner .knee, .runner .fore { transform-box: view-box; }
+.runner line { stroke-width: 9; animation: slim 9s ease-in-out infinite alternate; }
+.runner .torso { stroke-width: 14; animation: slimT 9s ease-in-out infinite alternate; }
+@keyframes slim { 0%, 15% { stroke-width: 9.5; } 70%, 100% { stroke-width: 6.5; } }
+@keyframes slimT { 0%, 15% { stroke-width: 15; } 70%, 100% { stroke-width: 11; } }
+.runner .belly { stroke: none; rx: 16px; ry: 17px; animation: belly 9s ease-in-out infinite alternate; }
+@keyframes belly { 0%, 15% { rx: 16px; ry: 17px; } 70%, 100% { rx: 5.5px; ry: 12px; } }
+.runner .chest { stroke: none; rx: 9px; ry: 10px; animation: chest 9s ease-in-out infinite alternate; }
+@keyframes chest { 0%, 15% { rx: 9px; ry: 10px; } 70%, 100% { rx: 12.5px; ry: 9.5px; } }
+.legA { animation: leg .72s linear infinite; } .legB { animation: leg .72s linear infinite -.36s; }
+.kA { animation: knee .72s linear infinite; } .kB { animation: knee .72s linear infinite -.36s; }
+.armA { animation: arm .72s ease-in-out infinite -.36s; } .armB { animation: arm .72s ease-in-out infinite; }
+.fore { transform: rotate(-78deg); }
+@keyframes leg { 0% { transform: rotate(-36deg); } 50% { transform: rotate(30deg); } 100% { transform: rotate(-36deg); } }
+@keyframes knee { 0% { transform: rotate(8deg); } 40% { transform: rotate(18deg); } 62% { transform: rotate(95deg); } 85% { transform: rotate(40deg); } 100% { transform: rotate(8deg); } }
+@keyframes arm { 0% { transform: rotate(38deg); } 50% { transform: rotate(-42deg); } 100% { transform: rotate(38deg); } }
+.kgs .k1 { animation: k1 9s ease-in-out infinite alternate; } .kgs .k2 { animation: k2 9s ease-in-out infinite alternate; }
+@keyframes k1 { 0%, 35% { opacity: 1; } 55%, 100% { opacity: 0; } } @keyframes k2 { 0%, 45% { opacity: 0; } 65%, 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .scene * { animation-duration: 0s !important; animation-iteration-count: 1 !important; } }
+
+/* body card */
+.b3 { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 12px; }
+.b3 > div { padding: 0 6px; } .b3 > div + div { border-left: 1px solid var(--s3); padding-left: 12px; }
+.b3 label { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--t2); } .b3 label i { width: 16px; height: 16px; }
+.b3 b { display: block; font-size: 24px; font-weight: 700; line-height: 1.2; margin-top: 2px; font-variant-numeric: tabular-nums; } .b3 b small { font-size: 12px; font-weight: 500; color: var(--t2); margin-left: 2px; }
+.b3 .y { font-size: 11.5px; font-weight: 600; }
+.dt { margin-top: 14px; border-top: 1px solid var(--sep); }
+.dt .r { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; padding: 8px 0; border-bottom: 1px solid var(--sep); font-size: 13px; align-items: center; }
+.dt .r.h { color: var(--t3); font-size: 11.5px; padding: 8px 0 4px; }
+.dt .r div:not(:first-child) { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dt .r div:first-child { color: var(--t2); }
+.dn { color: var(--gr); } .upc { color: #FF6B6B; } .na { color: var(--t3); font-weight: 400 !important; }
+.fine { font-size: 11px; color: var(--t3); margin-top: 8px; }
+
+/* journey on home */
+.jsum { display: flex; gap: 14px; margin-top: 8px; font-size: 12.5px; color: var(--t2); flex-wrap: wrap; } .jsum b { color: var(--tx); font-weight: 700; font-size: 15px; margin-right: 3px; }
+.jc .ch { margin-top: 6px; }
+.jl { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s cubic-bezier(.3,.7,.2,1); filter: drop-shadow(0 0 4px rgba(255,154,31,.7)); }
+.jl.on { stroke-dashoffset: 0; }
+.jp { stroke-dasharray: 5 4; animation: jdash 1.6s linear infinite; } @keyframes jdash { to { stroke-dashoffset: -9; } }
+.you { animation: pulse 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; } @keyframes pulse { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(3); } }
+.leg { display: flex; gap: 14px; font-size: 11.5px; color: var(--t2); margin-top: 6px; } .leg span { display: flex; align-items: center; gap: 5px; }
+.leg i { width: 14px; height: 4px; border-radius: 2px; } .leg i.dash { background: repeating-linear-gradient(90deg, var(--t2) 0 4px, transparent 4px 7px); }
+
 /* cards */
 .card { display: block; width: 100%; background: var(--card); border: 1px solid rgba(255,255,255,.08); border-radius: var(--r); padding: 16px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 10px 30px rgba(0,0,0,.22); margin-bottom: 12px; }
 .hd { display: flex; justify-content: space-between; align-items: baseline; }
@@ -231,7 +283,33 @@ nav.tabs button[aria-selected=true] { color: var(--or); font-weight: 600; } nav.
   <!-- HOME -->
   <section class="tab on" id="tab-today" data-title="Home">
     <div class="hero">
-      <img class="ph" src="https://images.unsplash.com/photo-1726521812943-b9156174ea3b?w=1000&q=80&fm=jpg" alt="" decoding="async">
+      <svg class="scene" viewBox="0 0 390 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121a2b"/><stop offset=".42" stop-color="#3a2536"/><stop offset=".62" stop-color="#b4512a"/><stop offset=".7" stop-color="#f0953a"/><stop offset="1" stop-color="#f0953a"/></linearGradient>
+          <radialGradient id="sunG" cx="330" cy="178" r="140" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff0c2"/><stop offset=".14" stop-color="#ffc56a" stop-opacity=".95"/><stop offset=".5" stop-color="#ff8a2a" stop-opacity=".3"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="390" height="300" fill="url(#sky)"/>
+        <circle cx="330" cy="178" r="140" fill="url(#sunG)"/>
+        <circle class="sun" cx="330" cy="182" r="22" fill="#fff3d1"/>
+        <g class="far"><path d="M0 190 L50 170 L95 182 L150 160 L205 178 L250 164 L300 176 L345 158 L390 172 L440 170 L485 182 L540 160 L595 178 L640 164 L690 176 L735 158 L780 172 V300 H0Z" fill="#5a2f2c" opacity=".55"/></g>
+        <g class="near"><path d="M0 200 L60 190 L120 198 L190 184 L250 196 L320 186 L390 194 L450 190 L510 198 L580 184 L640 196 L710 186 L780 194 V300 H0Z" fill="#241a1f"/></g>
+        <rect y="205" width="390" height="95" fill="#100d12"/>
+        <line class="track" x1="0" y1="206" x2="390" y2="206" stroke="#3a2a2a" stroke-width="2" stroke-dasharray="14 10"/>
+        <g transform="translate(318 206) scale(1.5) translate(-320 -206)"><g class="runner">
+          <g class="limb legB" style="transform-origin:320px 165px"><line x1="320" y1="165" x2="320" y2="186"/><g class="knee kB" style="transform-origin:320px 186px"><line x1="320" y1="186" x2="320" y2="205"/></g></g>
+          <g class="limb armB" style="transform-origin:326px 130px"><line x1="326" y1="130" x2="326" y2="146"/><g class="fore" style="transform-origin:326px 146px"><line x1="326" y1="146" x2="326" y2="159"/></g></g>
+          <line class="torso" x1="320" y1="164" x2="326" y2="130"/>
+          <ellipse class="belly" cx="326" cy="152"/>
+          <ellipse class="chest" cx="327" cy="137"/>
+          <circle cx="329" cy="117" r="8"/>
+          <g class="limb legA" style="transform-origin:320px 165px"><line x1="320" y1="165" x2="320" y2="186"/><g class="knee kA" style="transform-origin:320px 186px"><line x1="320" y1="186" x2="320" y2="205"/></g></g>
+          <g class="limb armA" style="transform-origin:326px 130px"><line x1="326" y1="130" x2="326" y2="146"/><g class="fore" style="transform-origin:326px 146px"><line x1="326" y1="146" x2="326" y2="159"/></g></g>
+        </g></g>
+        <g class="kgs" font-family="Poppins, sans-serif" font-weight="700" font-size="12" text-anchor="middle">
+          <g class="k1"><rect x="196" y="112" width="70" height="22" rx="11" fill="rgba(255,154,31,.18)" stroke="rgba(255,154,31,.6)"/><text x="231" y="127" fill="#FFB547" id="kg-now">76 kg</text></g>
+          <g class="k2"><rect x="196" y="112" width="70" height="22" rx="11" fill="rgba(74,222,128,.16)" stroke="rgba(74,222,128,.6)"/><text x="231" y="127" fill="#86EFAC">70.5 kg</text></g>
+        </g>
+      </svg>
       <div class="shade"></div>
       <div class="topbar">
         <div class="me"><div class="av">A</div><b>Dr. Abhijith B</b><i data-i="down"></i></div>
@@ -242,7 +320,6 @@ nav.tabs button[aria-selected=true] { color: var(--or); font-weight: 600; } nav.
         <h1>Stay Consistent</h1>
         <p id="tag">Small, daily efforts → big results.</p>
       </div>
-      <a class="credit" href="https://unsplash.com/photos/HJ7QJ9VSyy4" target="_blank" rel="noopener">Photo: Burak Başgöze / Unsplash</a>
     </div>
 
     <div class="pad">
@@ -252,6 +329,20 @@ nav.tabs button[aria-selected=true] { color: var(--or); font-weight: 600; } nav.
       <div class="card streak">
         <div class="fl"><span class="flame"><i data-i="flame"></i></span><div><label>Current streak</label><b id="s-num">0 days</b><small id="s-best"></small></div></div>
         <div class="days" id="days"></div>
+      </div>
+
+      <div class="card bodyc">
+        <div class="hd"><b>Body</b><span id="bd-date"></span></div>
+        <div class="b3" id="b3"></div>
+        <div class="dt" id="bdelta"></div>
+        <div class="fine">Body fat is an estimate from BMI and age until you measure it.</div>
+      </div>
+
+      <div class="card jc">
+        <div class="hd"><b>Your journey</b><span id="hj-day"></span></div>
+        <div class="jsum" id="hj-sum"></div>
+        <div id="h-journey"></div>
+        <div class="leg"><span><i style="background:var(--or)"></i>You</span><span><i class="dash"></i>Plan</span><span><i style="background:var(--gr);opacity:.5"></i>Keep 70–72 kg</span></div>
       </div>
 
       <div class="card actv">
@@ -271,11 +362,6 @@ nav.tabs button[aria-selected=true] { color: var(--or); font-weight: 600; } nav.
 
       <div class="sec"><h3>Today's plan</h3><button id="view-plan">View plan <i data-i="chev"></i></button></div>
       <button class="card feat" id="feat"></button>
-
-      <div class="card bm">
-        <div class="hd"><b>Body metrics</b><span id="bm-date"></span></div>
-        <div class="bm3" id="bm"></div>
-      </div>
 
       <div class="sec"><h3>Health &amp; goals</h3><span></span></div>
       <div class="goals" id="goals"></div>
@@ -511,33 +597,34 @@ const J_MILES = [[new Date(2026, 11, 31), 'Normal BMI', 36, 16], [new Date(2027,
 function planKg(t) { for (let i = 1; i < J_PLAN.length; i++) { const [a, ka] = J_PLAN[i - 1], [b, kb] = J_PLAN[i]; if (t <= b) return ka + (kb - ka) * (t - a) / (b - a); } return J_PLAN[J_PLAN.length - 1][1]; }
 function journey(m) {
   const W = 340, H = 280, L = 4, R = 30, T = 34, B = 22, lo = 68, hi = 77;
-  const X = (t) => L + (W - L - R) * (t - START) / (J_END - START), Y = (kg) => T + (H - T - B) * (hi - kg) / (hi - lo);
-  const col = ['var(--move)', 'var(--dist)', 'var(--body)'];
+  const SEG = [[START, 0], [new Date(2027, 2, 31), .55], [new Date(2027, 8, 30), .8], [J_END, 1]];
+  const X = (t) => { let f = 1; for (let i = 1; i < SEG.length; i++) { if (t <= SEG[i][0]) { const [a, fa] = SEG[i - 1], [b, fb] = SEG[i]; f = fa + (fb - fa) * (t - a) / (b - a); break; } } return L + (W - L - R) * Math.max(0, f); }, Y = (kg) => T + (H - T - B) * (hi - kg) / (hi - lo);
+  const col = ['#FF9A1F', '#3B82F6', '#4ADE80'];
   let g = '';
-  J_PHASES.forEach(([a, b, name], i) => { g += `<rect x="${X(a).toFixed(1)}" y="${T - 22}" width="${(X(b) - X(a) - 2).toFixed(1)}" height="4" rx="2" fill="${col[i]}"/>`;
+  J_PHASES.forEach(([a, b, name], i) => { g += `<rect x="${X(a).toFixed(1)}" y="${T - 22}" width="${(X(b) - X(a) - 2).toFixed(1)}" height="${H - B - T + 22}" fill="${col[i]}" fill-opacity=".07"/><rect x="${X(a).toFixed(1)}" y="${T - 22}" width="${(X(b) - X(a) - 2).toFixed(1)}" height="4" rx="2" fill="${col[i]}"/>`;
     g += `<text x="${((X(a) + X(b)) / 2).toFixed(1)}" y="${T - 4}" text-anchor="middle" style="fill:${col[i]};font-weight:700">${name}</text>`; });
   [70, 72, 74, 76].forEach((kg) => { g += `<line x1="${L}" x2="${W - R}" y1="${Y(kg)}" y2="${Y(kg)}" stroke="var(--sep)"/><text x="${W - R + 5}" y="${Y(kg) + 3.5}">${kg}</text>`; });
   g += `<rect x="${X(new Date(2027, 2, 31)).toFixed(1)}" y="${Y(72)}" width="${(X(J_END) - X(new Date(2027, 2, 31))).toFixed(1)}" height="${(Y(70) - Y(72)).toFixed(1)}" fill="var(--body)" fill-opacity=".1" rx="4"/>`;
   g += `<text x="${(X(J_END) - 6).toFixed(1)}" y="${(Y(72) + 13).toFixed(1)}" text-anchor="end">Keep 70 to 72 kg</text>`;
   const pts = []; for (let i = 0; i <= 60; i++) { const t = new Date(START.getTime() + (J_END - START) * i / 60); pts.push((i ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(planKg(t)).toFixed(1)); }
-  g += `<path d="${pts.join(' ')}" fill="none" stroke="var(--t3)" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round"/>`;
+  g += `<path class="jl jlp" pathLength="1" d="${pts.join(' ')}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="6" stroke-linecap="round"/><path class="jp" d="${pts.join(' ')}" fill="none" stroke="var(--t2)" stroke-width="2" stroke-linecap="round"/>`;
   J_MILES.forEach(([t, name, dx, dy]) => { const x = X(t), y = Y(planKg(t)), hit = m.kg && m.kg <= planKg(t) + .01 && t <= addDays(m.today, 400) && name === 'Normal BMI' && m.bmi < 25;
-    g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${hit ? 'var(--body)' : 'var(--s1)'}" stroke="var(--body)" stroke-width="2"/>`;
+    g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${hit ? '#4ADE80' : '#1A1F2A'}" stroke="#4ADE80" stroke-width="2"/>`;
     g += `<text x="${(x + dx).toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="middle" style="fill:var(--tx);font-weight:600">${name}</text>`; });
   const ws = m.ws.filter((p) => p[0] >= START);
-  if (ws.length > 1) g += `<path d="${ws.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[2]).toFixed(1)).join(' ')}" fill="none" stroke="var(--move)" stroke-width="3" stroke-linecap="round"/>`;
+  if (ws.length > 1) g += `<path d="${ws.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[2]).toFixed(1)).join(' ')}" fill="none" stroke="#FF9A1F" stroke-width="3.5" stroke-linecap="round"/>`;
   const kg = m.avg7 || START_KG, tx = X(Math.min(m.today, J_END));
-  g += `<line x1="${tx.toFixed(1)}" x2="${tx.toFixed(1)}" y1="${Y(kg) + 8}" y2="${H - B}" stroke="var(--move)" stroke-width="1.2" stroke-dasharray="2 3"/>`;
-  g += `<circle cx="${tx.toFixed(1)}" cy="${Y(kg).toFixed(1)}" r="7" fill="var(--move)" stroke="var(--s1)" stroke-width="3"/>`;
-  g += `<text x="${(tx + 11).toFixed(1)}" y="${(Y(kg) + 4).toFixed(1)}" style="fill:var(--move);font-weight:700">You, ${kg.toFixed(1)}</text>`;
-  [[new Date(2026, 11, 1), 'Dec'], [new Date(2027, 5, 1), 'Jun 27'], [new Date(2027, 11, 1), 'Dec 27'], [new Date(2028, 4, 1), 'May 28']].forEach(([t, l]) => { g += `<text x="${X(t).toFixed(1)}" y="${H - 6}" text-anchor="middle">${l}</text>`; });
+  g += `<line x1="${tx.toFixed(1)}" x2="${tx.toFixed(1)}" y1="${Y(kg) + 8}" y2="${H - B}" stroke="#FF9A1F" stroke-width="1.2" stroke-dasharray="2 3"/>`;
+  g += `<circle class="you" cx="${tx.toFixed(1)}" cy="${Y(kg).toFixed(1)}" r="7" fill="#FF9A1F"/><circle cx="${tx.toFixed(1)}" cy="${Y(kg).toFixed(1)}" r="7" fill="#FF9A1F" stroke="#1A1F2A" stroke-width="3"/>`;
+  g += `<text x="${(tx + 11).toFixed(1)}" y="${(Y(kg) + 4).toFixed(1)}" style="fill:#FFB547;font-weight:700">You, ${kg.toFixed(1)}</text>`;
+  [[new Date(2026, 11, 1), 'Dec'], [new Date(2027, 2, 1), 'Mar'], [new Date(2027, 5, 1), 'Jun'], [new Date(2027, 8, 1), 'Sep'], [new Date(2028, 0, 1), 'Jan 28']].forEach(([t, l]) => { g += `<text x="${X(t).toFixed(1)}" y="${H - 6}" text-anchor="middle">${l}</text>`; });
   $('c-journey').innerHTML = `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Planned weight journey with today marked">${g}</svg>`;
   const dayN = Math.max(1, Math.round((m.today - START) / 864e5) + 1), lost = START_KG - kg;
   $('j-day').textContent = `Day ${dayN}`;
   $('j-big').innerHTML = `${Math.max(0, lost).toFixed(1)}<small>kg</small>`;
   const toBmi = kg - BMI_KG;
   const next = J_MILES.find(([t]) => t > m.today);
-  $('n-journey').textContent = toBmi > 0 ? `Next stop: normal BMI, ${toBmi.toFixed(1)} kg to go (plan: by 31 Dec). Dashed line is the plan, red line is your 7-day average.`
+  $('n-journey').textContent = toBmi > 0 ? `Next stop: normal BMI, ${toBmi.toFixed(1)} kg to go (plan: by 31 Dec). Dashed line is the plan, orange line is your 7-day average.`
     : (next ? `Normal BMI reached. Next milestone: ${next[1]}. Dashed line is the plan, red line is you.` : 'Keep the 70 to 72 kg range.');
 }
 
@@ -601,6 +688,7 @@ function render(d) {
   const hr = new Date().getHours();
   $('hi').textContent = `${hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening'}, Abhijith 👋`;
   const kg = m.avg7 || m.kg, toNorm = kg ? kg - BMI_KG : 0;
+  $('kg-now').textContent = `${START_KG} kg`;
   $('tag').textContent = st >= 7 ? `${st} days in a row. Small, daily efforts → big results.` : 'Small, daily efforts → big results.';
 
   // Streak
@@ -654,13 +742,22 @@ function render(d) {
     return `<div class="day3${isT ? ' today' : ''}"><b>${lab}</b><span>${esc(rows[0][0])}${isT ? ` · ${nD} of ${rows.length} done` : ''}</span></div><div class="list">${rows.map((r) => rowHtml(r, isT, k)).join('')}</div>`; }).join('')
     || '<div class="card empty">Nothing planned yet. Ask Claude to plan your week.</div>';
 
-  // Body metrics
-  const firstAvg = m.ws.length ? m.ws[0][2] : START_KG, bmi = kg ? kg / Math.pow(HEIGHT_CM / 100, 2) : 0;
-  $('bm-date').textContent = m.ws.length ? `7-day average · ${m.ws[m.ws.length - 1][0].getDate()} ${MON[m.ws[m.ws.length - 1][0].getMonth()]}` : '';
-  $('bm').innerHTML = kg ? [[LI.scale, `${kg.toFixed(1)}<small>kg</small>`, firstAvg - kg > 0.05 ? `<span class="dn">↓ ${(firstAvg - kg).toFixed(1)} kg</span>` : '<span>Weight</span>'],
-    [LI.gauge, bmi.toFixed(1), `<span>BMI · ${bmi < 25 ? 'Normal' : 'Overweight'}</span>`],
-    [LI.target, toNorm > 0 ? `${toNorm.toFixed(1)}<small>kg</small>` : '✓', `<span>${toNorm > 0 ? 'To normal BMI' : 'Normal BMI'}</span>`]]
-    .map(([ic, v, l]) => `<div><i>${svgI(ic)}</i><b>${v}</b>${l}</div>`).join('') : '<div class="empty" style="grid-column:1/-1">Send Claude your morning weight.</div>';
+  // Body: weight, BMI and estimated body fat, with change against earlier weigh-ins
+  const H2 = Math.pow(HEIGHT_CM / 100, 2), now = new Date(), AGE = now.getFullYear() - 1994 - (now < new Date(now.getFullYear(), 8, 28) ? 1 : 0);
+  const bmiOf = (w) => w / H2, fatOf = (w) => 1.2 * bmiOf(w) + 0.23 * AGE - 16.2;
+  const R = m.ws, cur = R.length ? R[R.length - 1] : null;
+  const near = (days, tol) => { if (!cur) return null; const tgt = addDays(cur[0], -days); let best = null;
+    R.forEach((p) => { if (p[0] >= cur[0]) return; const dd = Math.abs(p[0] - tgt) / 864e5; if (dd <= tol && (!best || dd < best.d)) best = { p, d: dd }; }); return best && best.p; };
+  const dl = (a, b, dg) => { if (b == null) return '<span class="na">—</span>'; const v = a - b; if (Math.abs(v) < Math.pow(10, -dg) / 2) return '<span class="na">0</span>'; return `<span class="${v < 0 ? 'dn' : 'upc'}">${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(dg)}</span>`; };
+  if (cur) { const w = cur[1], yv = near(1, 1.5);
+    $('bd-date').textContent = `Weighed ${cur[0].getDate()} ${MON[cur[0].getMonth()]}`;
+    $('b3').innerHTML = [[LI.scale, `${w.toFixed(2)}<small>kg</small>`, yv ? dl(w, yv[1], 2) + ' kg' : ''], [LI.gauge, bmiOf(w).toFixed(1), yv ? dl(bmiOf(w), bmiOf(yv[1]), 2) : ''], [LI.zap, `${fatOf(w).toFixed(1)}<small>%</small>`, yv ? dl(fatOf(w), fatOf(yv[1]), 1) + '%' : '']]
+      .map(([ic, v, y], i) => `<div><label><i>${svgI(ic)}</i>${['Weight', 'BMI', 'Body fat'][i]}</label><b>${v}</b><div class="y">${y ? y + ' <span class="na">vs yesterday</span>' : '<span class="na">—</span>'}</div></div>`).join('');
+    const P = [['Yesterday', 1, 1.5], ['1 week', 7, 2], ['1 month', 30, 5], ['3 months', 91, 10], ['6 months', 182, 15], ['1 year', 365, 20]].map(([l, dd, tol]) => [l, near(dd, tol)]);
+    P.push([`Since ${R[0][0].getDate()} ${MON[R[0][0].getMonth()]}`, R.length > 1 ? R[0] : null]);
+    $('bdelta').innerHTML = '<div class="r h"><div>Change vs</div><div>Weight</div><div>BMI</div><div>Body fat</div></div>' +
+      P.map(([l, p]) => `<div class="r"><div>${l}</div><div>${dl(w, p && p[1], 2)}</div><div>${dl(bmiOf(w), p && bmiOf(p[1]), 2)}</div><div>${dl(fatOf(w), p && fatOf(p[1]), 1)}</div></div>`).join('');
+  } else { $('b3').innerHTML = '<div class="empty" style="grid-column:1/-1">Send Claude your morning weight.</div>'; $('bdelta').innerHTML = ''; }
 
   // Health & goals
   const best = (n) => m.lifts[n] ? Math.max(...m.lifts[n].s.map((x) => x.v)) : 0;
@@ -720,6 +817,10 @@ function render(d) {
     months.map((r) => `<div class="trow"><div>${esc(r[0])}</div><div>${esc(r[1] || '-')}</div><div>${esc(r[2] || '-')}</div><div>${esc(r[5] || '-')}</div></div>`).join('') : '';
   $('updated').textContent = 'From your Fitness Tracker sheet · updated ' + (d.updated || '') + ' IST';
 
+  $('h-journey').innerHTML = $('c-journey').innerHTML;
+  { const dayN = Math.max(1, Math.round((m.today - START) / 864e5) + 1), lost = START_KG - (m.avg7 || START_KG), nextM = J_MILES.find(([tt]) => tt > m.today);
+    $('hj-day').textContent = `Day ${dayN}`;
+    $('hj-sum').innerHTML = `<span><b>${Math.max(0, lost).toFixed(1)} kg</b>lost</span><span><b>${toNorm > 0 ? toNorm.toFixed(1) + ' kg' : '✓'}</b>${toNorm > 0 ? 'to normal BMI' : 'normal BMI'}</span>${nextM ? `<span><b>${nextM[1]}</b>next, ${MON[nextM[0].getMonth()]} ${nextM[0].getFullYear()}</span>` : ''}`; }
   document.querySelectorAll('[data-date]').forEach((el) => { el.textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); });
   let seen = null; try { seen = JSON.parse(localStorage.getItem(LS_AW) || 'null'); } catch (e) {}
   $('bell-dot').classList.toggle('on', !!(m.awards && m.awards.some((a) => a.done && (!seen || !seen.includes(a.id)))));
@@ -752,9 +853,10 @@ function settle() {
   const m = M; if (!m) return;
   const els = [...document.querySelectorAll('#week .b')], gs = [...document.querySelectorAll('#goals .gtr i')], ring = $('r-steps');
   const go = () => { els.forEach((el, i) => { el.style.height = m.bars[i] + '%'; }); gs.forEach((el, i) => { el.style.width = (m.gfr[i] * 100).toFixed(1) + '%'; });
-    ring.style.strokeDashoffset = (320.4 * (1 - Math.min(1, m.fr[2]))).toFixed(1); };
+    ring.style.strokeDashoffset = (320.4 * (1 - Math.min(1, m.fr[2]))).toFixed(1); document.querySelectorAll('#h-journey .jl, #c-journey .jl').forEach((el) => el.classList.add('on')); };
   if (wantIntro && document.visibilityState === 'visible' && $('tab-today').classList.contains('on')) {
     wantIntro = false;
+    document.querySelectorAll('.jl').forEach((el) => el.classList.remove('on'));
     const all = [...els, ...gs, ring]; all.forEach((el) => { el.style.transition = 'none'; });
     els.forEach((el) => { el.style.height = '0'; }); gs.forEach((el) => { el.style.width = '0'; }); ring.style.strokeDashoffset = '320.4';
     void document.body.offsetWidth; all.forEach((el, i) => { el.style.transition = ''; el.style.transitionDelay = (i < els.length ? 150 + i * 70 : 350) + 'ms'; });
