@@ -271,7 +271,7 @@ header h2 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.6px;
 .stats div + div { border-left: 1px solid var(--s3); padding-left: 12px; }
 .stats label { display: block; font-size: 11.5px; color: var(--t2); }
 .stats b { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; } .stats b small { font-size: 12px; font-weight: 500; color: var(--t2); margin-left: 2px; }
-.act .ex { border-top: 1px solid var(--sep); margin-top: 12px; } .act .ex .row { grid-template-columns: 32px 1fr; padding: 7px 0; } .act .ex .tile { width: 32px; height: 32px; border-radius: 10px; } .act .ex .tile svg { width: 17px; height: 17px; }
+.act .ex { border-top: 1px solid var(--sep); margin-top: 12px; } .act .ex .row { grid-template-columns: 32px 1fr auto; padding: 7px 0; } .act .ex .tile { width: 32px; height: 32px; border-radius: 10px; } .act .ex .tile svg { width: 17px; height: 17px; }
 h2.day { display: flex; justify-content: space-between; align-items: baseline; font-size: 17px; font-weight: 700; margin: 20px 4px 8px; }
 .list { background: var(--card); border: 1px solid rgba(255,255,255,.08); border-radius: var(--r); padding: 4px 16px; }
 .trow { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; padding: 11px 0; border-top: 1px solid var(--sep); font-size: 13.5px; }
@@ -838,22 +838,21 @@ function renderHistory() {
   const m = M; if (!m) return;
   const keys = Object.keys(m.days).filter((k) => m.days[k].items.length).sort().reverse();
   const when = (dt, k) => k === m.tk ? 'Today' : (m.today - dt === 864e5 ? 'Yesterday' : dayLabel(dt));
-  const head = (dt, k, what) => `<div class="who"><div class="av">A</div><div><b>Abhijith</b><span>${when(dt, k)} · ${what}</span></div></div>`;
   const html = keys.map((k) => { const o = m.days[k], dt = parseDate(k, m.today), DAY = dt.toLocaleDateString('en-GB', { weekday: 'long' });
-    let out = '';
-    if (filter !== 'str') o.items.filter((i) => i.kind === 'run').forEach((i) => { const r = i.run || {};
-      out += `<div class="card act">${head(dt, k, i.walk ? 'Google Fit' : 'Treadmill')}<h3>${DAY} ${i.walk ? 'Walk' : 'Run'}</h3>
-        <div class="stats"><div><label>Distance</label><b>${(r.km || 0).toFixed(2)}<small>km</small></b></div>${i.walk ? `<div><label>Steps</label><b>${fmtInt(r.steps || 0)}</b></div>` : `<div><label>Pace</label><b>${r.pace ? fmtPace(r.pace) : '-'}<small>/km</small></b></div>`}<div><label>${i.walk ? 'Calories' : 'Time'}</label><b>${i.walk ? fmtInt(i.kcal) + '<small>kcal</small>' : esc(String(r.time || '').replace(/^0:/, ''))}</b></div></div></div>`; });
-    const ex = o.items.filter((i) => i.kind === 'str');
-    if (filter !== 'run' && ex.length) { const kc = ex.reduce((a, i) => a + i.kcal, 0);
-      out += `<div class="card act">${head(dt, k, ex.length + (ex.length > 1 ? ' exercises' : ' exercise'))}<h3>${DAY} Strength</h3>
-        <div class="stats"><div><label>Exercises</label><b>${ex.length}</b></div><div><label>Sets</label><b>${ex.reduce((a, i) => a + (i.sets || 0), 0)}</b></div><div><label>Calories</label><b>${fmtInt(kc)}<small>kcal</small></b></div></div>
-        <div class="ex">${ex.map((i) => `<div class="row">${tile(i.group)}<div><div class="t">${esc(nice(i.name))}</div><div class="s">${esc(i.how)}${(i.sec || i.reps) ? chg({ v: i.sec || i.reps, w: i.w, unit: i.sec ? 'sec' : 'reps' }, prevSession(m, i.name, k)) : ''}</div></div><div></div></div>`).join('')}</div></div>`; }
-    return out; }).join('');
+    const items = o.items.filter((i) => filter === 'all' || i.kind === filter); if (!items.length) return '';
+    const runs = items.filter((i) => i.kind === 'run'), ex = items.filter((i) => i.kind === 'str');
+    const km = runs.reduce((a, i) => a + ((i.run || {}).km || 0), 0), kc = items.reduce((a, i) => a + (i.kcal || 0), 0);
+    const mn = runs.reduce((a, i) => a + mins((i.run || {}).time), 0) + ex.length * 4;
+    const kinds = [runs.some((i) => !i.walk) ? 'Run' : '', runs.some((i) => i.walk) ? 'Walk' : '', ex.length ? 'Strength' : ''].filter(Boolean);
+    const rows = [...runs.map((i) => { const r = i.run || {};
+        return `<div class="row">${tile(i.walk ? 'Walk' : 'Cardio')}<div><div class="t">${i.walk ? 'Walk' : 'Run'}</div><div class="s">${(r.km || 0).toFixed(2)} km${i.walk ? ` · ${fmtInt(r.steps || 0)} steps` : ` · ${esc(String(r.time || '').replace(/^0:/, ''))} · ${r.pace ? fmtPace(r.pace) + ' /km' : ''}`}</div></div><div class="rv">${fmtInt(i.kcal)}<small style="font-size:11px"> kcal</small></div></div>`; }),
+      ...ex.map((i) => `<div class="row">${tile(i.group)}<div><div class="t">${esc(nice(i.name))}</div><div class="s">${esc(i.how)}${(i.sec || i.reps) ? chg({ v: i.sec || i.reps, w: i.w, unit: i.sec ? 'sec' : 'reps' }, prevSession(m, i.name, k)) : ''}</div></div><div class="rv">${i.kcal ? fmtInt(i.kcal) : '-'}<small style="font-size:11px"> kcal</small></div></div>`)].join('');
+    return `<div class="card act"><div class="who"><div class="av">A</div><div><b>${when(dt, k)}</b><span>${kinds.join(' + ')} · ${items.length} ${items.length > 1 ? 'activities' : 'activity'}</span></div></div>
+      <h3>${DAY} ${kinds.length > 1 ? 'Workout' : kinds[0]}</h3>
+      <div class="stats"><div><label>Distance</label><b>${km.toFixed(2)}<small>km</small></b></div><div><label>Time</label><b>${mn >= 60 ? Math.floor(mn / 60) + '<small>h</small> ' + Math.round(mn % 60) : Math.round(mn)}<small>m</small></b></div><div><label>Calories</label><b>${fmtInt(kc)}<small>kcal</small></b></div></div>
+      <div class="ex">${rows}</div></div>`; }).join('');
   $('log').innerHTML = html || '<div class="card empty" style="margin-top:10px">Nothing logged yet. Send Claude your first run.</div>';
 }
-
-
 // Body changes roll by one period at a time
 let tickT = null, tickI = 0;
 function startTicker(items) {
