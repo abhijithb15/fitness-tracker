@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0A1F17">
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -15,18 +15,20 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #000; --s1: #121214; --s2: #1C1C1F; --s3: #2A2A2E;
-  --tx: #F5F5F7; --t2: #9A9AA1; --t3: #5C5C63; --sep: rgba(255,255,255,.08);
-  --move: #FF3B5C; --dist: #FFB224; --steps: #24E5C9; --str: #8B7CFF; --body: #4FD682; --up: #4FD682; --dip: #FFB224;
-  --disp: "Barlow Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
-  --txt: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Stadium: infield green, tartan track, white lane lines, scoreboard numbers */
+  --bg: #0A1F17; --s1: #10291F; --s2: #173627; --s3: #214533;
+  --tx: #F3F0E6; --t2: #A3BBAE; --t3: #61806F; --sep: rgba(243,240,230,.09);
+  --tartan: #8E2F1E; --tartan-d: #5E1F15; --lane: rgba(243,240,230,.55);
+  --move: #FF6B3D; --dist: #FFC53D; --steps: #6CD4FF; --str: #FF8FB1; --body: #A6E35A; --up: #A6E35A; --dip: #FFC53D;
+  --disp: "Big Shoulders Display", "Barlow Condensed", "Arial Narrow", sans-serif;
+  --txt: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --r: 22px; --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px);
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; background: var(--bg); color: var(--tx); font: 15px/1.35 var(--txt); -webkit-font-smoothing: antialiased; }
+html, body { margin: 0; background: var(--bg) radial-gradient(120% 60% at 50% -10%, #12352A 0%, var(--bg) 60%) no-repeat; color: var(--tx); font: 15px/1.35 var(--txt); -webkit-font-smoothing: antialiased; }
 body.lock { overflow: hidden; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 a { color: inherit; text-decoration: none; }
@@ -36,11 +38,11 @@ a { color: inherit; text-decoration: none; }
 /* header */
 header { display: flex; align-items: flex-end; justify-content: space-between; margin: 4px 2px 12px; }
 header .date { color: var(--t2); font-size: 13px; font-weight: 500; }
-header h1 { margin: 0; font: 700 34px/1 var(--disp); letter-spacing: .3px; }
+header h1 { margin: 0; font: 900 38px/1 var(--disp); letter-spacing: .5px; text-transform: uppercase; }
 .hr { display: flex; gap: 8px; align-items: center; }
-.pill { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 12px 0 9px; border-radius: 17px; background: var(--s2); font: 700 19px/1 var(--disp); }
+.pill { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 12px 0 9px; border-radius: 17px; background: var(--s2); font: 800 21px/1 var(--disp); }
 .pill svg { width: 18px; height: 18px; }
-.pill.hot { background: linear-gradient(135deg, #3A1810, #2A1208); color: #FFB35C; }
+.pill.hot { background: var(--tartan); color: var(--tx); }
 .pill.cold { color: var(--t2); }
 .round { width: 34px; height: 34px; border-radius: 50%; background: var(--s2); display: grid; place-items: center; color: var(--t2); }
 .round svg { width: 17px; height: 17px; }
@@ -55,21 +57,30 @@ header h1 { margin: 0; font: 700 34px/1 var(--disp); letter-spacing: .3px; }
 .empty { color: var(--t2); font-size: 14px; padding: 6px 0; }
 
 /* hero rings */
-.hero { padding: 14px 16px 10px; }
-.hero .top { display: grid; grid-template-columns: 124px 1fr; gap: 20px; align-items: center; }
-.rings circle { fill: none; stroke-linecap: round; }
-.rings .arc { transition: stroke-dashoffset 1.3s cubic-bezier(.2,.8,.2,1); }
+.hero { padding: 12px 12px 10px; }
+.trk { position: relative; }
+.trk svg { display: block; width: 100%; height: auto; }
+.lane { fill: none; stroke-linecap: round; }
+.infield { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+.infield .n { font: 900 36px/0.9 var(--disp); letter-spacing: .5px; }
+.infield .u { font-size: 11px; font-weight: 700; color: var(--t2); letter-spacing: .3px; margin-top: 2px; }
+.legend { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 6px; }
+.legend div { padding: 0 4px; }
+.legend div + div { border-left: 1px solid var(--sep); padding-left: 10px; }
+.legend label { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--t2); }
+.legend label i { width: 14px; height: 4px; border-radius: 2px; }
+.legend b { font: 800 22px/1.05 var(--disp); }
+.legend b small { font: 700 13px var(--disp); color: var(--t2); margin-left: 2px; }
 .met + .met { margin-top: 6px; }
 .met .l { font-size: 12px; font-weight: 600; letter-spacing: .2px; }
 .met .v { font: 700 28px/1 var(--disp); font-variant-numeric: tabular-nums; }
 .met .v small { font: 600 16px var(--disp); color: var(--t2); margin-left: 2px; }
-.week { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--sep); }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--sep); }
 .week .d { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .week .d b { font-size: 11px; font-weight: 600; color: var(--t3); }
-.week .d.t b { color: var(--tx); background: var(--move); border-radius: 8px; padding: 0 6px; }
+.week .d.t b { color: #0A1F17; background: var(--tx); border-radius: 8px; padding: 0 6px; }
 .week .d.f svg { opacity: .35; }
-.week svg { width: 30px; height: 30px; }
-.week svg .arc { transition: stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1); }
+.week svg { width: 40px; height: 28px; }
 
 /* plan */
 .plan { padding: 12px 16px 6px; } .plan .k b { color: var(--tx); font-size: 17px; font-weight: 700; }
@@ -89,7 +100,7 @@ header h1 { margin: 0; font: 700 34px/1 var(--disp); letter-spacing: .3px; }
 .play { width: 30px; height: 30px; border-radius: 50%; background: var(--s2); display: grid; place-items: center; color: var(--t2); }
 .play svg { width: 12px; height: 12px; margin-left: 2px; }
 .chk { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--s3); display: grid; place-items: center; }
-.chk.on { background: var(--body); border-color: var(--body); color: #000; }
+.chk.on { background: var(--body); border-color: var(--body); color: var(--bg); }
 .chk svg { width: 15px; height: 15px; }
 .row.link .t { font-size: 14px; }
 .row.link svg.chev { width: 16px; height: 16px; color: var(--t3); }
@@ -104,11 +115,11 @@ header h1 { margin: 0; font: 700 34px/1 var(--disp); letter-spacing: .3px; }
 .big small { font: 600 17px var(--disp); color: var(--t2); margin-left: 3px; }
 .sub { color: var(--t2); font-size: 12px; margin-top: 3px; }
 .bar { position: relative; height: 8px; border-radius: 4px; background: var(--s3); margin: 10px 0 5px; overflow: hidden; }
-.bar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: linear-gradient(90deg, #2FB765, var(--body)); width: 0; transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+.bar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: repeating-linear-gradient(90deg, var(--body) 0 18px, #8FCB47 18px 20px); width: 0; transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
 .ends { display: flex; justify-content: space-between; color: var(--t3); font-size: 11px; font-weight: 600; }
 .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin-top: 10px; max-width: 132px; }
 .grid i { aspect-ratio: 1; border-radius: 3px; background: var(--s3); }
-.grid i.l1 { background: #5A3418; } .grid i.l2 { background: #A65B1C; } .grid i.l3 { background: #FF9A2E; }
+.grid i.l1 { background: #6B2A1C; } .grid i.l2 { background: #B8432A; } .grid i.l3 { background: var(--move); }
 .grid i.t { outline: 1.5px solid var(--tx); outline-offset: 1px; }
 .grid i.fu { background: transparent; border: 1px dashed var(--s3); }
 
@@ -149,8 +160,8 @@ header h1 { margin: 0; font: 700 34px/1 var(--disp); letter-spacing: .3px; }
 /* history */
 .chips { display: flex; gap: 8px; margin-bottom: 6px; }
 .chips button { padding: 7px 14px; border-radius: 16px; background: var(--s1); color: var(--t2); font-size: 13px; font-weight: 600; }
-.chips button[aria-pressed=true] { background: var(--tx); color: #000; }
-h2.day { display: flex; justify-content: space-between; align-items: baseline; font: 700 22px var(--disp); margin: 18px 2px 8px; letter-spacing: .2px; }
+.chips button[aria-pressed=true] { background: var(--tx); color: var(--bg); }
+h2.day { display: flex; justify-content: space-between; align-items: baseline; font: 800 24px var(--disp); margin: 18px 2px 8px; letter-spacing: .2px; }
 h2.day small { font: 500 13px var(--txt); color: var(--t2); }
 .list { background: var(--s1); border-radius: var(--r); padding: 4px 16px; }
 .trow { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; padding: 11px 0; border-top: 1px solid var(--sep); font-size: 14px; }
@@ -163,17 +174,17 @@ h2.day small { font: 500 13px var(--txt); color: var(--t2); }
 /* key box */
 .connect { display: none; margin-bottom: 12px; }
 .connect input { width: 100%; margin: 10px 0; padding: 12px; border-radius: 12px; border: 0; background: var(--s2); color: var(--tx); font: inherit; }
-.btn { background: var(--tx); color: #000; padding: 11px 16px; border-radius: 12px; font-weight: 700; width: 100%; }
+.btn { background: var(--tx); color: var(--bg); padding: 11px 16px; border-radius: 12px; font-weight: 700; width: 100%; }
 
 /* tabs and nav */
 section.tab { display: none; }
 section.tab.on { display: block; animation: fade .25s ease-out; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 6px; padding: 8px 16px calc(var(--safe-b) + 10px); background: linear-gradient(to top, #000 60%, rgba(0,0,0,0)); }
-nav.tabs .in { display: flex; background: rgba(28,28,31,.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 30px; padding: 5px; gap: 2px; box-shadow: 0 0 0 1px var(--sep); }
+nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 6px; padding: 8px 16px calc(var(--safe-b) + 10px); background: linear-gradient(to top, var(--bg) 60%, rgba(10,31,23,0)); }
+nav.tabs .in { display: flex; background: rgba(23,54,39,.94); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 30px; padding: 5px; gap: 2px; box-shadow: 0 0 0 1px var(--sep); }
 nav.tabs button { display: flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 24px; color: var(--t2); font-size: 14px; font-weight: 600; }
 nav.tabs button svg { width: 20px; height: 20px; }
-nav.tabs button[aria-selected=true] { background: var(--tx); color: #000; }
+nav.tabs button[aria-selected=true] { background: var(--tartan); color: var(--tx); box-shadow: inset 0 0 0 1.5px rgba(243,240,230,.25); }
 
 /* sheet */
 .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.6); opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 10; }
@@ -188,7 +199,7 @@ nav.tabs button[aria-selected=true] { background: var(--tx); color: #000; }
 .sheet h3 small { font: 500 13px var(--txt); color: var(--t2); }
 
 /* award toast: the one celebration moment */
-.toast { position: fixed; left: 16px; right: 16px; top: calc(var(--safe-t) + 12px); max-width: 448px; margin: 0 auto; display: flex; gap: 12px; align-items: center; background: #1F1A2E; border-radius: 20px; padding: 12px 14px; box-shadow: 0 10px 40px rgba(0,0,0,.6), 0 0 0 1px rgba(139,124,255,.35); transform: translateY(-140%); transition: transform .5s cubic-bezier(.2,1.3,.3,1); z-index: 20; }
+.toast { position: fixed; left: 16px; right: 16px; top: calc(var(--safe-t) + 12px); max-width: 448px; margin: 0 auto; display: flex; gap: 12px; align-items: center; background: #173627; border-radius: 20px; padding: 12px 14px; box-shadow: 0 10px 40px rgba(0,0,0,.6), 0 0 0 1px rgba(255,197,61,.45); transform: translateY(-140%); transition: transform .5s cubic-bezier(.2,1.3,.3,1); z-index: 20; }
 .toast.on { transform: none; }
 .toast .medal { width: 46px; height: 46px; margin: 0; flex: none; }
 .toast .medal svg.ic { width: 22px; height: 22px; }
@@ -213,22 +224,12 @@ nav.tabs button[aria-selected=true] { background: var(--tx); color: #000; }
   <!-- TODAY -->
   <section class="tab on" id="tab-today" data-title="Today">
     <div class="card hero">
-      <div class="top">
-        <svg class="rings" viewBox="0 0 140 140" width="124" height="124" aria-hidden="true">
-          <g transform="rotate(-90 70 70)" stroke-width="13">
-            <circle cx="70" cy="70" r="60" stroke="var(--move)" stroke-opacity=".2"/>
-            <circle class="arc" id="r-move" cx="70" cy="70" r="60" stroke="var(--move)" stroke-dasharray="377" stroke-dashoffset="377"/>
-            <circle cx="70" cy="70" r="45" stroke="var(--dist)" stroke-opacity=".2"/>
-            <circle class="arc" id="r-dist" cx="70" cy="70" r="45" stroke="var(--dist)" stroke-dasharray="282.7" stroke-dashoffset="282.7"/>
-            <circle cx="70" cy="70" r="30" stroke="var(--steps)" stroke-opacity=".2"/>
-            <circle class="arc" id="r-steps" cx="70" cy="70" r="30" stroke="var(--steps)" stroke-dasharray="188.5" stroke-dashoffset="188.5"/>
-          </g>
-        </svg>
-        <div>
-          <div class="met"><div class="l" style="color:var(--move)">Move</div><div class="v" id="m-move">0</div></div>
-          <div class="met"><div class="l" style="color:var(--dist)">Distance</div><div class="v" id="m-dist">0</div></div>
-          <div class="met"><div class="l" style="color:var(--steps)">Steps</div><div class="v" id="m-steps">0</div></div>
-        </div>
+      <div class="trk"><svg id="track" viewBox="0 0 340 144" aria-hidden="true"></svg>
+        <div class="infield"><div class="n" id="m-dist">0</div><div class="u" id="m-dist-u">KM</div></div></div>
+      <div class="legend">
+        <div><label><i style="background:var(--move)"></i>Move</label><b id="m-move">0</b></div>
+        <div><label><i style="background:var(--dist)"></i>Distance</label><b id="m-dist2">0</b></div>
+        <div><label><i style="background:var(--steps)"></i>Steps</label><b id="m-steps">0</b></div>
       </div>
       <div class="week" id="week" aria-label="This week"></div>
     </div>
@@ -520,8 +521,40 @@ function planTarget(r) { // "3 x 20", "3 x 60 sec", "3 x 10 each arm" + weight
 
 // ---------- render ----------
 let lastData = null, M = null, wantIntro = true, filter = 'all';
-const RING = [['r-move', 377], ['r-dist', 282.7], ['r-steps', 188.5]];
-function setArc(el, frac, len) { el.style.strokeDashoffset = (len * (1 - Math.max(0, Math.min(frac, 1)))).toFixed(1); }
+// ---------- the track: three lanes of an athletics oval ----------
+const LANE_C = ['var(--move)', 'var(--dist)', 'var(--steps)'];
+function stadium(x, y, w, h, t) { // point at fraction t of the perimeter, clockwise from the top-left of the back straight
+  const r = h / 2, L = w - 2 * r, P = 2 * L + 2 * Math.PI * r; let d = ((t % 1) + 1) % 1 * P;
+  if (d <= L) return [x + r + d, y]; d -= L;
+  if (d <= Math.PI * r) { const a = -Math.PI / 2 + d / r; return [x + w - r + r * Math.cos(a), y + r + r * Math.sin(a)]; } d -= Math.PI * r;
+  if (d <= L) return [x + w - r - d, y + h]; d -= L;
+  const a = Math.PI / 2 + d / r; return [x + r + r * Math.cos(a), y + r + r * Math.sin(a)];
+}
+function trackSvg(W, H, ins, sw, fr, big) {
+  let g = `<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="${(H - 1) / 2}" fill="var(--tartan-d)"/>`;
+  const step = ins[1] - ins[0], edge = (i) => ins[i] - step / 2;
+  if (big) for (let i = 0; i <= ins.length; i++) { const e = i < ins.length ? edge(i) : ins[ins.length - 1] + step / 2, w = W - 2 * e, h = H - 2 * e;
+    g += `<rect x="${e}" y="${e}" width="${w}" height="${h}" rx="${h / 2}" fill="none" stroke="var(--lane)" stroke-width="${i === 0 || i === ins.length ? 1.2 : .8}" ${i && i < ins.length ? 'stroke-dasharray="4 4"' : ''}/>`; }
+  const inner = ins[ins.length - 1] + step / 2, iw = W - 2 * inner, ih = H - 2 * inner;
+  g += `<rect x="${inner}" y="${inner}" width="${iw}" height="${ih}" rx="${ih / 2}" fill="var(--s1)"/>`;
+  ins.forEach((v, i) => { const w = W - 2 * v, h = H - 2 * v, f = Math.max(0, Math.min(1, fr[i] || 0));
+    g += `<rect x="${v}" y="${v}" width="${w}" height="${h}" rx="${h / 2}" class="lane" stroke="rgba(243,240,230,.07)" stroke-width="${sw}"/>`;
+    g += `<rect x="${v}" y="${v}" width="${w}" height="${h}" rx="${h / 2}" class="lane prog-l" pathLength="100" stroke="${LANE_C[i]}" stroke-width="${sw}" stroke-dasharray="0 100" data-f="${f.toFixed(3)}" data-g="${v},${w},${h}"${big ? ` data-dot="${i}"` : ''}/>`;
+    if (big) { const sx = v + h / 2; g += `<line x1="${sx}" x2="${sx}" y1="${v - step / 2}" y2="${v + step / 2}" stroke="var(--tx)" stroke-width="1.6"/>`;
+      g += `<circle class="runner" data-i="${i}" r="${sw / 2 + 2.2}" cx="${sx}" cy="${v}" fill="${LANE_C[i]}" stroke="var(--tx)" stroke-width="2" opacity="0"/>`; } });
+  return g;
+}
+// Run every lane from the start line to its value; the dot is the runner
+let animId = 0;
+function runLanes(instant) {
+  const els = [...document.querySelectorAll('.prog-l')], id = ++animId, t0 = performance.now(), dur = instant ? 0 : 1500;
+  const step = (now) => { if (id !== animId) return; const k = dur ? Math.min(1, (now - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3);
+    els.forEach((el, j) => { const f = +el.dataset.f * e, svg = el.ownerSVGElement; el.setAttribute('stroke-dasharray', `${(f * 100).toFixed(2)} 100`);
+      if (el.dataset.dot != null) { const [v, w, h] = el.dataset.g.split(',').map(Number), [x, y] = stadium(v, v, w, h, f), dot = svg.querySelector(`.runner[data-i="${el.dataset.dot}"]`);
+        dot.setAttribute('cx', x.toFixed(1)); dot.setAttribute('cy', y.toFixed(1)); dot.setAttribute('opacity', +el.dataset.f > 0 && f < .995 ? 1 : 0); } });
+    if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
 
 function render(d) {
   lastData = d; const m = M = build(d); const q = m.q, t = m.days[m.tk] || { km: 0, kcal: 0, steps: 0, items: [] };
@@ -533,18 +566,19 @@ function render(d) {
 
   // Rings
   const tgt = m.target || GOAL_KM;
-  $('m-move').innerHTML = `${fmtInt(t.kcal)}<small>/${GOAL_CAL} kcal</small>`;
-  $('m-dist').innerHTML = `${t.km.toFixed(2)}<small>/${tgt} km</small>`;
+  $('m-move').innerHTML = `${fmtInt(t.kcal)}<small>/${GOAL_CAL}</small>`;
+  $('m-dist').textContent = t.km.toFixed(2);
+  $('m-dist-u').textContent = `KM TODAY · GOAL ${tgt}`;
+  $('m-dist2').innerHTML = `${t.km.toFixed(1)}<small>/${tgt} km</small>`;
   $('m-steps').innerHTML = `${fmtInt(t.steps)}<small>/${fmtInt(GOAL_STEPS)}</small>`;
   m.fr = [t.kcal / GOAL_CAL, t.km / tgt, t.steps / GOAL_STEPS];
+  $('track').innerHTML = trackSvg(340, 144, [9, 22, 35], 9.5, m.fr, true);
 
   // Week of mini rings, Monday to Sunday
   const mon = addDays(m.today, -((m.today.getDay() + 6) % 7));
   $('week').innerHTML = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((l, i) => { const dt = addDays(mon, i), k = ymd(dt), o = m.days[k] || { kcal: 0, km: 0, steps: 0 }, fu = dt > m.today;
     const fr = fu ? [0, 0, 0] : [o.kcal / GOAL_CAL, o.km / (k === m.tk ? tgt : GOAL_KM), o.steps / GOAL_STEPS];
-    const arcs = [[15, 'var(--move)', 94.25], [10.5, 'var(--dist)', 65.97], [6, 'var(--steps)', 37.7]].map(([r, c, C], j) =>
-      `<circle cx="17" cy="17" r="${r}" stroke="${c}" stroke-opacity=".22"/><circle class="arc" cx="17" cy="17" r="${r}" stroke="${c}" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-c="${C}" data-f="${Math.min(1, fr[j]).toFixed(3)}" style="transition-delay:${i * 70}ms"/>`).join('');
-    return `<div class="d${k === m.tk ? ' t' : ''}${fu ? ' f' : ''}" title="${dayLabel(dt)}: ${o.km.toFixed(1)} km, ${fmtInt(o.kcal)} kcal"><svg viewBox="0 0 34 34"><g transform="rotate(-90 17 17)" fill="none" stroke-width="3.6" stroke-linecap="round">${arcs}</g></svg><b>${l}</b></div>`; }).join('');
+    return `<div class="d${k === m.tk ? ' t' : ''}${fu ? ' f' : ''}" title="${dayLabel(dt)}: ${o.km.toFixed(1)} km, ${fmtInt(o.kcal)} kcal"><svg viewBox="0 0 40 28">${trackSvg(40, 28, [2.6, 7, 11.4], 3.2, fr, false)}</svg><b>${l}</b></div>`; }).join('');
 
   // Plan
   const doneSet = new Set(t.items.filter((i) => i.kind === 'str').map((i) => String(i.name).toLowerCase()));
@@ -650,20 +684,13 @@ function renderHistory() {
 // Animate rings and bars from empty each time the app comes to the screen
 function settle() {
   const m = M; if (!m) return;
-  const go = () => {
-    RING.forEach(([id, len], i) => setArc($(id), m.fr[i], len));
-    document.querySelectorAll('#week .arc').forEach((el) => setArc(el, +el.dataset.f, +el.dataset.c));
-    $('g-bar').style.width = (m.goalFrac * 100).toFixed(1) + '%';
-  };
+  const go = () => { $('g-bar').style.width = (m.goalFrac * 100).toFixed(1) + '%'; };
   if (wantIntro && document.visibilityState === 'visible') {
     wantIntro = false;
-    const arcs = [...RING.map(([id]) => $(id)), ...document.querySelectorAll('#week .arc')];
-    arcs.forEach((el) => { el.style.transition = 'none'; el.style.strokeDashoffset = el.getAttribute('stroke-dasharray'); });
     $('g-bar').style.transition = 'none'; $('g-bar').style.width = '0';
-    void document.body.offsetWidth;
-    arcs.forEach((el) => { el.style.transition = ''; }); $('g-bar').style.transition = '';
-    setTimeout(go, 120);
-  } else go();
+    void document.body.offsetWidth; $('g-bar').style.transition = '';
+    runLanes(false); setTimeout(go, 120);
+  } else { runLanes(true); go(); }
   celebrate(m);
 }
 
