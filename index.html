@@ -65,26 +65,8 @@ section.tab { display: none; } section.tab.on { display: block; animation: fade 
 @keyframes pan { to { transform: translateX(-390px); } }
 .scene .track { animation: dash .5s linear infinite; } @keyframes dash { to { stroke-dashoffset: -24; } }
 .scene .sun { animation: glow 4s ease-in-out infinite alternate; } @keyframes glow { to { opacity: .8; } }
-.runner { fill: #0a090d; stroke: #0a090d; stroke-linecap: round; animation: bob .36s ease-in-out infinite; }
-@keyframes bob { 50% { transform: translateY(-3.5px); } }
-.runner .limb, .runner .knee, .runner .fore { transform-box: view-box; }
-.runner line { stroke-width: 9; animation: slim 9s ease-in-out infinite alternate; }
-.runner .torso { stroke-width: 14; animation: slimT 9s ease-in-out infinite alternate; }
-@keyframes slim { 0%, 15% { stroke-width: 9.5; } 70%, 100% { stroke-width: 6.5; } }
-@keyframes slimT { 0%, 15% { stroke-width: 15; } 70%, 100% { stroke-width: 11; } }
-.runner .belly { stroke: none; rx: 16px; ry: 17px; animation: belly 9s ease-in-out infinite alternate; }
-@keyframes belly { 0%, 15% { rx: 16px; ry: 17px; } 70%, 100% { rx: 5.5px; ry: 12px; } }
-.runner .chest { stroke: none; rx: 9px; ry: 10px; animation: chest 9s ease-in-out infinite alternate; }
-@keyframes chest { 0%, 15% { rx: 9px; ry: 10px; } 70%, 100% { rx: 12.5px; ry: 9.5px; } }
-.legA { animation: leg .72s linear infinite; } .legB { animation: leg .72s linear infinite -.36s; }
-.kA { animation: knee .72s linear infinite; } .kB { animation: knee .72s linear infinite -.36s; }
-.armA { animation: arm .72s ease-in-out infinite -.36s; } .armB { animation: arm .72s ease-in-out infinite; }
-.fore { transform: rotate(-78deg); }
-@keyframes leg { 0% { transform: rotate(-36deg); } 50% { transform: rotate(30deg); } 100% { transform: rotate(-36deg); } }
-@keyframes knee { 0% { transform: rotate(8deg); } 40% { transform: rotate(18deg); } 62% { transform: rotate(95deg); } 85% { transform: rotate(40deg); } 100% { transform: rotate(8deg); } }
-@keyframes arm { 0% { transform: rotate(38deg); } 50% { transform: rotate(-42deg); } 100% { transform: rotate(38deg); } }
-.kgs .k1 { animation: k1 9s ease-in-out infinite alternate; } .kgs .k2 { animation: k2 9s ease-in-out infinite alternate; }
-@keyframes k1 { 0%, 35% { opacity: 1; } 55%, 100% { opacity: 0; } } @keyframes k2 { 0%, 45% { opacity: 0; } 65%, 100% { opacity: 1; } }
+#rn .rf { fill: #0b0a0e; } #rn .rb { fill: #1d1418; }
+#rn { filter: drop-shadow(0 0 1.5px rgba(255,170,80,.9)) drop-shadow(0 0 10px rgba(255,140,40,.35)); }
 @media (prefers-reduced-motion: reduce) { .scene * { animation-duration: 0s !important; animation-iteration-count: 1 !important; } }
 
 /* body card */
@@ -269,6 +251,15 @@ nav.tabs button { flex: 1; display: flex; flex-direction: column; align-items: c
 nav.tabs button i { width: 24px; height: 24px; }
 nav.tabs button[aria-selected=true] { color: var(--or); font-weight: 600; } nav.tabs button[aria-selected=true] i { filter: drop-shadow(0 0 8px rgba(255,154,31,.55)); }
 
+/* plan sheet */
+.scrim { position: fixed; inset: 0; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 10; }
+.scrim.on { opacity: 1; pointer-events: auto; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; max-width: 480px; margin: 0 auto; max-height: 88vh; overflow-y: auto; background: #151a24; border-radius: 26px 26px 0 0; border-top: 1px solid rgba(255,255,255,.08); padding: 8px 16px calc(var(--safe-b) + 24px); transform: translateY(105%); transition: transform .35s cubic-bezier(.2,.8,.2,1); z-index: 11; }
+.sheet.on { transform: none; }
+.grab { width: 42px; height: 5px; border-radius: 3px; background: var(--s3); margin: 4px auto 12px; }
+.sheet .top { display: flex; justify-content: space-between; align-items: center; }
+.sheet .top b { font-size: 20px; font-weight: 700; } .sheet .top button { color: var(--or); font-weight: 600; }
+
 /* toast */
 .toast { position: fixed; left: 12px; right: 12px; top: calc(var(--safe-t) + 10px); max-width: 456px; margin: 0 auto; display: flex; gap: 12px; align-items: center; background: rgba(32,38,51,.96); backdrop-filter: blur(16px); border-radius: 18px; padding: 12px 14px; box-shadow: 0 12px 36px rgba(0,0,0,.5), 0 0 0 1px rgba(255,154,31,.35); transform: translateY(-160%); transition: transform .5s cubic-bezier(.2,1.2,.3,1); z-index: 20; }
 .toast.on { transform: none; } .toast .medal { width: 42px; height: 42px; margin: 0; flex: none; } .toast .medal svg.ic { width: 20px; height: 20px; }
@@ -295,19 +286,11 @@ nav.tabs button[aria-selected=true] { color: var(--or); font-weight: 600; } nav.
         <g class="near"><path d="M0 200 L60 190 L120 198 L190 184 L250 196 L320 186 L390 194 L450 190 L510 198 L580 184 L640 196 L710 186 L780 194 V300 H0Z" fill="#241a1f"/></g>
         <rect y="205" width="390" height="95" fill="#100d12"/>
         <line class="track" x1="0" y1="206" x2="390" y2="206" stroke="#3a2a2a" stroke-width="2" stroke-dasharray="14 10"/>
-        <g transform="translate(318 206) scale(1.5) translate(-320 -206)"><g class="runner">
-          <g class="limb legB" style="transform-origin:320px 165px"><line x1="320" y1="165" x2="320" y2="186"/><g class="knee kB" style="transform-origin:320px 186px"><line x1="320" y1="186" x2="320" y2="205"/></g></g>
-          <g class="limb armB" style="transform-origin:326px 130px"><line x1="326" y1="130" x2="326" y2="146"/><g class="fore" style="transform-origin:326px 146px"><line x1="326" y1="146" x2="326" y2="159"/></g></g>
-          <line class="torso" x1="320" y1="164" x2="326" y2="130"/>
-          <ellipse class="belly" cx="326" cy="152"/>
-          <ellipse class="chest" cx="327" cy="137"/>
-          <circle cx="329" cy="117" r="8"/>
-          <g class="limb legA" style="transform-origin:320px 165px"><line x1="320" y1="165" x2="320" y2="186"/><g class="knee kA" style="transform-origin:320px 186px"><line x1="320" y1="186" x2="320" y2="205"/></g></g>
-          <g class="limb armA" style="transform-origin:326px 130px"><line x1="326" y1="130" x2="326" y2="146"/><g class="fore" style="transform-origin:326px 146px"><line x1="326" y1="146" x2="326" y2="159"/></g></g>
-        </g></g>
+        <ellipse cx="322" cy="206" rx="34" ry="4" fill="#000" opacity=".45"/>
+        <g transform="translate(322 207) scale(.86)"><g id="rn"></g></g>
         <g class="kgs" font-family="Poppins, sans-serif" font-weight="700" font-size="12" text-anchor="middle">
-          <g class="k1"><rect x="196" y="112" width="70" height="22" rx="11" fill="rgba(255,154,31,.18)" stroke="rgba(255,154,31,.6)"/><text x="231" y="127" fill="#FFB547" id="kg-now">76 kg</text></g>
-          <g class="k2"><rect x="196" y="112" width="70" height="22" rx="11" fill="rgba(74,222,128,.16)" stroke="rgba(74,222,128,.6)"/><text x="231" y="127" fill="#86EFAC">70.5 kg</text></g>
+          <g id="kgA"><rect x="196" y="112" width="70" height="22" rx="11" fill="rgba(255,154,31,.18)" stroke="rgba(255,154,31,.6)"/><text x="231" y="127" fill="#FFB547" id="kg-now">76 kg</text></g>
+          <g id="kgB" style="opacity:0"><rect x="196" y="112" width="70" height="22" rx="11" fill="rgba(74,222,128,.16)" stroke="rgba(74,222,128,.6)"/><text x="231" y="127" fill="#86EFAC">70.5 kg</text></g>
         </g>
       </svg>
       <div class="shade"></div>
@@ -368,13 +351,6 @@ nav.tabs button[aria-selected=true] { color: var(--or); font-weight: 600; } nav.
     </div>
   </section>
 
-  <!-- PLAN -->
-  <section class="tab" id="tab-plan" data-title="Plan">
-    <div class="pad"><header><div><div class="date" data-date></div><h2>Plan</h2></div></header>
-      <div id="plan-week"></div>
-    </div>
-  </section>
-
   <!-- PROGRESS -->
   <section class="tab" id="tab-progress" data-title="Progress">
     <div class="pad"><header><div><div class="date" data-date></div><h2>Progress</h2></div></header>
@@ -401,9 +377,15 @@ nav.tabs button[aria-selected=true] { color: var(--or); font-weight: 600; } nav.
   </section>
 </div>
 
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t">
+  <div class="grab"></div>
+  <div class="top"><b id="sheet-t">This week's plan</b><button id="sheet-done">Done</button></div>
+  <div id="plan-week"></div>
+</div>
+
 <nav class="tabs" aria-label="Sections"><div class="in" role="tablist">
   <button data-tab="today" role="tab" aria-selected="true"><i data-i="house"></i>Home</button>
-  <button data-tab="plan" role="tab" aria-selected="false"><i data-i="cal"></i>Plan</button>
   <button data-tab="progress" role="tab" aria-selected="false"><i data-i="chart"></i>Progress</button>
   <button data-tab="history" role="tab" aria-selected="false"><i data-i="hist"></i>History</button>
 </div></nav>
@@ -673,6 +655,61 @@ function planTarget(r) { // "3 x 20", "3 x 60 sec", "3 x 10 each arm" + weight
 }
 
 
+// ---------- hero: a runner who slims down as he runs (procedural, drawn every frame) ----------
+(function runner() {
+  const g = document.getElementById('rn'); if (!g) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); g.appendChild(e); return e; };
+  const back = [mk('path', { class: 'rb' }), mk('path', { class: 'rb' })];   // far arm, far leg
+  const body = mk('path', { class: 'rf' }), head = mk('circle', { class: 'rf', r: 11 });
+  const front = [mk('path', { class: 'rf' }), mk('path', { class: 'rf' })]; // near leg, near arm
+  const R = Math.PI / 180, lerp = (a, b, t) => a + (b - a) * t;
+  // capsule tapering from r1 at (x1,y1) to r2 at (x2,y2)
+  function cap(x1, y1, r1, x2, y2, r2) {
+    const a = Math.atan2(y2 - y1, x2 - x1), n = a + Math.PI / 2, c = Math.cos(n), s = Math.sin(n);
+    return `M${x1 + c * r1} ${y1 + s * r1} L${x2 + c * r2} ${y2 + s * r2} A${r2} ${r2} 0 0 0 ${x2 - c * r2} ${y2 - s * r2} L${x1 - c * r1} ${y1 - s * r1} A${r1} ${r1} 0 0 0 ${x1 + c * r1} ${y1 + s * r1}Z`;
+  }
+  // smooth closed outline through points (Catmull-Rom to Bezier)
+  function blob(p) { let d = `M${p[0][0]} ${p[0][1]}`; const n = p.length;
+    for (let i = 0; i < n; i++) { const p0 = p[(i - 1 + n) % n], p1 = p[i], p2 = p[(i + 1) % n], p3 = p[(i + 2) % n];
+      d += ` C${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]} ${p2[1]}`; }
+    return d + 'Z'; }
+  const rot = (x, y, a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
+  function leg(hx, hy, ph, f) { // ph: 0..1 gait phase
+    const s = Math.sin(2 * Math.PI * ph), th = (32 * s - 4) * R;            // thigh swing, + is forward
+    const kn = (12 + 78 * Math.pow(Math.max(0, Math.sin(2 * Math.PI * (ph + .62))), 1.4)) * R; // knee bends on the back swing
+    const kx = hx + Math.sin(th) * 37, ky = hy + Math.cos(th) * 37, sa = th - kn;
+    const ax = kx + Math.sin(sa) * 35, ay = ky + Math.cos(sa) * 35, fa = sa + 90 * R - 10 * R;
+    const tx = ax + Math.sin(fa) * 13, ty = ay + Math.cos(fa) * 13;
+    return cap(hx, hy, lerp(12.5, 8.6, f), kx, ky, lerp(7.2, 5.6, f)) + cap(kx, ky, lerp(6, 5.2, f), ax, ay, 3.6) + cap(ax, ay, 4, tx, ty, 3.4);
+  }
+  function arm(sx, sy, ph, f) {
+    const sw = -(36 * Math.sin(2 * Math.PI * ph)) * R, ex = sx + Math.sin(sw) * 27, ey = sy + Math.cos(sw) * 27, fa = sw + 95 * R;
+    const wx = ex + Math.sin(fa) * 23, wy = ey + Math.cos(fa) * 23;
+    return cap(sx, sy, lerp(6.6, 6.2, f), ex, ey, lerp(5, 4.4, f)) + cap(ex, ey, 4.4, wx, wy, 3.4) + `M${wx + 4.2} ${wy}a4.2 4.2 0 1 0 -8.4 0a4.2 4.2 0 1 0 8.4 0`;
+  }
+  const kgA = document.getElementById('kgA'), kgB = document.getElementById('kgB');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function frame(ms) {
+    const t = ms / 1000, ph = (t / .72) % 1, cyc = (t % 11) / 11;
+    // hold heavy 1.5 s, slim down over 4.5 s, hold fit 3.5 s, ease back 1.5 s
+    const sm = (x) => x * x * (3 - 2 * x), f = cyc < .14 ? 0 : cyc < .55 ? sm((cyc - .14) / .41) : cyc < .86 ? 1 : 1 - sm((cyc - .86) / .14);
+    const bob = -Math.abs(Math.cos(2 * Math.PI * ph)) * 5, hx = 0, hy = -70 + bob, lean = lerp(9, 13, f) * R;
+    // torso outline in its own frame (y up = negative), then leaned forward
+    const belly = lerp(25, 8.5, f), chest = lerp(12, 13.5, f), backW = lerp(12, 13, f), waistB = lerp(12.5, 7.5, f);
+    const P = [[lerp(11, 7, f), 2], [lerp(belly * .8, 8, f), -7], [belly, -19], [lerp(17, 11, f), -32], [chest, -44], [6, -56], [-5, -57], [-backW, -48], [-waistB, -26], [-lerp(12, 8, f), 2]]
+      .map(([x, y]) => { const [rx, ry] = rot(x, y, lean); return [hx + rx, hy + ry]; });
+    body.setAttribute('d', blob(P));
+    const [shx, shy] = rot(1, -50, lean), [nkx, nky] = rot(4, -66, lean);
+    head.setAttribute('cx', hx + nkx); head.setAttribute('cy', hy + nky);
+    front[0].setAttribute('d', leg(hx, hy, ph, f)); back[1].setAttribute('d', leg(hx, hy, ph + .5, f));
+    front[1].setAttribute('d', arm(hx + shx, hy + shy, ph + .5, f)); back[0].setAttribute('d', arm(hx + shx - 3, hy + shy, ph, f));
+    if (kgA) { kgA.style.opacity = String(1 - f); kgB.style.opacity = String(f); }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
 // ---------- render ----------
 let lastData = null, M = null, wantIntro = true, filter = 'all';
 const PLAY_I = `<svg viewBox="0 0 24 24" stroke="none"><path d="${'M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z'}"/></svg>`;
@@ -752,12 +789,14 @@ function render(d) {
   if (cur) { const w = cur[1], yv = near(1, 1.5);
     $('bd-date').textContent = `Weighed ${cur[0].getDate()} ${MON[cur[0].getMonth()]}`;
     $('b3').innerHTML = [[LI.scale, `${w.toFixed(2)}<small>kg</small>`, yv ? dl(w, yv[1], 2) + ' kg' : ''], [LI.gauge, bmiOf(w).toFixed(1), yv ? dl(bmiOf(w), bmiOf(yv[1]), 2) : ''], [LI.zap, `${fatOf(w).toFixed(1)}<small>%</small>`, yv ? dl(fatOf(w), fatOf(yv[1]), 1) + '%' : '']]
-      .map(([ic, v, y], i) => `<div><label><i>${svgI(ic)}</i>${['Weight', 'BMI', 'Body fat'][i]}</label><b>${v}</b><div class="y">${y ? y + ' <span class="na">vs yesterday</span>' : '<span class="na">—</span>'}</div></div>`).join('');
+      .map(([ic, v, y], i) => `<div><label><i>${svgI(ic)}</i>${['Weight', 'BMI', 'Body fat'][i]}</label><b>${v}</b>${y ? `<div class="y">${y} <span class="na">vs yesterday</span></div>` : ''}</div>`).join('');
     const P = [['Yesterday', 1, 1.5], ['1 week', 7, 2], ['1 month', 30, 5], ['3 months', 91, 10], ['6 months', 182, 15], ['1 year', 365, 20]].map(([l, dd, tol]) => [l, near(dd, tol)]);
     P.push([`Since ${R[0][0].getDate()} ${MON[R[0][0].getMonth()]}`, R.length > 1 ? R[0] : null]);
-    $('bdelta').innerHTML = '<div class="r h"><div>Change vs</div><div>Weight</div><div>BMI</div><div>Body fat</div></div>' +
-      P.map(([l, p]) => `<div class="r"><div>${l}</div><div>${dl(w, p && p[1], 2)}</div><div>${dl(bmiOf(w), p && bmiOf(p[1]), 2)}</div><div>${dl(fatOf(w), p && fatOf(p[1]), 1)}</div></div>`).join('');
-  } else { $('b3').innerHTML = '<div class="empty" style="grid-column:1/-1">Send Claude your morning weight.</div>'; $('bdelta').innerHTML = ''; }
+    const PV = P.filter(([, p]) => p);
+    $('bdelta').innerHTML = !PV.length ? '' : '<div class="r h"><div>Change vs</div><div>Weight</div><div>BMI</div><div>Body fat</div></div>' +
+      PV.map(([l, p]) => `<div class="r"><div>${l}</div><div>${dl(w, p && p[1], 2)}</div><div>${dl(bmiOf(w), p && bmiOf(p[1]), 2)}</div><div>${dl(fatOf(w), p && fatOf(p[1]), 1)}</div></div>`).join('');
+  }
+  document.querySelector('.bodyc').style.display = cur ? '' : 'none';
 
   // Health & goals
   const best = (n) => m.lifts[n] ? Math.max(...m.lifts[n].s.map((x) => x.v)) : 0;
@@ -767,8 +806,9 @@ function render(d) {
     ['Running', wkKm.toFixed(1), 'km', Math.min(1, wkKm / 25), `${wkKm.toFixed(1)} / 25 km this week`, '#4ADE80', ICON.Cardio],
     ['Push-ups', best('Pushups') || '-', 'reps', Math.min(1, best('Pushups') / 30), `${best('Pushups')} / 30 in one set`, '#3B82F6', ICON.Chest],
     ['Plank', best('Plank') || '-', 'sec', Math.min(1, best('Plank') / 60), `${best('Plank')} / 60 sec`, '#A78BFA', ICON.Core]];
-  m.gfr = GL.map((g) => g[3]);
-  $('goals').innerHTML = GL.map((g) => `<div class="card"><div class="gt"><i style="color:${g[5]}">${svgI(g[6])}</i><div><label>${g[0]}</label><b>${g[1]}<small>${g[2]}</small></b></div></div><div class="gtr"><i style="background:${g[5]}"></i></div><div class="gf">${g[4]}</div></div>`).join('');
+  const GV = GL.filter((g) => g[1] !== '-' && !(typeof g[1] === 'number' && !g[1]));
+  m.gfr = GV.map((g) => g[3]);
+  $('goals').innerHTML = GV.map((g) => `<div class="card"><div class="gt"><i style="color:${g[5]}">${svgI(g[6])}</i><div><label>${g[0]}</label><b>${g[1]}<small>${g[2]}</small></b></div></div><div class="gtr"><i style="background:${g[5]}"></i></div><div class="gf">${g[4]}</div></div>`).join('');
 
   // Progress: journey
   journey(m);
@@ -890,7 +930,13 @@ function showTab(name) {
   if (name === 'today') { wantIntro = true; if (M) settle(); }
 }
 document.querySelectorAll('nav.tabs button').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
-$('feat').onclick = () => showTab('plan'); $('view-plan').onclick = () => showTab('plan');
+function openSheet() { $('scrim').classList.add('on'); $('sheet').classList.add('on'); document.body.classList.add('lock'); $('sheet').scrollTop = 0; }
+function closeSheet() { $('scrim').classList.remove('on'); $('sheet').classList.remove('on'); document.body.classList.remove('lock'); }
+$('feat').onclick = openSheet; $('view-plan').onclick = openSheet; $('scrim').onclick = closeSheet; $('sheet-done').onclick = closeSheet;
+let sy = null;
+$('sheet').addEventListener('touchstart', (e) => { sy = $('sheet').scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+$('sheet').addEventListener('touchmove', (e) => { if (sy != null) { const dy = Math.max(0, e.touches[0].clientY - sy); $('sheet').style.transform = dy ? `translateY(${dy}px)` : ''; } }, { passive: true });
+$('sheet').addEventListener('touchend', (e) => { if (sy != null) { const dy = e.changedTouches[0].clientY - sy; $('sheet').style.transform = ''; if (dy > 90) closeSheet(); } sy = null; });
 $('bell').onclick = () => { $('bell-dot').classList.remove('on'); showTab('progress'); goSeg(4); };
 const segBtns = Array.from(document.querySelectorAll('#seg button'));
 function goSeg(i) { $('pager').scrollTo({ left: i * ($('pager').clientWidth + 16), behavior: 'smooth' }); }
