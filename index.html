@@ -65,7 +65,7 @@ section.tab { display: none; } section.tab.on { display: block; animation: fade 
 @keyframes pan { to { transform: translateX(-390px); } }
 .scene .track { animation: dash .5s linear infinite; } @keyframes dash { to { stroke-dashoffset: -24; } }
 .scene .sun { animation: glow 4s ease-in-out infinite alternate; } @keyframes glow { to { opacity: .8; } }
-.lot { position: absolute; right: -8px; top: calc(var(--safe-t) + 70px); width: 170px; height: 170px; filter: brightness(0) drop-shadow(0 0 1.5px rgba(255,170,80,.95)) drop-shadow(0 0 12px rgba(255,140,40,.45)); opacity: 0; transition: opacity .6s; }
+.lot { position: absolute; right: 6px; top: calc(var(--safe-t) + 62px); width: 176px; height: 176px; filter: brightness(0) drop-shadow(0 0 1.5px rgba(255,170,80,.95)) drop-shadow(0 0 12px rgba(255,140,40,.45)); opacity: 0; transition: opacity .6s; }
 .lot.on { opacity: 1; }
 .kgs .k1 { animation: k1 9s ease-in-out infinite alternate; } .kgs .k2 { animation: k2 9s ease-in-out infinite alternate; }
 @keyframes k1 { 0%, 35% { opacity: 1; } 55%, 100% { opacity: 0; } } @keyframes k2 { 0%, 45% { opacity: 0; } 65%, 100% { opacity: 1; } }
