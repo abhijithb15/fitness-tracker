@@ -94,6 +94,8 @@ header h1 { margin: 0; font: 700 34px/1 var(--disp); letter-spacing: .3px; }
 .row.link .t { font-size: 14px; }
 .row.link svg.chev { width: 16px; height: 16px; color: var(--t3); }
 .rv { font: 700 18px var(--disp); color: var(--t2); }
+.chg { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 6px; font-size: 11.5px; font-weight: 700; line-height: 18px; vertical-align: 1px; }
+.chg.up { background: rgba(79,214,130,.16); color: var(--up); } .chg.dip { background: rgba(255,178,36,.16); color: var(--dip); } .chg.nw { background: var(--s2); color: var(--t2); }
 
 /* two-up */
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -502,6 +504,20 @@ function awards(m) {
 const medal = (a, big) => { const r = 33, C = 2 * Math.PI * r;
   return `<div class="medal" style="background:radial-gradient(circle at 35% 30%, ${a.c}, ${a.c}99 70%);${a.done ? `box-shadow:0 0 18px ${a.c}55` : ''}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${a.ic}</svg>${!a.done && !big ? `<svg class="pr" viewBox="0 0 70 70"><circle cx="35" cy="35" r="${r}" fill="none" stroke="${a.c}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - a.p)).toFixed(1)}"/></svg>` : ''}</div>`; };
 
+// Change against the last logged session: "+1 rep", "+2.5 kg", "+5 sec"
+function prevSession(m, name, k) { const L = m.lifts[name]; if (!L) return null; const s = L.s.filter((x) => x.k < k); return s.length ? s[s.length - 1] : null; }
+function chg(now, prev) {
+  if (!prev) return '<span class="chg nw">First time</span>';
+  const out = []; const dv = (now.v || 0) - (prev.v || 0), dw = Math.round(((now.w || 0) - (prev.w || 0)) * 100) / 100;
+  if (now.v && dv) out.push([dv > 0, (dv > 0 ? '+' : '−') + Math.abs(dv) + (now.unit === 'sec' ? ' sec' : Math.abs(dv) === 1 ? ' rep' : ' reps')]);
+  if (now.w != null && dw) out.push([dw > 0, (dw > 0 ? '+' : '−') + Math.abs(dw) + ' kg']);
+  return out.map(([u, t]) => `<span class="chg ${u ? 'up' : 'dip'}">${t}</span>`).join('');
+}
+function planTarget(r) { // "3 x 20", "3 x 60 sec", "3 x 10 each arm" + weight
+  const m = String(r[3]).match(/(\d+)\s*[x×]\s*(\d+)\s*(sec)?/i); if (!m) return null;
+  return { v: +m[2], unit: m[3] ? 'sec' : 'reps', w: r[4] ? num(r[4]) : null };
+}
+
 // ---------- render ----------
 let lastData = null, M = null, wantIntro = true, filter = 'all';
 const RING = [['r-move', 377], ['r-dist', 282.7], ['r-steps', 188.5]];
@@ -537,7 +553,8 @@ function render(d) {
   const vids = {}; (d.videos || []).forEach((v) => { vids[String(v[0]).toLowerCase()] = v[1]; });
   const vlink = (ex) => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(vids[String(ex).toLowerCase()] || (nice(ex) + ' proper form'));
   const rowHtml = (r, mark, notes) => { const done = mark && isDone(r), w = wt(r[4]), walk = r[1] === 'Run' && /walk/i.test(r[3]);
-    return `<div class="row${done ? ' done' : ''}">${tile(r[1] === 'Run' ? (walk ? 'Walk' : 'Cardio') : r[2])}<div><div class="t">${esc(r[1] === 'Run' ? (walk ? 'Walk' : 'Run') : nice(r[1]))}</div><div class="s">${esc(r[3])}${w ? ' · ' + esc(w) : ''}</div>${notes && r[5] ? `<div class="nt">${esc(r[5])}</div>` : ''}</div>
+    const tg = r[1] === 'Run' ? null : planTarget(r), dayK = r._k || m.tk, ch = tg ? chg(tg, prevSession(m, r[1], dayK)) : '';
+    return `<div class="row${done ? ' done' : ''}">${tile(r[1] === 'Run' ? (walk ? 'Walk' : 'Cardio') : r[2])}<div><div class="t">${esc(r[1] === 'Run' ? (walk ? 'Walk' : 'Run') : nice(r[1]))}</div><div class="s">${esc(String(r[3]).replace(/\s*x\s*/i, ' × '))}${w ? ' · ' + esc(w) : ''}${ch}</div>${notes && r[5] && !String(r[5]).toLowerCase().includes(nice(r[1]).toLowerCase()) ? `<div class="nt">${esc(r[5])}</div>` : ''}</div>
       <div class="acts">${r[1] === 'Run' ? '' : `<a class="play" href="${vlink(r[1])}" target="_blank" rel="noopener" aria-label="Form videos for ${esc(nice(r[1]))}">${PLAY}</a>`}${mark ? `<span class="chk${done ? ' on' : ''}" aria-label="${done ? 'Done' : 'Not done yet'}">${done ? TICK : ''}</span>` : ''}</div></div>`; };
   const pt = m.planToday, nDone = pt.filter(isDone).length;
   const ordered = pt.slice().sort((a, b) => isDone(a) - isDone(b)), shown = ordered.slice(0, PLAN_ROWS), more = pt.length - shown.length;
@@ -551,7 +568,7 @@ function render(d) {
   $('open-week').onclick = openSheet;
   $('sheet-body').innerHTML = m.week.map(([k, rows]) => { const dt = parseDate(k, m.today), isT = k === m.tk;
     if (!rows.length) return ''; const nD = isT ? rows.filter(isDone).length : 0;
-    return `<h3>${isT ? 'Today' : (dt - m.today === 864e5 ? 'Tomorrow' : dayLabel(dt))}<small>${esc(rows[0][0])}${isT ? ` · ${nD} of ${rows.length}` : ''}</small></h3>` + rows.map((r) => rowHtml(r, isT, true)).join(''); }).join('') || '<div class="empty">Nothing planned yet. Ask Claude to plan your week.</div>';
+    return `<h3>${isT ? 'Today' : (dt - m.today === 864e5 ? 'Tomorrow' : dayLabel(dt))}<small>${esc(rows[0][0])}${isT ? ` · ${nD} of ${rows.length}` : ''}</small></h3>` + rows.map((r) => { r._k = k; return rowHtml(r, isT, true); }).join(''); }).join('') || '<div class="empty">Nothing planned yet. Ask Claude to plan your week.</div>';
 
   // Goal: normal BMI
   const target = BMI_KG, kg = m.avg7 || m.kg;
@@ -626,7 +643,7 @@ function renderHistory() {
     const items = o.items.filter((i) => filter === 'all' || i.kind === filter); if (!items.length) return '';
     const label = k === m.tk ? 'Today' : (m.today - dt === 864e5 ? 'Yesterday' : dayLabel(dt));
     return `<h2 class="day">${label}<small>${o.km > 0 ? o.km.toFixed(2) + ' km · ' : ''}${fmtInt(o.kcal)} kcal</small></h2><div class="list">` +
-      items.map((i) => `<div class="row">${tile(i.kind === 'run' ? (i.walk ? 'Walk' : 'Cardio') : i.group)}<div><div class="t">${esc(i.kind === 'run' ? i.name : nice(i.name))}</div><div class="s">${esc(i.how)}</div></div><div class="rv">${i.kcal ? fmtInt(i.kcal) : '-'}<small style="font-size:12px"> kcal</small></div></div>`).join('') + '</div>'; }).join('');
+      items.map((i) => `<div class="row">${tile(i.kind === 'run' ? (i.walk ? 'Walk' : 'Cardio') : i.group)}<div><div class="t">${esc(i.kind === 'run' ? i.name : nice(i.name))}</div><div class="s">${esc(i.how)}${i.kind === 'str' && (i.sec || i.reps) ? chg({ v: i.sec || i.reps, w: i.w, unit: i.sec ? 'sec' : 'reps' }, prevSession(m, i.name, k)) : ''}</div></div><div class="rv">${i.kcal ? fmtInt(i.kcal) : '-'}<small style="font-size:12px"> kcal</small></div></div>`).join('') + '</div>'; }).join('');
   $('log').innerHTML = html || '<h2 class="day">Recent</h2><div class="card empty">Nothing logged yet. Send Claude your first run.</div>';
 }
 
