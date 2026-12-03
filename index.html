@@ -65,8 +65,10 @@ section.tab { display: none; } section.tab.on { display: block; animation: fade 
 @keyframes pan { to { transform: translateX(-390px); } }
 .scene .track { animation: dash .5s linear infinite; } @keyframes dash { to { stroke-dashoffset: -24; } }
 .scene .sun { animation: glow 4s ease-in-out infinite alternate; } @keyframes glow { to { opacity: .8; } }
-#rn .rf { fill: #0b0a0e; } #rn .rb { fill: #1d1418; }
-#rn { filter: drop-shadow(0 0 1.5px rgba(255,170,80,.9)) drop-shadow(0 0 10px rgba(255,140,40,.35)); }
+.lot { position: absolute; right: -8px; top: calc(var(--safe-t) + 70px); width: 170px; height: 170px; filter: brightness(0) drop-shadow(0 0 1.5px rgba(255,170,80,.95)) drop-shadow(0 0 12px rgba(255,140,40,.45)); opacity: 0; transition: opacity .6s; }
+.lot.on { opacity: 1; }
+.kgs .k1 { animation: k1 9s ease-in-out infinite alternate; } .kgs .k2 { animation: k2 9s ease-in-out infinite alternate; }
+@keyframes k1 { 0%, 35% { opacity: 1; } 55%, 100% { opacity: 0; } } @keyframes k2 { 0%, 45% { opacity: 0; } 65%, 100% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .scene * { animation-duration: 0s !important; animation-iteration-count: 1 !important; } }
 
 /* body card */
@@ -75,6 +77,12 @@ section.tab { display: none; } section.tab.on { display: block; animation: fade 
 .b3 label { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--t2); } .b3 label i { width: 16px; height: 16px; }
 .b3 b { display: block; font-size: 24px; font-weight: 700; line-height: 1.2; margin-top: 2px; font-variant-numeric: tabular-nums; } .b3 b small { font-size: 12px; font-weight: 500; color: var(--t2); margin-left: 2px; }
 .b3 .y { font-size: 11.5px; font-weight: 600; }
+.tick { margin-top: 12px; height: 44px; overflow: hidden; border-radius: 14px; background: rgba(74,222,128,.08); border: 1px solid rgba(74,222,128,.18); position: relative; }
+.tk { position: absolute; inset: 0; display: flex; align-items: center; gap: 10px; padding: 0 14px; font-size: 13px; animation: tkin .5s cubic-bezier(.2,.8,.2,1); }
+.tk.out { animation: tkout .4s ease-in forwards; }
+@keyframes tkin { from { transform: translateY(100%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes tkout { to { transform: translateY(-100%); opacity: 0; } }
+.tk .p { color: var(--t2); min-width: 78px; } .tk b { font-weight: 700; } .tk .sep { color: var(--t3); }
 .dt { margin-top: 14px; border-top: 1px solid var(--sep); }
 .dt .r { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; padding: 8px 0; border-bottom: 1px solid var(--sep); font-size: 13px; align-items: center; }
 .dt .r.h { color: var(--t3); font-size: 11.5px; padding: 8px 0 4px; }
@@ -286,13 +294,13 @@ nav.tabs button[aria-selected=true] { color: var(--or); font-weight: 600; } nav.
         <g class="near"><path d="M0 200 L60 190 L120 198 L190 184 L250 196 L320 186 L390 194 L450 190 L510 198 L580 184 L640 196 L710 186 L780 194 V300 H0Z" fill="#241a1f"/></g>
         <rect y="205" width="390" height="95" fill="#100d12"/>
         <line class="track" x1="0" y1="206" x2="390" y2="206" stroke="#3a2a2a" stroke-width="2" stroke-dasharray="14 10"/>
-        <ellipse cx="322" cy="206" rx="34" ry="4" fill="#000" opacity=".45"/>
-        <g transform="translate(322 207) scale(.86)"><g id="rn"></g></g>
+        <ellipse cx="318" cy="207" rx="40" ry="4" fill="#000" opacity=".45"/>
         <g class="kgs" font-family="Poppins, sans-serif" font-weight="700" font-size="12" text-anchor="middle">
-          <g id="kgA"><rect x="196" y="112" width="70" height="22" rx="11" fill="rgba(255,154,31,.18)" stroke="rgba(255,154,31,.6)"/><text x="231" y="127" fill="#FFB547" id="kg-now">76 kg</text></g>
-          <g id="kgB" style="opacity:0"><rect x="196" y="112" width="70" height="22" rx="11" fill="rgba(74,222,128,.16)" stroke="rgba(74,222,128,.6)"/><text x="231" y="127" fill="#86EFAC">70.5 kg</text></g>
+          <g class="k1"><rect x="196" y="112" width="70" height="22" rx="11" fill="rgba(255,154,31,.18)" stroke="rgba(255,154,31,.6)"/><text x="231" y="127" fill="#FFB547" id="kg-now">76 kg</text></g>
+          <g class="k2"><rect x="196" y="112" width="70" height="22" rx="11" fill="rgba(74,222,128,.16)" stroke="rgba(74,222,128,.6)"/><text x="231" y="127" fill="#86EFAC">70.5 kg</text></g>
         </g>
       </svg>
+      <canvas class="lot" id="lot" width="440" height="440" aria-hidden="true"></canvas>
       <div class="shade"></div>
       <div class="topbar">
         <div class="me"><div class="av">A</div><b>Dr. Abhijith B</b><i data-i="down"></i></div>
@@ -317,8 +325,7 @@ nav.tabs button[aria-selected=true] { color: var(--or); font-weight: 600; } nav.
       <div class="card bodyc">
         <div class="hd"><b>Body</b><span id="bd-date"></span></div>
         <div class="b3" id="b3"></div>
-        <div class="dt" id="bdelta"></div>
-        <div class="fine">Body fat is an estimate from BMI and age until you measure it.</div>
+        <div class="tick" id="tick"><div class="tk" id="tk"></div></div>
       </div>
 
       <div class="card jc">
@@ -655,61 +662,15 @@ function planTarget(r) { // "3 x 20", "3 x 60 sec", "3 x 10 each arm" + weight
 }
 
 
-// ---------- hero: a runner who slims down as he runs (procedural, drawn every frame) ----------
-(function runner() {
-  const g = document.getElementById('rn'); if (!g) return;
-  const NS = 'http://www.w3.org/2000/svg';
-  const mk = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); g.appendChild(e); return e; };
-  const back = [mk('path', { class: 'rb' }), mk('path', { class: 'rb' })];   // far arm, far leg
-  const body = mk('path', { class: 'rf' }), head = mk('circle', { class: 'rf', r: 11 });
-  const front = [mk('path', { class: 'rf' }), mk('path', { class: 'rf' })]; // near leg, near arm
-  const R = Math.PI / 180, lerp = (a, b, t) => a + (b - a) * t;
-  // capsule tapering from r1 at (x1,y1) to r2 at (x2,y2)
-  function cap(x1, y1, r1, x2, y2, r2) {
-    const a = Math.atan2(y2 - y1, x2 - x1), n = a + Math.PI / 2, c = Math.cos(n), s = Math.sin(n);
-    return `M${x1 + c * r1} ${y1 + s * r1} L${x2 + c * r2} ${y2 + s * r2} A${r2} ${r2} 0 0 0 ${x2 - c * r2} ${y2 - s * r2} L${x1 - c * r1} ${y1 - s * r1} A${r1} ${r1} 0 0 0 ${x1 + c * r1} ${y1 + s * r1}Z`;
-  }
-  // smooth closed outline through points (Catmull-Rom to Bezier)
-  function blob(p) { let d = `M${p[0][0]} ${p[0][1]}`; const n = p.length;
-    for (let i = 0; i < n; i++) { const p0 = p[(i - 1 + n) % n], p1 = p[i], p2 = p[(i + 1) % n], p3 = p[(i + 2) % n];
-      d += ` C${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]} ${p2[1]}`; }
-    return d + 'Z'; }
-  const rot = (x, y, a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
-  function leg(hx, hy, ph, f) { // ph: 0..1 gait phase
-    const s = Math.sin(2 * Math.PI * ph), th = (32 * s - 4) * R;            // thigh swing, + is forward
-    const kn = (12 + 78 * Math.pow(Math.max(0, Math.sin(2 * Math.PI * (ph + .62))), 1.4)) * R; // knee bends on the back swing
-    const kx = hx + Math.sin(th) * 37, ky = hy + Math.cos(th) * 37, sa = th - kn;
-    const ax = kx + Math.sin(sa) * 35, ay = ky + Math.cos(sa) * 35, fa = sa + 90 * R - 10 * R;
-    const tx = ax + Math.sin(fa) * 13, ty = ay + Math.cos(fa) * 13;
-    return cap(hx, hy, lerp(12.5, 8.6, f), kx, ky, lerp(7.2, 5.6, f)) + cap(kx, ky, lerp(6, 5.2, f), ax, ay, 3.6) + cap(ax, ay, 4, tx, ty, 3.4);
-  }
-  function arm(sx, sy, ph, f) {
-    const sw = -(36 * Math.sin(2 * Math.PI * ph)) * R, ex = sx + Math.sin(sw) * 27, ey = sy + Math.cos(sw) * 27, fa = sw + 95 * R;
-    const wx = ex + Math.sin(fa) * 23, wy = ey + Math.cos(fa) * 23;
-    return cap(sx, sy, lerp(6.6, 6.2, f), ex, ey, lerp(5, 4.4, f)) + cap(ex, ey, 4.4, wx, wy, 3.4) + `M${wx + 4.2} ${wy}a4.2 4.2 0 1 0 -8.4 0a4.2 4.2 0 1 0 8.4 0`;
-  }
-  const kgA = document.getElementById('kgA'), kgB = document.getElementById('kgB');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function frame(ms) {
-    const t = ms / 1000, ph = (t / .72) % 1, cyc = (t % 11) / 11;
-    // hold heavy 1.5 s, slim down over 4.5 s, hold fit 3.5 s, ease back 1.5 s
-    const sm = (x) => x * x * (3 - 2 * x), f = cyc < .14 ? 0 : cyc < .55 ? sm((cyc - .14) / .41) : cyc < .86 ? 1 : 1 - sm((cyc - .86) / .14);
-    const bob = -Math.abs(Math.cos(2 * Math.PI * ph)) * 5, hx = 0, hy = -70 + bob, lean = lerp(9, 13, f) * R;
-    // torso outline in its own frame (y up = negative), then leaned forward
-    const belly = lerp(25, 8.5, f), chest = lerp(12, 13.5, f), backW = lerp(12, 13, f), waistB = lerp(12.5, 7.5, f);
-    const P = [[lerp(11, 7, f), 2], [lerp(belly * .8, 8, f), -7], [belly, -19], [lerp(17, 11, f), -32], [chest, -44], [6, -56], [-5, -57], [-backW, -48], [-waistB, -26], [-lerp(12, 8, f), 2]]
-      .map(([x, y]) => { const [rx, ry] = rot(x, y, lean); return [hx + rx, hy + ry]; });
-    body.setAttribute('d', blob(P));
-    const [shx, shy] = rot(1, -50, lean), [nkx, nky] = rot(4, -66, lean);
-    head.setAttribute('cx', hx + nkx); head.setAttribute('cy', hy + nky);
-    front[0].setAttribute('d', leg(hx, hy, ph, f)); back[1].setAttribute('d', leg(hx, hy, ph + .5, f));
-    front[1].setAttribute('d', arm(hx + shx, hy + shy, ph + .5, f)); back[0].setAttribute('d', arm(hx + shx - 3, hy + shy, ph, f));
-    if (kgA) { kgA.style.opacity = String(1 - f); kgB.style.opacity = String(f); }
-    if (!reduce) requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
+// Hero runner: free "man running" animation by AARTHI B N (LottieFiles, Lottie Simple License), shown as a silhouette
+(async function hero() {
+  try {
+    const { DotLottie } = await import('https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-web@0.83.2/+esm');
+    const cv = document.getElementById('lot');
+    const dl = new DotLottie({ canvas: cv, autoplay: true, loop: true, speed: 1.1, src: 'https://assets-v2.lottiefiles.com/a/a85c42e6-1167-11ee-a75d-6b7bf35f0253/0QLvXce9ea.lottie' });
+    dl.addEventListener('load', () => cv.classList.add('on'));
+  } catch (e) { /* offline: the sunset scene alone */ }
 })();
-
 // ---------- render ----------
 let lastData = null, M = null, wantIntro = true, filter = 'all';
 const PLAY_I = `<svg viewBox="0 0 24 24" stroke="none"><path d="${'M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z'}"/></svg>`;
@@ -788,13 +749,13 @@ function render(d) {
   const dl = (a, b, dg) => { if (b == null) return '<span class="na">—</span>'; const v = a - b; if (Math.abs(v) < Math.pow(10, -dg) / 2) return '<span class="na">0</span>'; return `<span class="${v < 0 ? 'dn' : 'upc'}">${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(dg)}</span>`; };
   if (cur) { const w = cur[1], yv = near(1, 1.5);
     $('bd-date').textContent = `Weighed ${cur[0].getDate()} ${MON[cur[0].getMonth()]}`;
-    $('b3').innerHTML = [[LI.scale, `${w.toFixed(2)}<small>kg</small>`, yv ? dl(w, yv[1], 2) + ' kg' : ''], [LI.gauge, bmiOf(w).toFixed(1), yv ? dl(bmiOf(w), bmiOf(yv[1]), 2) : ''], [LI.zap, `${fatOf(w).toFixed(1)}<small>%</small>`, yv ? dl(fatOf(w), fatOf(yv[1]), 1) + '%' : '']]
-      .map(([ic, v, y], i) => `<div><label><i>${svgI(ic)}</i>${['Weight', 'BMI', 'Body fat'][i]}</label><b>${v}</b>${y ? `<div class="y">${y} <span class="na">vs yesterday</span></div>` : ''}</div>`).join('');
-    const P = [['Yesterday', 1, 1.5], ['1 week', 7, 2], ['1 month', 30, 5], ['3 months', 91, 10], ['6 months', 182, 15], ['1 year', 365, 20]].map(([l, dd, tol]) => [l, near(dd, tol)]);
-    P.push([`Since ${R[0][0].getDate()} ${MON[R[0][0].getMonth()]}`, R.length > 1 ? R[0] : null]);
-    const PV = P.filter(([, p]) => p);
-    $('bdelta').innerHTML = !PV.length ? '' : '<div class="r h"><div>Change vs</div><div>Weight</div><div>BMI</div><div>Body fat</div></div>' +
-      PV.map(([l, p]) => `<div class="r"><div>${l}</div><div>${dl(w, p && p[1], 2)}</div><div>${dl(bmiOf(w), p && bmiOf(p[1]), 2)}</div><div>${dl(fatOf(w), p && fatOf(p[1]), 1)}</div></div>`).join('');
+    $('b3').innerHTML = [[LI.scale, `${w.toFixed(2)}<small>kg</small>`], [LI.gauge, bmiOf(w).toFixed(1)], [LI.zap, `${fatOf(w).toFixed(1)}<small>%</small>`]]
+      .map(([ic, v], i) => `<div><label><i>${svgI(ic)}</i>${['Weight', 'BMI', 'Body fat'][i]}</label><b>${v}</b></div>`).join('');
+    const P = [['Yesterday', near(1, 1.5)], ['This week', near(7, 2)], ['This month', near(30, 5)], ['3 months', near(91, 10)], ['6 months', near(182, 15)], ['1 year', near(365, 20)]];
+    if (R.length > 1) P.push([`Since ${R[0][0].getDate()} ${MON[R[0][0].getMonth()]}`, R[0]]);
+    m.tick = P.filter(([, p]) => p).map(([l, p]) => `<span class="p">${l}</span><b>${dl(w, p[1], 2)} kg</b><span class="sep">·</span>BMI <b>${dl(bmiOf(w), bmiOf(p[1]), 2)}</b><span class="sep">·</span>fat <b>${dl(fatOf(w), fatOf(p[1]), 1)}%</b>`);
+    $('tick').style.display = m.tick.length ? '' : 'none';
+    startTicker(m.tick);
   }
   document.querySelector('.bodyc').style.display = cur ? '' : 'none';
 
@@ -887,6 +848,15 @@ function renderHistory() {
   $('log').innerHTML = html || '<div class="card empty" style="margin-top:10px">Nothing logged yet. Send Claude your first run.</div>';
 }
 
+
+// Body changes roll by one period at a time
+let tickT = null, tickI = 0;
+function startTicker(items) {
+  clearInterval(tickT); tickI = 0; if (!items.length) return;
+  const show = () => { const el = $('tk'); el.classList.remove('out'); el.innerHTML = items[tickI % items.length]; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; };
+  show(); if (items.length < 2) return;
+  tickT = setInterval(() => { $('tk').classList.add('out'); setTimeout(() => { tickI++; show(); }, 380); }, 2800);
+}
 
 // Bars, ring and goal lines grow from empty each time Home comes to the screen
 function settle() {
