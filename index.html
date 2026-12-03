@@ -365,11 +365,6 @@ nav.tabs button[aria-selected=true] { color: var(--or); font-weight: 600; } nav.
         <div class="st" id="t-stats"></div>
       </div>
 
-      <div class="card wkc">
-        <div class="hd"><b>This week</b><span id="wk-goals"></span></div>
-        <div class="wk2" id="week"></div>
-      </div>
-
       <div class="sec"><h3>Today's plan</h3><button id="view-plan">View plan <i data-i="chev"></i></button></div>
       <button class="card feat" id="feat"></button>
 
@@ -381,6 +376,11 @@ nav.tabs button[aria-selected=true] { color: var(--or); font-weight: 600; } nav.
   <!-- PROGRESS -->
   <section class="tab" id="tab-progress" data-title="Progress">
     <div class="pad"><header><div><div class="date" data-date></div><h2>Progress</h2></div></header>
+    <div class="card wkc">
+        <div class="hd"><b>This week</b><span id="wk-goals"></span></div>
+        <div class="wk2" id="week"></div>
+      </div>
+
     <div class="seg" id="seg" role="tablist"><button aria-selected="true">Journey</button><button>Strength</button><button>Running</button><button>Body</button><button>Awards</button></div>
     <div class="pager" id="pager">
       <div class="card ph"><div class="k"><span><i data-i="target" style="color:var(--or)"></i>Your journey</span><span id="j-day"></span></div><div class="big" id="j-big">-</div><div class="sub">lost since 21 Nov</div><div id="c-journey"></div><div class="note" id="n-journey"></div></div>
@@ -895,7 +895,7 @@ function settle() {
   const go = () => { els.forEach((el, i) => { el.style.height = m.bars[i] + '%'; }); gs.forEach((el, i) => { el.style.width = (m.gfr[i] * 100).toFixed(1) + '%'; });
     ring.style.strokeDashoffset = (320.4 * (1 - Math.min(1, m.fr[2]))).toFixed(1); document.querySelectorAll('#c-journey .jl').forEach((el) => el.classList.add('on'));
     const jf = document.querySelector('#jt .fill'), jy = document.querySelector('#jt .yo'); if (jf) { jf.style.width = m.jpos + '%'; jy.style.left = m.jpos + '%'; } };
-  if (wantIntro && document.visibilityState === 'visible' && $('tab-today').classList.contains('on')) {
+  if (wantIntro && document.visibilityState === 'visible' && ($('tab-today').classList.contains('on') || $('tab-progress').classList.contains('on'))) {
     wantIntro = false;
     document.querySelectorAll('.jl').forEach((el) => el.classList.remove('on'));
     { const jf = document.querySelector('#jt .fill'), jy = document.querySelector('#jt .yo'); if (jf) { jf.style.transition = jy.style.transition = 'none'; jf.style.width = '0'; jy.style.left = '0'; void jf.offsetWidth; jf.style.transition = jy.style.transition = ''; } }
@@ -929,7 +929,7 @@ function showTab(name) {
   document.querySelectorAll('nav.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
   try { localStorage.setItem(LS_TAB, name); } catch (e) {}
   window.scrollTo({ top: 0 });
-  if (name === 'today') { wantIntro = true; if (M) settle(); }
+  if (name === 'today' || name === 'progress') { wantIntro = true; if (M) settle(); }
 }
 document.querySelectorAll('nav.tabs button').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
 function openSheet() { $('scrim').classList.add('on'); $('sheet').classList.add('on'); document.body.classList.add('lock'); $('sheet').scrollTop = 0; }
