@@ -38,15 +38,15 @@ section.tab { display: none; } section.tab.on { display: block; animation: fade 
 @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* hero: photo with the weight journey and streak on it */
-.hero { position: relative; height: calc(420px + var(--safe-t)); overflow: hidden; background: radial-gradient(120% 80% at 70% 45%, #8A4A1C 0%, #2A1A16 50%, var(--bg) 85%); }
-.hero .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 28% 42%; }
-.hero .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,15,22,.7) 0%, rgba(11,15,22,.15) 26%, rgba(11,15,22,0) 45%, rgba(11,15,22,.35) 70%, var(--bg) 100%); }
+.hero { position: relative; height: calc(498px + var(--safe-t)); overflow: hidden; background: radial-gradient(120% 55% at 50% 25%, #8A4A1C 0%, #2A1A16 50%, var(--bg) 85%); }
+.hero .ph { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: calc(340px + var(--safe-t)); object-fit: cover; object-position: 42% 40%; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
+.hero .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,15,22,.65) 0%, rgba(11,15,22,.1) 22%, rgba(11,15,22,0) 40%); }
 .hello { position: absolute; left: 18px; right: 18px; top: calc(var(--safe-t) + 22px); }
 .hello .hi { color: rgba(245,247,251,.85); font-size: 14px; }
 .hello h1 { margin: 2px 0 0; font: 800 32px/1.05 var(--txt); letter-spacing: -.7px; text-shadow: 0 4px 24px rgba(0,0,0,.45); }
 .hero .streak .days i.d { width: 24px; height: 24px; } .hero .streak .flame { width: 42px; height: 42px; } .hero .streak b { font-size: 20px; }
 .credit { position: absolute; right: 12px; top: calc(var(--safe-t) + 8px); font-size: 9px; color: rgba(255,255,255,.4); }
-.wj { position: absolute; left: 14px; right: 14px; top: calc(var(--safe-t) + 118px); padding: 14px 16px 12px; border-radius: 20px; background: rgba(11,15,22,.42); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.12); }
+.wj { position: absolute; left: 14px; right: 14px; top: calc(var(--safe-t) + 262px); padding: 14px 16px 12px; border-radius: 20px; background: rgba(11,15,22,.42); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.12); }
 .wv { display: grid; grid-template-columns: 1fr 1.3fr 1fr; align-items: end; }
 .wv label { display: block; font-size: 11px; color: rgba(245,247,251,.65); }
 .wv b { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
