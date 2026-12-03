@@ -78,11 +78,11 @@ section.tab { display: none; } section.tab.on { display: block; animation: fade 
 .b3 b { display: block; font-size: 24px; font-weight: 700; line-height: 1.2; margin-top: 2px; font-variant-numeric: tabular-nums; } .b3 b small { font-size: 12px; font-weight: 500; color: var(--t2); margin-left: 2px; }
 .b3 .y { font-size: 11.5px; font-weight: 600; }
 .tick { margin-top: 12px; height: 44px; overflow: hidden; border-radius: 14px; background: rgba(74,222,128,.08); border: 1px solid rgba(74,222,128,.18); position: relative; }
-.tk { position: absolute; inset: 0; display: flex; align-items: center; gap: 10px; padding: 0 14px; font-size: 13px; animation: tkin .5s cubic-bezier(.2,.8,.2,1); }
+.tk { position: absolute; inset: 0; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 12.5px; white-space: nowrap; animation: tkin .5s cubic-bezier(.2,.8,.2,1); }
 .tk.out { animation: tkout .4s ease-in forwards; }
 @keyframes tkin { from { transform: translateY(100%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes tkout { to { transform: translateY(-100%); opacity: 0; } }
-.tk .p { color: var(--t2); min-width: 78px; } .tk b { font-weight: 700; } .tk .sep { color: var(--t3); }
+.tk .p { color: var(--t2); min-width: 74px; } .tk b { font-weight: 700; } .tk .sep { color: var(--t3); }
 .dt { margin-top: 14px; border-top: 1px solid var(--sep); }
 .dt .r { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; padding: 8px 0; border-bottom: 1px solid var(--sep); font-size: 13px; align-items: center; }
 .dt .r.h { color: var(--t3); font-size: 11.5px; padding: 8px 0 4px; }
@@ -91,7 +91,27 @@ section.tab { display: none; } section.tab.on { display: block; animation: fade 
 .dn { color: var(--gr); } .upc { color: #FF6B6B; } .na { color: var(--t3); font-weight: 400 !important; }
 .fine { font-size: 11px; color: var(--t3); margin-top: 8px; }
 
-/* journey on home */
+/* journey on home: one track from 76 kg to the goal */
+.jtop { display: flex; align-items: baseline; justify-content: space-between; margin-top: 6px; }
+.jtop .l b { font-size: 26px; font-weight: 800; letter-spacing: -.5px; } .jtop .l span { color: var(--t2); font-size: 12.5px; margin-left: 4px; }
+.jtop .nx { font-size: 12px; color: var(--or); background: rgba(255,154,31,.12); border: 1px solid rgba(255,154,31,.3); padding: 3px 10px; border-radius: 12px; font-weight: 600; }
+.jt { position: relative; height: 64px; margin: 16px 22px 0 12px; }
+.jt .ms.end span, .jt .ms.end b { transform: translateX(-28%); }
+.jt .bar { position: absolute; left: 0; right: 0; top: 14px; height: 10px; border-radius: 5px; background: rgba(255,255,255,.07); overflow: hidden; }
+.jt .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 5px; background: linear-gradient(90deg, #FF7A1A, #FFB547); box-shadow: 0 0 12px rgba(255,154,31,.6); transition: width 1.8s cubic-bezier(.2,.8,.2,1); }
+.jt .zone { position: absolute; top: 14px; height: 10px; opacity: .35; }
+.jt .ms { position: absolute; top: 9px; transform: translateX(-50%); text-align: center; }
+.jt .ms i { display: block; width: 20px; height: 20px; margin: 0 auto; border-radius: 50%; background: #1A1F2A; border: 2.5px solid var(--c); }
+.jt .ms.hit i { background: var(--c); }
+.jt .ms span { display: block; font-size: 10.5px; color: var(--t2); margin-top: 4px; white-space: nowrap; } .jt .ms b { display: block; font-size: 11px; color: var(--tx); font-weight: 600; white-space: nowrap; }
+.jt .yo { position: absolute; top: 4px; transform: translateX(-50%); transition: left 1.8s cubic-bezier(.2,.8,.2,1); left: 0; }
+.jt .yo i { display: block; width: 30px; height: 30px; border-radius: 50%; background: var(--or-g); border: 3px solid #1A1F2A; box-shadow: 0 0 0 0 rgba(255,154,31,.6); animation: ring 1.8s ease-out infinite; }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(255,154,31,.55); } 100% { box-shadow: 0 0 0 12px rgba(255,154,31,0); } }
+.jt .yo em { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 11px; font-weight: 700; color: var(--or); white-space: nowrap; }
+.jplan { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.jplan span { font-size: 11px; color: var(--t2); background: var(--s2); padding: 4px 9px; border-radius: 10px; } .jplan span b { color: var(--tx); font-weight: 600; }
+
+/* journey on home (old chart styles, used in Progress) */
 .jsum { display: flex; gap: 14px; margin-top: 8px; font-size: 12.5px; color: var(--t2); flex-wrap: wrap; } .jsum b { color: var(--tx); font-weight: 700; font-size: 15px; margin-right: 3px; }
 .jc .ch { margin-top: 6px; }
 .jl { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s cubic-bezier(.3,.7,.2,1); filter: drop-shadow(0 0 4px rgba(255,154,31,.7)); }
@@ -330,9 +350,9 @@ nav.tabs button[aria-selected=true] { color: var(--or); font-weight: 600; } nav.
 
       <div class="card jc">
         <div class="hd"><b>Your journey</b><span id="hj-day"></span></div>
-        <div class="jsum" id="hj-sum"></div>
-        <div id="h-journey"></div>
-        <div class="leg"><span><i style="background:var(--or)"></i>You</span><span><i class="dash"></i>Plan</span><span><i style="background:var(--gr);opacity:.5"></i>Keep 70–72 kg</span></div>
+        <div class="jtop" id="hj-top"></div>
+        <div class="jt" id="jt"></div>
+        <div class="jplan" id="hj-plan"></div>
       </div>
 
       <div class="card actv">
@@ -751,8 +771,7 @@ function render(d) {
     $('bd-date').textContent = `Weighed ${cur[0].getDate()} ${MON[cur[0].getMonth()]}`;
     $('b3').innerHTML = [[LI.scale, `${w.toFixed(2)}<small>kg</small>`], [LI.gauge, bmiOf(w).toFixed(1)], [LI.zap, `${fatOf(w).toFixed(1)}<small>%</small>`]]
       .map(([ic, v], i) => `<div><label><i>${svgI(ic)}</i>${['Weight', 'BMI', 'Body fat'][i]}</label><b>${v}</b></div>`).join('');
-    const P = [['Yesterday', near(1, 1.5)], ['This week', near(7, 2)], ['This month', near(30, 5)], ['3 months', near(91, 10)], ['6 months', near(182, 15)], ['1 year', near(365, 20)]];
-    if (R.length > 1) P.push([`Since ${R[0][0].getDate()} ${MON[R[0][0].getMonth()]}`, R[0]]);
+    const P = [['Yesterday', near(1, 1.5)], ['1 week', near(7, 2)], ['2 weeks', near(14, 2)], ['3 weeks', near(21, 2)], ['4 weeks', near(28, 3)], ['1 month', near(30, 4)], ['2 months', near(61, 6)], ['4 months', near(122, 10)], ['6 months', near(183, 12)], ['12 months', near(365, 20)]];
     m.tick = P.filter(([, p]) => p).map(([l, p]) => `<span class="p">${l}</span><b>${dl(w, p[1], 2)} kg</b><span class="sep">·</span>BMI <b>${dl(bmiOf(w), bmiOf(p[1]), 2)}</b><span class="sep">·</span>fat <b>${dl(fatOf(w), fatOf(p[1]), 1)}%</b>`);
     $('tick').style.display = m.tick.length ? '' : 'none';
     startTicker(m.tick);
@@ -818,10 +837,21 @@ function render(d) {
     months.map((r) => `<div class="trow"><div>${esc(r[0])}</div><div>${esc(r[1] || '-')}</div><div>${esc(r[2] || '-')}</div><div>${esc(r[5] || '-')}</div></div>`).join('') : '';
   $('updated').textContent = 'From your Fitness Tracker sheet · updated ' + (d.updated || '') + ' IST';
 
-  $('h-journey').innerHTML = $('c-journey').innerHTML;
-  { const dayN = Math.max(1, Math.round((m.today - START) / 864e5) + 1), lost = START_KG - (m.avg7 || START_KG), nextM = J_MILES.find(([tt]) => tt > m.today);
+  { // Home journey: one track from the start weight to the goal, with milestones
+    const kgNow = m.avg7 || START_KG, GOAL = 70.5, dayN = Math.max(1, Math.round((m.today - START) / 864e5) + 1);
+    // milestones evenly spaced so close weights stay readable
+    const STOPS = [[START_KG, 0], [BMI_KG, 42], [71, 74], [GOAL, 100]];
+    const pos = (k) => { if (k >= START_KG) return 0; for (let i = 1; i < STOPS.length; i++) { const [ka, pa] = STOPS[i - 1], [kb, pb] = STOPS[i]; if (k >= kb) return pa + (pb - pa) * (ka - k) / (ka - kb); } return 100; };
+    const MS = [[BMI_KG, 'Normal BMI', '#FF9A1F'], [71, 'Fit', '#3B82F6'], [GOAL, 'Good body', '#4ADE80']];
+    const nextMs = MS.find(([k]) => kgNow > k + .01), lost = Math.max(0, START_KG - kgNow);
     $('hj-day').textContent = `Day ${dayN}`;
-    $('hj-sum').innerHTML = `<span><b>${Math.max(0, lost).toFixed(1)} kg</b>lost</span><span><b>${toNorm > 0 ? toNorm.toFixed(1) + ' kg' : '✓'}</b>${toNorm > 0 ? 'to normal BMI' : 'normal BMI'}</span>${nextM ? `<span><b>${nextM[1]}</b>next, ${MON[nextM[0].getMonth()]} ${nextM[0].getFullYear()}</span>` : ''}`; }
+    $('hj-top').innerHTML = `<div class="l"><b>${lost.toFixed(1)} kg</b><span>lost of ${(START_KG - GOAL).toFixed(1)} kg</span></div>${nextMs ? `<span class="nx">${nextMs[1]} in ${(kgNow - nextMs[0]).toFixed(1)} kg</span>` : '<span class="nx">Goal reached</span>'}`;
+    m.jpos = pos(kgNow);
+    $('jt').innerHTML = `<div class="bar"><div class="fill"></div></div>` +
+      MS.map(([k, n, c], i) => `<div class="ms${kgNow <= k + .01 ? ' hit' : ''}${i === MS.length - 1 ? ' end' : ''}" style="left:${pos(k).toFixed(1)}%;--c:${c}"><i></i><span>${n}</span><b>${k.toFixed(1)} kg</b></div>`).join('') +
+      `<div class="yo"><em>You ${kgNow.toFixed(1)}</em><i></i></div>`;
+    $('hj-plan').innerHTML = `<span>Plan: <b>Normal BMI</b> by 31 Dec</span><span><b>Fit</b> by Mar 2027</span><span><b>Good body</b> by Nov 2027</span>`;
+  }
   document.querySelectorAll('[data-date]').forEach((el) => { el.textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); });
   let seen = null; try { seen = JSON.parse(localStorage.getItem(LS_AW) || 'null'); } catch (e) {}
   $('bell-dot').classList.toggle('on', !!(m.awards && m.awards.some((a) => a.done && (!seen || !seen.includes(a.id)))));
@@ -863,10 +893,12 @@ function settle() {
   const m = M; if (!m) return;
   const els = [...document.querySelectorAll('#week .b')], gs = [...document.querySelectorAll('#goals .gtr i')], ring = $('r-steps');
   const go = () => { els.forEach((el, i) => { el.style.height = m.bars[i] + '%'; }); gs.forEach((el, i) => { el.style.width = (m.gfr[i] * 100).toFixed(1) + '%'; });
-    ring.style.strokeDashoffset = (320.4 * (1 - Math.min(1, m.fr[2]))).toFixed(1); document.querySelectorAll('#h-journey .jl, #c-journey .jl').forEach((el) => el.classList.add('on')); };
+    ring.style.strokeDashoffset = (320.4 * (1 - Math.min(1, m.fr[2]))).toFixed(1); document.querySelectorAll('#c-journey .jl').forEach((el) => el.classList.add('on'));
+    const jf = document.querySelector('#jt .fill'), jy = document.querySelector('#jt .yo'); if (jf) { jf.style.width = m.jpos + '%'; jy.style.left = m.jpos + '%'; } };
   if (wantIntro && document.visibilityState === 'visible' && $('tab-today').classList.contains('on')) {
     wantIntro = false;
     document.querySelectorAll('.jl').forEach((el) => el.classList.remove('on'));
+    { const jf = document.querySelector('#jt .fill'), jy = document.querySelector('#jt .yo'); if (jf) { jf.style.transition = jy.style.transition = 'none'; jf.style.width = '0'; jy.style.left = '0'; void jf.offsetWidth; jf.style.transition = jy.style.transition = ''; } }
     const all = [...els, ...gs, ring]; all.forEach((el) => { el.style.transition = 'none'; });
     els.forEach((el) => { el.style.height = '0'; }); gs.forEach((el) => { el.style.width = '0'; }); ring.style.strokeDashoffset = '320.4';
     void document.body.offsetWidth; all.forEach((el, i) => { el.style.transition = ''; el.style.transitionDelay = (i < els.length ? 150 + i * 70 : 350) + 'ms'; });
