@@ -348,13 +348,6 @@ nav.tabs button[aria-selected=true] { color: var(--or); font-weight: 600; } nav.
       <div class="status" id="status"></div>
       <div class="card connect" id="keybox"><b>Connect your sheet</b><div class="sub">Open the app link from Claude, or paste the key here.</div><input id="keyin" placeholder="Key" autocomplete="off"><button class="btn" id="keysave">Connect</button></div>
 
-      <div class="card jc">
-        <div class="hd"><b>Your journey</b><span id="hj-day"></span></div>
-        <div class="jtop" id="hj-top"></div>
-        <div class="jt" id="jt"></div>
-        <div class="jplan" id="hj-plan"></div>
-      </div>
-
       <div class="card actv">
         <div class="rg">
           <svg viewBox="0 0 120 120"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86EFAC"/><stop offset="1" stop-color="#22C55E"/></linearGradient></defs>
@@ -820,7 +813,7 @@ function render(d) {
     months.map((r) => `<div class="trow"><div>${esc(r[0])}</div><div>${esc(r[1] || '-')}</div><div>${esc(r[2] || '-')}</div><div>${esc(r[5] || '-')}</div></div>`).join('') : '';
   $('updated').textContent = 'From your Fitness Tracker sheet · updated ' + (d.updated || '') + ' IST';
 
-  { // Home journey: one track from the start weight to the goal, with milestones
+  if ($('jt')) { // Home journey: one track from the start weight to the goal, with milestones
     const kgNow = (m.ws.length ? m.ws[m.ws.length - 1][1] : m.avg7) || START_KG, GOAL = 70.5, dayN = Math.max(1, Math.round((m.today - START) / 864e5) + 1);
     // milestones evenly spaced so close weights stay readable
     const STOPS = [[START_KG, 0], [BMI_KG, 42], [71, 74], [GOAL, 100]];
