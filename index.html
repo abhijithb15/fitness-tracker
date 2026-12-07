@@ -337,6 +337,14 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 .cele.on { transform: translate(-50%, -50%) scale(1); opacity: 1; }
 .cele .e { font-size: 44px; line-height: 1; } .cele b { display: block; font-size: 19px; font-weight: 800; margin-top: 8px; } .cele span { display: block; color: var(--t2); font-size: 13px; margin-top: 3px; }
 
+/* done today */
+.sec .sub { font-size: 12px; color: var(--t3); }
+.dt { margin-top: 0; }
+.dt .row .rv { font-size: 15px; font-weight: 700; white-space: nowrap; } .dt .row .rv small { font-size: 11px; color: var(--t3); font-weight: 500; }
+.chg.ok { background: rgba(96,165,250,.14); color: #93C5FD; }
+.vs { margin-left: 5px; font-size: 10.5px; color: var(--t3); }
+[hidden] { display: none !important; }
+
 </style>
 </head>
 <body>
@@ -385,6 +393,9 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 
       <div class="sec"><h3>Today's plan</h3><button id="view-plan">View plan <i data-i="chev"></i></button></div>
       <button class="card feat" id="feat"></button>
+
+      <div class="sec" id="dt-sec" hidden><h3>Done today</h3><span class="sub" id="dt-sum"></span></div>
+      <div class="card list dt" id="donetoday" hidden></div>
 
     </div>
   </section>
@@ -798,6 +809,31 @@ function render(d) {
   $('feat').innerHTML = pt.length
     ? `<span class="art">${svgI(LI.dumbbell, 1.6)}</span><div><b>${esc(pt[0][0])}</b><div class="m">${pt.length} ${pt.length > 1 ? 'items' : 'item'} · about ${estMin} min${allDone ? ' · all done' : ` · ${nDone} of ${pt.length} done`}</div><div class="pr">${pt.map((r) => `<i class="${isDone(r) ? 'on' : ''}"></i>`).join('')}</div></div><span class="go${allDone ? ' ok' : ''}">${allDone ? TICK : PLAY_I}</span>`
     : `<span class="art">${svgI(LI.cal, 1.6)}</span><div><b>Rest day</b><div class="m">${nextDay ? 'Next: ' + esc(nextDay[1][0][0]) : 'Nothing planned yet'}</div></div><span class="go">${svgI(LI.chev, 2.4)}</span>`;
+
+  // Done today: what was actually logged, compared with today's plan
+  const pkey = (n) => String(n).toLowerCase(), planBy = {};
+  pt.forEach((r) => { planBy[r[1] === 'Run' ? 'run' : pkey(r[1])] = r; });
+  const ch1 = (up, txt) => `<span class="chg ${up === null ? 'ok' : up ? 'up' : 'dip'}">${txt}</span>`;
+  const EXTRA = '<span class="chg nw">Extra</span>';
+  const vsRun = (i) => { const p = planBy.run, km = (i.run || {}).km || 0;
+    if (!p || i.walk !== /walk/i.test(p[3])) return EXTRA;
+    const ns = (String(p[3]).match(/[\d.]+/g) || []).map(Number).filter((n) => n < 50); if (!ns.length) return '';
+    const lo = Math.min(...ns), hi = Math.max(...ns);
+    return km < lo * .95 ? ch1(false, `−${(lo - km).toFixed(1)} km`) : km > hi * 1.05 ? ch1(true, `+${(km - hi).toFixed(1)} km`) : ch1(null, 'As planned'); };
+  const vsStr = (i) => { const p = planBy[pkey(i.name)]; if (!p) return EXTRA;
+    const tg = planTarget(p), sm = String(p[3]).match(/(\d+)\s*[x×]/i), ps = sm ? +sm[1] : 0; if (!tg) return ch1(null, 'Done');
+    const out = [], ds = (i.sets || 0) - ps, dv = (i.sec || i.reps || 0) - tg.v, u = tg.unit === 'sec' ? ' sec' : ' rep';
+    if (ps && i.sets && ds) out.push(ch1(ds > 0, `${ds > 0 ? '+' : '−'}${Math.abs(ds)} set${Math.abs(ds) > 1 ? 's' : ''}`));
+    if ((i.sec || i.reps) && dv) out.push(ch1(dv > 0, `${dv > 0 ? '+' : '−'}${Math.abs(dv)}${u}${u === ' rep' && Math.abs(dv) > 1 ? 's' : ''}`));
+    return out.length ? out.join('')  : ch1(null, 'As planned'); };
+  const tRuns = t.items.filter((i) => i.kind === 'run'), tEx = t.items.filter((i) => i.kind === 'str');
+  const nExtra = t.items.filter((i) => (i.kind === 'run' ? vsRun(i) : vsStr(i)) === EXTRA).length;
+  $('dt-sec').hidden = $('donetoday').hidden = !t.items.length;
+  $('dt-sum').textContent = t.items.length ? `${t.items.length} logged${nExtra ? ` · ${nExtra} extra` : ''}` : '';
+  $('donetoday').innerHTML = [...tRuns.map((i) => { const r = i.run || {};
+      return `<div class="row">${tile(i.walk ? 'Walk' : 'Cardio')}<div><div class="t">${i.walk ? 'Walk' : 'Run'}</div><div class="s">${(r.km || 0).toFixed(2)} km${i.walk ? ` · ${fmtInt(r.steps || 0)} steps` : ` · ${esc(String(r.time || '').replace(/^0:/, ''))}`}${vsRun(i)}</div></div><div class="rv">${fmtInt(i.kcal)}<small> kcal</small></div></div>`; }),
+    ...tEx.map((i) => `<div class="row">${tile(i.group)}<div><div class="t">${esc(nice(i.name))}</div><div class="s">${esc(i.how)}${vsStr(i)}</div></div><div class="rv">${i.kcal ? fmtInt(i.kcal) : '-'}<small> kcal</small></div></div>`)].join('');
+  if (nExtra && pt.length) { const mEl = $('feat').querySelector('.m'); if (mEl) mEl.textContent += ` · +${nExtra} extra`; }
 
   // Plan tab: the whole week
   $('plan-week').innerHTML = m.week.map(([k, rows]) => { if (!rows.length) return ''; const dt = parseDate(k, m.today), isT = k === m.tk;
