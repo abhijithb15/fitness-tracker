@@ -346,6 +346,12 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 [hidden] { display: none !important; }
 .lift .nx { white-space: nowrap; margin-left: 6px; padding: 0 7px; border-radius: 6px; font-size: 10.5px; font-weight: 600; line-height: 17px; vertical-align: 2px; background: rgba(255,154,31,.14); color: #FFB547; }
 
+.chg.pr { background: rgba(255,196,0,.16); color: #FCD34D; }
+.vrow { display: grid; grid-template-columns: 92px 1fr 44px; gap: 10px; align-items: center; padding: 7px 0; }
+.vrow .vg { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; } .vrow .vg em { width: 8px; height: 8px; border-radius: 50%; }
+.vrow .vb { height: 8px; border-radius: 4px; background: var(--s2); overflow: hidden; } .vrow .vb i { display: block; height: 100%; border-radius: 4px; }
+.vrow b { text-align: right; font-size: 14px; } .vrow b small { color: var(--t3); font-weight: 500; font-size: 11px; } .vrow b.ok { color: var(--gr); }
+
 </style>
 </head>
 <body>
@@ -413,6 +419,7 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
     <div class="pager" id="pager">
       <div class="card ph"><div class="k"><span><i data-i="target" style="color:var(--or)"></i>Your journey</span><span id="j-day"></span></div><div class="big" id="j-big">-</div><div class="sub">lost since 21 Nov</div><div id="c-journey"></div><div class="note" id="n-journey"></div></div>
       <div class="card ph"><div class="k"><span><i data-i="dumbbell" style="color:var(--bl)"></i>Strength</span><span>Reps per set</span></div><div class="big" id="st-big">-</div><div class="sub" id="st-sub"></div><div id="c-lifts" style="margin-top:8px"></div><div class="note" id="n-lifts"></div></div>
+      <div class="card ph"><div class="k"><span><i data-i="target" style="color:var(--or)"></i>Sets per muscle</span><span>This week</span></div><div id="c-vol" style="margin-top:6px"></div><div class="note">Weekly target for each muscle. Shoulders and back get the most, for the V-taper.</div></div>
       <div class="card ph"><div class="k"><span><i data-i="trend" style="color:var(--gr)"></i>Running</span><span>8 weeks</span></div><div class="big" id="ru-big">-</div><div class="sub">this week</div><div id="c-weeks"></div><div class="prs" id="prs"></div></div>
       <div class="card ph"><div class="k"><span><i data-i="scale" style="color:var(--gr)"></i>Weight</span><span>7-day average</span></div><div class="big" id="b-big">-</div><div class="sub" id="b-sub"></div><div id="c-body"></div><div class="note" id="n-body"></div></div>
       <div class="card ph"><div class="k"><span><i data-i="trophy" style="color:var(--or)"></i>Awards</span><span id="a-count"></span></div><div class="aw" id="awards"></div></div>
@@ -729,6 +736,12 @@ function nextCele() { const it = celeQ.shift(); if (!it) { celeBusy = false; ret
   const el = $('cele'); el.innerHTML = `<div class="e">${it[0]}</div><b>${esc(it[1])}</b><span>${esc(it[2])}</span>`;
   confetti(); try { navigator.vibrate && navigator.vibrate([35, 50, 35, 50, 60]); } catch (e) {}
   el.classList.add('on'); setTimeout(() => { el.classList.remove('on'); setTimeout(nextCele, 500); }, 2600); }
+// A personal record: more reps/sec than any earlier session at the same or a lighter weight, or a heavier weight than ever
+function prFor(m, i, k) { const L = m.lifts[i.name]; if (!L) return false; const prev = L.s.filter((x) => x.k < k); if (!prev.length) return false;
+  const v = i.sec || i.reps || 0, w = i.w || 0, bw = Math.max(...prev.map((x) => x.w || 0)), bv = Math.max(...prev.filter((x) => (x.w || 0) >= w).map((x) => x.v), 0);
+  return w > bw + .001 || (v > bv && v > 0); }
+const PR_CHIP = '<span class="chg pr">🏆 PR</span>';
+
 function checkCelebrations(m, t, planDone) {
   if (document.visibilityState !== 'visible') return;
   let s = {}; try { s = JSON.parse(localStorage.getItem(LS_CEL) || '{}'); } catch (e) {}
@@ -737,6 +750,7 @@ function checkCelebrations(m, t, planDone) {
   // a new weigh-in lower than the one before
   const R = m.ws; if (R.length > 1) { const a = R[R.length - 1], b = R[R.length - 2], key = ymd(a[0]);
     if (s.w !== key) { s.w = key; if (!first && a[1] < b[1] - .001) celebrateNow('⚖️', `Down ${(b[1] - a[1]).toFixed(2)} kg`, `${a[1].toFixed(2)} kg today. ${(START_KG - a[1]).toFixed(2)} kg lost so far`); } }
+  const P = m.todayPRs || []; if (P.length) { const key = m.tk + ':' + P.join(','); if (s.pr !== key) { s.pr = key; if (!first) celebrateNow('🏆', P.length > 1 ? `${P.length} new PRs` : 'New PR', P.join(', ')); } }
   if (planDone && s.plan !== m.tk) { s.plan = m.tk; if (!first) celebrateNow('💪', 'Plan complete', 'Every item in today\'s plan is done'); }
   if (t.steps >= 10000 && s.st !== m.tk) { s.st = m.tk; if (!first) celebrateNow('👟', '10,000 steps', `${fmtInt(t.steps)} steps today`); }
   save();
@@ -833,7 +847,16 @@ function render(d) {
   $('dt-sum').textContent = t.items.length ? `${t.items.length} logged${nExtra ? ` · ${nExtra} extra` : ''}` : '';
   $('donetoday').innerHTML = [...tRuns.map((i) => { const r = i.run || {};
       return `<div class="row">${tile(i.walk ? 'Walk' : 'Cardio')}<div><div class="t">${i.walk ? 'Walk' : 'Run'}</div><div class="s">${(r.km || 0).toFixed(2)} km${i.walk ? ` · ${fmtInt(r.steps || 0)} steps` : ` · ${esc(String(r.time || '').replace(/^0:/, ''))}`}${vsRun(i)}</div></div><div class="rv">${fmtInt(i.kcal)}<small> kcal</small></div></div>`; }),
-    ...tEx.map((i) => `<div class="row">${tile(i.group)}<div><div class="t">${esc(nice(i.name))}</div><div class="s">${esc(i.how)}${vsStr(i)}</div></div><div class="rv">${i.kcal ? fmtInt(i.kcal) : '-'}<small> kcal</small></div></div>`)].join('');
+    ...tEx.map((i) => `<div class="row">${tile(i.group)}<div><div class="t">${esc(nice(i.name))}${prFor(m, i, m.tk) ? PR_CHIP : ''}</div><div class="s">${esc(i.how)}${vsStr(i)}</div></div><div class="rv">${i.kcal ? fmtInt(i.kcal) : '-'}<small> kcal</small></div></div>`)].join('');
+  m.todayPRs = tEx.filter((i) => prFor(m, i, m.tk)).map((i) => nice(i.name));
+
+  // Sets per muscle group this week, against a weekly target
+  { const VT = [['Shoulders', 10], ['Back', 10], ['Chest', 8], ['Legs', 8], ['Arms', 6], ['Core', 6]], vs = {};
+    wk.forEach((w) => ((m.days[w.k] || {}).items || []).filter((i) => i.kind === 'str').forEach((i) => {
+      let n = i.sets || 1; if (i.name === 'Seated row' && n >= 6) n = Math.round(n / 2); const g = i.group === 'Glutes' ? 'Legs' : i.group; vs[g] = (vs[g] || 0) + n; }));
+    const el = $('c-vol'); if (el) el.innerHTML = VT.map(([g, tg]) => { const v = vs[g] || 0, f = Math.min(1, v / tg), ok = v >= tg;
+      return `<div class="vrow"><span class="vg"><em style="background:${GROUP[g]}"></em>${g}</span><div class="vb"><i style="width:${(f * 100).toFixed(0)}%;background:${ok ? 'var(--gr)' : (GROUP[g] || 'var(--or)')}"></i></div><b class="${ok ? 'ok' : ''}">${v}<small>/${tg}</small></b></div>`; }).join(''); }
+
   if (nExtra && pt.length) { const mEl = $('feat').querySelector('.m'); if (mEl) mEl.textContent += ` · +${nExtra} extra`; }
 
   // Plan tab: the whole week
@@ -947,7 +970,7 @@ function renderHistory() {
     const kinds = [runs.some((i) => !i.walk) ? 'Run' : '', runs.some((i) => i.walk) ? 'Walk' : '', ex.length ? 'Strength' : ''].filter(Boolean);
     const rows = [...runs.map((i) => { const r = i.run || {};
         return `<div class="row">${tile(i.walk ? 'Walk' : 'Cardio')}<div><div class="t">${i.walk ? 'Walk' : 'Run'}</div><div class="s">${(r.km || 0).toFixed(2)} km${i.walk ? ` · ${fmtInt(r.steps || 0)} steps` : ` · ${esc(String(r.time || '').replace(/^0:/, ''))} · ${r.pace ? fmtPace(r.pace) + ' /km' : ''}`}</div></div><div class="rv">${fmtInt(i.kcal)}<small style="font-size:11px"> kcal</small></div></div>`; }),
-      ...ex.map((i) => `<div class="row">${tile(i.group)}<div><div class="t">${esc(nice(i.name))}</div><div class="s">${esc(i.how)}${(i.sec || i.reps) ? chg({ v: i.sec || i.reps, w: i.w, unit: i.sec ? 'sec' : 'reps' }, prevSession(m, i.name, k)) : ''}</div></div><div class="rv">${i.kcal ? fmtInt(i.kcal) : '-'}<small style="font-size:11px"> kcal</small></div></div>`)].join('');
+      ...ex.map((i) => `<div class="row">${tile(i.group)}<div><div class="t">${esc(nice(i.name))}${prFor(m, i, k) ? PR_CHIP : ''}</div><div class="s">${esc(i.how)}${(i.sec || i.reps) ? chg({ v: i.sec || i.reps, w: i.w, unit: i.sec ? 'sec' : 'reps' }, prevSession(m, i.name, k)) : ''}</div></div><div class="rv">${i.kcal ? fmtInt(i.kcal) : '-'}<small style="font-size:11px"> kcal</small></div></div>`)].join('');
     return `<div class="card act"><div class="who"><div class="av">A</div><div><b>${when(dt, k)}</b><span>${kinds.join(' + ')} · ${items.length} ${items.length > 1 ? 'activities' : 'activity'}</span></div></div>
       <h3>${DAY} ${kinds.length > 1 ? 'Workout' : kinds[0]}</h3>
       <div class="stats"><div><label>Distance</label><b>${km.toFixed(2)}<small>km</small></b></div><div><label>Time</label><b>${mn >= 60 ? Math.floor(mn / 60) + '<small>h</small> ' + Math.round(mn % 60) : Math.round(mn)}<small>m</small></b></div><div><label>Calories</label><b>${fmtInt(kc)}<small>kcal</small></b></div></div>
