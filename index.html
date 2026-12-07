@@ -344,6 +344,7 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 .chg.ok { background: rgba(96,165,250,.14); color: #93C5FD; }
 .vs { margin-left: 5px; font-size: 10.5px; color: var(--t3); }
 [hidden] { display: none !important; }
+.lift .nx { white-space: nowrap; margin-left: 6px; padding: 0 7px; border-radius: 6px; font-size: 10.5px; font-weight: 600; line-height: 17px; vertical-align: 2px; background: rgba(255,154,31,.14); color: #FFB547; }
 
 </style>
 </head>
@@ -542,8 +543,8 @@ function build(d) {
       run.steps = num(r[6]); runs.push(run); o.items.push({ kind: 'run', walk, run, name: walk ? 'Walk' : 'Run', how: km.toFixed(2) + ' km · ' + (walk ? 'Google Fit' : r[2] + ' · ' + r[3] + ' /km'), kcal: run.kcal }); });
     d.workouts.forEach((r) => { const dt = parseDate(r[0], today); if (!dt || !r[1]) return; const o = day(ymd(dt));
       o.kcal += num(r[7]);
-      const sec = (String(r[8]).match(/(\d+)\s*sec/) || [])[1];
-      const how = [r[3] ? pl(r[3], 'set') : '', r[4] ? pl(r[4], 'rep') : '', sec ? sec + ' sec' : '', !r[4] && !sec && r[6] ? r[6] + ' min' : '', r[5] ? wt(r[5]) : ''].filter(Boolean).join(' · ');
+      const sm = (String(r[8]).match(/(\d+)\s*sec/) || [])[1], sec = sm && !num(r[4]) ? sm : '', hold = sm && num(r[4]) ? sm : '';
+      const how = [r[3] ? pl(r[3], 'set') : '', r[4] ? pl(r[4], 'rep') : '', sec ? sec + ' sec' : '', hold ? hold + 's hold' : '', !r[4] && !sec && r[6] ? r[6] + ' min' : '', r[5] ? wt(r[5]) : ''].filter(Boolean).join(' · ');
       o.items.push({ kind: 'str', name: r[1], group: r[2], how, kcal: num(r[7]), sets: num(r[3]), reps: num(r[4]), sec: sec ? +sec : 0, w: num(r[5]), dt }); });
   } else {
     (d.daily || []).forEach((r) => { const dt = parseDate(r[0], today); if (dt) day(ymd(dt)).km = num(r[1]); });
@@ -863,15 +864,20 @@ function render(d) {
   journey(m);
 
   // Progress: strength
-  const order = ['Pushups', 'Shoulder press', 'Bench press', 'Tricep pushdown', 'Lateral raises', 'Seated row', 'Pull-ups', 'EZ bar curl', 'Squats', 'Deadlift', 'Rear delt fly', 'Plank', 'Leg raises', 'Superman'];
-  const lifts = Object.values(m.lifts).filter((L) => order.includes(L.name)).sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
+  const order = ['Pushups', 'Shoulder press', 'Bench press', 'Tricep pushdown', 'Chair dips', 'Lateral raises', 'Seated row', 'Pull-ups', 'EZ bar curl', 'Hammer curl', 'Squats', 'Bulgarian split squat', 'Deadlift', 'Rear delt fly', 'Plank', 'Leg raises', 'Superman', 'Dead bug'];
+  const oi = (n) => { const i = order.indexOf(n); return i < 0 ? 99 : i; };
+  const lifts = Object.values(m.lifts).filter((L) => L.group !== 'Mobility' && L.group !== 'Cardio').sort((a, b) => oi(a.name) - oi(b.name));
   let up = 0;
-  $('c-lifts').innerHTML = lifts.length ? lifts.map((L) => { const f = L.s[0], l = L.s[L.s.length - 1], best = Math.max(...L.s.map((s) => s.v)), dv = l.v - f.v, dw = (l.w || 0) - (f.w || 0);
-    const cls = dv > 0 || dw > 0 ? 'up' : dv < 0 ? 'dip' : 'flat'; if (cls === 'up') up++;
+  $('c-lifts').innerHTML = lifts.length ? lifts.map((L) => { const f = L.s[0], l = L.s[L.s.length - 1], best = Math.max(...L.s.map((s) => s.v)), dv = l.v - f.v, dw = Math.round(((l.w || 0) - (f.w || 0)) * 100) / 100, ds = (l.sets || 0) - (f.sets || 0);
+    const cls = L.s.length < 2 ? 'flat' : dv > 0 || dw > 0 || (ds > 0 && dv >= 0) ? 'up' : dv < 0 || dw < 0 ? 'dip' : 'flat'; if (cls === 'up') up++;
     const u = l.unit === 'sec' ? ' sec' : '', setsTxt = l.unit === 'sec' ? `${l.sets || 3} × ${l.v} sec` : `${l.sets} × ${l.v}${l.w ? ' · ' + l.w + ' kg' : ''}`;
-    return `<div class="lift"><div><div class="t">${esc(nice(L.name))}</div><div class="s">${esc(setsTxt)}${L.s.length > 1 && dv ? ` · was ${f.v}${u}` : ''}${best > l.v ? ` · best ${best}${u}` : ''}</div></div>${spark(L.s.map((s) => s.v), cls === 'up' ? 'var(--up)' : cls === 'dip' ? 'var(--dip)' : 'var(--t2)')}<div class="d ${cls}">${L.s.length < 2 ? 'New' : dv === 0 ? (dw > 0 ? '+' + dw + 'kg' : 'Same') : (dv > 0 ? '+' : '') + dv + (u ? 's' : '')}</div></div>`; }).join('')
+    const was = L.s.length > 1 && (dv || ds || dw) ? ` · was ${f.sets && ds ? f.sets + ' × ' : ''}${f.v}${u}${dw && f.w ? ' · ' + f.w + ' kg' : ''}` : '';
+    const lab = L.s.length < 2 ? 'New' : dv ? (dv > 0 ? '+' : '') + dv + (u ? 's' : '') : dw ? (dw > 0 ? '+' : '') + dw + 'kg' : ds ? (ds > 0 ? '+' : '') + ds + ' set' + (Math.abs(ds) > 1 ? 's' : '') : 'Same';
+    const nx = (m.week || []).find(([k, rows]) => k > m.tk && rows.some((r) => r[1] === L.name)), nr = nx && nx[1].find((r) => r[1] === L.name), nt = nr && planTarget(nr);
+    const nextTxt = nt && nt.v > l.v ? `<span class="nx">→ ${nt.v}${u} ${DOW[parseDate(nx[0], m.today).getDay()]}</span>` : '';
+    return `<div class="lift"><div><div class="t">${esc(nice(L.name))}</div><div class="s">${esc(setsTxt)}${was}${best > l.v ? ` · best ${best}${u}` : ''}${nextTxt}</div></div>${spark(L.s.map((s) => s.v), cls === 'up' ? 'var(--up)' : cls === 'dip' ? 'var(--dip)' : 'var(--t2)')}<div class="d ${cls}">${lab}</div></div>`; }).join('')
     : '<div class="empty">Log a workout to see your strength progress.</div>';
-  $('st-big').innerHTML = lifts.length ? `${up}<small>of ${lifts.length} improved</small>` : '-';
+  const nOld = lifts.filter((L) => L.s.length > 1).length; $('st-big').innerHTML = lifts.length ? `${up}<small>of ${nOld} improved</small>` : '-';
   $('st-sub').textContent = 'Since your first session of each exercise';
   $('n-lifts').textContent = 'Small, steady steps on purpose: about one rep a week. When an exercise reaches 12 to 15 reps, it is time for heavier dumbbells.';
 
