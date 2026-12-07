@@ -241,8 +241,8 @@ header h2 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.6px;
 .seg { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -14px 12px; padding: 0 14px; } .seg::-webkit-scrollbar { display: none; }
 .seg button { flex: none; padding: 8px 16px; border-radius: 20px; background: var(--s2); color: var(--t2); font-size: 13px; font-weight: 500; border: 1px solid transparent; }
 .seg button[aria-selected=true] { background: var(--or-g); color: #1A1206; font-weight: 600; }
-.pager { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; scrollbar-width: none; } .pager::-webkit-scrollbar { display: none; }
-.pager > .card { flex: 0 0 100%; scroll-snap-align: start; min-height: 560px; margin: 0; }
+.pager { display: flex; align-items: flex-start; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; gap: 16px; scrollbar-width: none; } .pager::-webkit-scrollbar { display: none; }
+.pager > .pp { flex: 0 0 100%; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px; min-width: 0; } .pager .pp > .card { margin: 0; }
 .ch { width: 100%; height: auto; display: block; margin-top: 12px; overflow: visible; } .ch text { fill: var(--t2); font: 500 10.5px var(--txt); }
 .note { color: var(--t2); font-size: 12.5px; margin-top: 10px; line-height: 1.5; }
 .lift { display: grid; grid-template-columns: 1fr 74px 52px; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--sep); }
@@ -453,13 +453,23 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 
     <div class="seg" id="seg" role="tablist"><button aria-selected="true">Journey</button><button>Strength</button><button>Running</button><button>Body</button><button>Awards</button></div>
     <div class="pager" id="pager">
-      <div class="card ph"><div class="k"><span><i data-i="target" style="color:var(--or)"></i>Your journey</span><span id="j-day"></span></div><div class="big" id="j-big">-</div><div class="sub">lost since 21 Nov</div><div id="c-journey"></div><div class="note" id="n-journey"></div></div>
-      <div class="card ph"><div class="k"><span><i data-i="dumbbell" style="color:var(--bl)"></i>Strength</span><span>Reps per set</span></div><div class="big" id="st-big">-</div><div class="sub" id="st-sub"></div><div id="c-lifts" style="margin-top:8px"></div><div class="note" id="n-lifts"></div></div>
-      <div class="card ph"><div class="k"><span><i data-i="target" style="color:var(--or)"></i>Sets per muscle</span><span>This week</span></div><div id="c-vol" style="margin-top:6px"></div><div class="note">Weekly target for each muscle. Shoulders and back get the most, for the V-taper.</div></div>
-      <div class="card ph"><div class="k"><span><i data-i="trend" style="color:var(--gr)"></i>Running</span><span>8 weeks</span></div><div class="big" id="ru-big">-</div><div class="sub">this week</div><div id="c-weeks"></div><div class="prs" id="prs"></div></div>
-      <div class="card ph"><div class="k"><span><i data-i="scale" style="color:var(--gr)"></i>Weight</span><span>7-day average</span></div><div class="big" id="b-big">-</div><div class="sub" id="b-sub"></div><div id="c-body"></div><div class="note" id="n-body"></div></div>
-      <div class="card ph" id="meas-card" hidden><div class="k"><span><i data-i="target" style="color:var(--pu, #A78BFA)"></i>Measurements</span><span>cm</span></div><div id="meas"></div><div class="note" id="n-meas"></div></div>
-      <div class="card ph"><div class="k"><span><i data-i="trophy" style="color:var(--or)"></i>Awards</span><span id="a-count"></span></div><div class="aw" id="awards"></div></div>
+      <div class="pp">
+      <div class="card"><div class="k"><span><i data-i="target" style="color:var(--or)"></i>Your journey</span><span id="j-day"></span></div><div class="big" id="j-big">-</div><div class="sub">lost since 21 Nov</div><div id="c-journey"></div><div class="note" id="n-journey"></div></div>
+      </div>
+      <div class="pp">
+      <div class="card"><div class="k"><span><i data-i="dumbbell" style="color:var(--bl)"></i>Strength</span><span>Reps per set</span></div><div class="big" id="st-big">-</div><div class="sub" id="st-sub"></div><div id="c-lifts" style="margin-top:8px"></div><div class="note" id="n-lifts"></div></div>
+      <div class="card"><div class="k"><span><i data-i="target" style="color:var(--or)"></i>Sets per muscle</span><span>This week</span></div><div id="c-vol" style="margin-top:6px"></div><div class="note">Weekly target for each muscle. Shoulders and back get the most, for the V-taper.</div></div>
+      </div>
+      <div class="pp">
+      <div class="card"><div class="k"><span><i data-i="trend" style="color:var(--gr)"></i>Running</span><span>8 weeks</span></div><div class="big" id="ru-big">-</div><div class="sub">this week</div><div id="c-weeks"></div><div class="prs" id="prs"></div></div>
+      </div>
+      <div class="pp">
+      <div class="card"><div class="k"><span><i data-i="scale" style="color:var(--gr)"></i>Weight</span><span>7-day average</span></div><div class="big" id="b-big">-</div><div class="sub" id="b-sub"></div><div id="c-body"></div><div class="note" id="n-body"></div></div>
+      <div class="card" id="meas-card" hidden><div class="k"><span><i data-i="target" style="color:var(--pu, #A78BFA)"></i>Measurements</span><span>cm</span></div><div id="meas"></div><div class="note" id="n-meas"></div></div>
+      </div>
+      <div class="pp">
+      <div class="card"><div class="k"><span><i data-i="trophy" style="color:var(--or)"></i>Awards</span><span id="a-count"></span></div><div class="aw" id="awards"></div></div>
+      </div>
     </div>
     </div>
   </section>
@@ -1106,9 +1116,11 @@ $('sheet').addEventListener('touchstart', (e) => { sy = $('sheet').scrollTop <= 
 $('sheet').addEventListener('touchmove', (e) => { if (sy != null) { const dy = Math.max(0, e.touches[0].clientY - sy); $('sheet').style.transform = dy ? `translateY(${dy}px)` : ''; } }, { passive: true });
 $('sheet').addEventListener('touchend', (e) => { if (sy != null) { const dy = e.changedTouches[0].clientY - sy; $('sheet').style.transform = ''; if (dy > 90) closeSheet(); } sy = null; });
 const segBtns = Array.from(document.querySelectorAll('#seg button'));
+function fitPager(i) { const p = $('pager'), el = p.children[i === undefined ? Math.round(p.scrollLeft / (p.clientWidth + 16)) : i]; if (el && el.offsetHeight) p.style.height = el.offsetHeight + 'px'; }
+if (window.ResizeObserver) { const ro = new ResizeObserver(() => fitPager()); Array.from($('pager').children).forEach((c) => ro.observe(c)); }
 function goSeg(i) { $('pager').scrollTo({ left: i * ($('pager').clientWidth + 16), behavior: 'smooth' }); }
 segBtns.forEach((b, i) => b.addEventListener('click', () => goSeg(i)));
-$('pager').addEventListener('scroll', () => { const i = Math.round($('pager').scrollLeft / ($('pager').clientWidth + 16)); segBtns.forEach((b, k) => b.setAttribute('aria-selected', String(k === i))); }, { passive: true });
+$('pager').addEventListener('scroll', () => { const i = Math.round($('pager').scrollLeft / ($('pager').clientWidth + 16)); segBtns.forEach((b, k) => b.setAttribute('aria-selected', String(k === i))); fitPager(i); }, { passive: true });
 document.querySelectorAll('#chips button').forEach((b) => b.addEventListener('click', () => { filter = b.dataset.f; document.querySelectorAll('#chips button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); renderHistory(); paintIcons(); }));
 
 // ---------- data ----------
