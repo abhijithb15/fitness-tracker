@@ -457,7 +457,6 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
         <div class="wk2" id="week"></div>
       </div>
 
-    <div class="card" id="rev-card" hidden><div class="k"><span><i data-i="cal" style="color:var(--or)"></i>Last week</span><span id="rev-range"></span></div><div id="rev-head" class="rev-head"></div><div id="rev"></div></div>
     <div class="seg" id="seg" role="tablist"><button aria-selected="true">Journey</button><button>Strength</button><button>Running</button><button>Body</button><button>Awards</button></div>
     <div class="pager" id="pager">
       <div class="pp">
@@ -934,31 +933,6 @@ function render(d) {
     $('meas').innerHTML = ser.map((x) => `<div class="mrow"><span>${x.n}</span><b>${x.v}<small> cm</small></b>${x.many && x.dv ? `<span class="chg ${x.good ? 'up' : 'dip'}">${x.dv > 0 ? '+' : '−'}${Math.abs(x.dv)} cm</span>` : '<span></span>'}</div>`).join('')
       + (sh && wa ? `<div class="mrow vt"><span>Shoulder ÷ waist</span><b>${(sh.v / wa.v).toFixed(2)}</b><span class="nt">V-taper goal 1.4+</span></div>` : '');
     $('n-meas').textContent = ser.length ? `Since ${dayLabel(ser[0].since)}. Measure every 2 weeks, morning, relaxed.` : ''; }
-
-  // Weekly review: the last full week (Mon to Sun) against the one before it
-  { const mon = addDays(m.today, -((m.today.getDay() + 6) % 7)), W = (from) => { const o = { km: 0, runKm: 0, runs: 0, walkDays: 0, str: 0, sets: 0, act: 0, kcal: 0, longest: 0 };
-      for (let i = 0; i < 7; i++) { const dd = m.days[ymd(addDays(from, i))]; if (!dd) continue; o.km += dd.km; o.runKm += dd.runKm; o.kcal += dd.kcal;
-        const it = dd.items || [], rn = it.filter((x) => x.kind === 'run' && !x.walk), st = it.filter((x) => x.kind === 'str');
-        o.runs += rn.length; rn.forEach((x) => { o.longest = Math.max(o.longest, x.run ? x.run.km : 0); }); if (dd.km > dd.runKm) o.walkDays++; if (st.length) o.str++; o.sets += st.reduce((s, x) => s + (x.sets || 0), 0); if (dd.km > 0 || st.length) o.act++; }
-      return o; };
-    const s1 = addDays(mon, -7), e1 = addDays(mon, -1), A = W(s1), B = W(addDays(mon, -14)), first = Object.keys(m.days).sort()[0];
-    const show = first && ymd(s1) >= first.slice(0, 10) && (A.km > 0 || A.str > 0);
-    $('rev-card').hidden = !show;
-    if (show) {
-      const wAt = (dt) => { const p = m.ws.filter((x) => x[0] <= dt); return p.length ? p[p.length - 1][2] : 0; }, w1 = wAt(e1), w0 = wAt(addDays(e1, -7));
-      const dl = (a, b, unit, good = 1, dp = 1) => { const dv = Math.round((a - b) * Math.pow(10, dp)) / Math.pow(10, dp); if (!b || !dv) return ''; return `<span class="chg ${dv * good > 0 ? 'up' : 'dip'}">${dv > 0 ? '+' : '−'}${Math.abs(dv).toFixed(dp)}${unit}</span>`; };
-      $('rev-range').textContent = `${s1.getDate()} ${MON[s1.getMonth()]} to ${e1.getDate()} ${MON[e1.getMonth()]}`;
-      const tiles = [['Distance', A.km.toFixed(1) + '<small> km</small>', dl(A.km, B.km, ' km')], ['Active days', A.act + '<small>/7</small>', dl(A.act, B.act, '', 1, 0)],
-        ['Strength days', String(A.str), dl(A.str, B.str, '', 1, 0)], ['Sets lifted', String(A.sets), dl(A.sets, B.sets, '', 1, 0)]];
-      if (w1 && w0) tiles.push(['Weight (7-day avg)', w1.toFixed(1) + '<small> kg</small>', dl(w1, w0, ' kg', -1)]);
-      $('rev').innerHTML = tiles.map((t) => `<div class="mrow"><span>${t[0]}</span><b>${t[1]}</b>${t[2] || '<span></span>'}</div>`).join('');
-      const bk = {}; Object.keys(m.days).filter((k) => k < ymd(s1)).forEach((k) => { const d0 = parseDate(k, m.today), mm = ymd(addDays(d0, -((d0.getDay() + 6) % 7))); bk[mm] = (bk[mm] || 0) + m.days[k].km; }); const best = Math.max(0, ...Object.values(bk));
-      const hl = []; if (A.km > best && best > 0) hl.push('Your biggest week so far.'); else if (B.km > 0 && A.km >= B.km) hl.push('Distance held or grew on the week before.'); else if (B.km > 0) hl.push('Lighter than the week before. A rest week is part of the plan.');
-      if (A.str >= 2) hl.push(`${A.str} strength days, ${A.sets} sets.`); else if (A.str === 1) hl.push('One strength day. Aim for two next week.'); else hl.push('No strength day. Two next week.');
-      if (A.longest) hl.push(`Longest run ${A.longest.toFixed(1)} km.`);
-      $('rev-head').textContent = hl.join(' ');
-    }
-  }
 
   if (nExtra && pt.length) { const mEl = $('feat').querySelector('.m'); if (mEl) mEl.textContent += ` · +${nExtra} extra`; }
 
