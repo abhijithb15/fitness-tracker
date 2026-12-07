@@ -385,6 +385,9 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 .mrow:first-child { border-top: 0; } .mrow span { color: var(--t2); font-size: 14px; } .mrow b { font-size: 18px; } .mrow b small { color: var(--t3); font-size: 11px; font-weight: 500; }
 .mrow .chg { justify-self: end; } .mrow .nt { font-size: 11.5px; color: var(--t3); text-align: right; }
 
+.wo-hint { font-size: 12.5px; color: var(--t3); margin: -6px 0 12px; }
+.wo-tools { display: flex; gap: 8px; } .wo-tools .wo-add { flex: 1; } .wo-rgo { color: #FFB547 !important; border-color: rgba(255,154,31,.35) !important; }
+
 </style>
 </head>
 <body>
@@ -482,10 +485,10 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 <div class="sheet wo" id="wo" role="dialog" aria-modal="true" aria-labelledby="wo-t">
   <div class="grab"></div>
   <div class="top"><b id="wo-t">Exercise</b><button id="wo-x">Close</button></div>
-  <div class="wo-sub" id="wo-sub"></div>
+  <div class="wo-sub" id="wo-sub"></div><div class="wo-hint">Filled in from your plan. Change only what was different, then save.</div>
   <div class="wo-w" id="wo-wrow"><label for="wo-w">Weight</label><input id="wo-w" inputmode="decimal" autocomplete="off"><span>kg</span></div>
   <div id="wo-sets"></div>
-  <button class="wo-add" id="wo-add">+ Add a set</button>
+  <div class="wo-tools"><button class="wo-add" id="wo-add">+ Add a set</button><button class="wo-add wo-rgo" id="wo-rgo">⏱ Rest timer</button></div>
   <div class="wo-rest" id="wo-rest" hidden><div class="rt"><span>Rest</span><b id="wo-rt">1:30</b></div><div class="rb"><i id="wo-rb"></i></div><div class="ra"><button id="wo-r-">−15s</button><button id="wo-r+">+15s</button><button id="wo-rskip">Skip</button></div></div>
   <div class="wo-eff"><span>How did it feel?</span><div id="wo-eff"><button data-e="Easy">Easy</button><button data-e="Good">Good</button><button data-e="Hard">Hard</button></div></div>
   <button class="wo-save" id="wo-save">Save to sheet</button>
@@ -1146,10 +1149,13 @@ function openWorkout(r) {
   const tg = planTarget(r) || { v: 10, unit: 'reps', w: null }, sm = String(r[3]).match(/(\d+)\s*[x×]/i), n = sm ? +sm[1] : 3;
   const done = ((M.days[M.tk] || {}).items || []).find((i) => i.kind === 'str' && String(i.name).toLowerCase() === String(r[1]).toLowerCase());
   WO.r = r; WO.unit = tg.unit; WO.each = /each (arm|leg|side)/i.test(r[3]); WO.eff = ''; WO.restMax = ['Core', 'Mobility'].includes(r[2]) ? 45 : 90;
-  WO.sets = Array.from({ length: n }, () => ({ v: tg.v, done: false }));
+  // Default: the plan's sets, reps and weight, all ticked. Change only what was different, then save.
+  // If it is already logged today, start from what was logged instead.
+  const dv = done ? (done.sec || done.reps) : 0, dn = done ? (r[1] === 'Seated row' && done.sets >= 6 ? Math.round(done.sets / 2) : done.sets) : 0;
+  WO.sets = Array.from({ length: dn || n }, () => ({ v: dv || tg.v, done: true }));
   $('wo-t').textContent = nice(r[1]);
   $('wo-sub').innerHTML = `Plan: <b>${esc(String(r[3]).replace(/\s*x\s*/i, ' × '))}</b>${r[4] ? ' · ' + esc(wt(r[4])) : ''}${done ? `<div class="wo-al">Already logged today: ${esc(done.how)}. Saving again replaces it.</div>` : ''}${r[5] ? `<div class="wo-nt">${esc(r[5])}</div>` : ''}`;
-  const w = num(r[4]); $('wo-wrow').hidden = !w; $('wo-w').value = w || '';
+  const w = num(r[4]); $('wo-wrow').hidden = !w; $('wo-w').value = (done && done.w) || w || '';
   $('wo-st').textContent = ''; $('wo-save').disabled = false; stopRest(); drawSets(); drawEff();
   closeSheet(); $('scrim').classList.add('on'); $('wo').classList.add('on'); document.body.classList.add('lock'); $('wo').scrollTop = 0;
 }
@@ -1163,13 +1169,13 @@ function startRest() { stopRest(); WO.rest = WO.restMax; WO.total = WO.restMax; 
 function tickRest() { const r = Math.max(0, WO.rest); $('wo-rt').textContent = Math.floor(r / 60) + ':' + String(r % 60).padStart(2, '0'); $('wo-rb').style.width = (100 * r / (WO.total || 1)) + '%'; }
 function beep() { try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.2, a.currentTime); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + .5); o.start(); o.stop(a.currentTime + .5); } catch (e) {} }
 $('wo-sets').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.ck != null) { const x = WO.sets[+b.dataset.ck]; x.done = !x.done; drawSets(); if (x.done && WO.sets.some((s) => !s.done)) startRest(); else if (!WO.sets.some((s) => !s.done)) stopRest(); return; }
+  if (b.dataset.ck != null) { const x = WO.sets[+b.dataset.ck]; x.done = !x.done; drawSets(); return; }
   if (b.dataset.i != null) { const x = WO.sets[+b.dataset.i]; x.v = Math.max(0, x.v + +b.dataset.d); drawSets(); } });
 $('wo-add').onclick = () => { const l = WO.sets[WO.sets.length - 1]; WO.sets.push({ v: l ? l.v : 10, done: false }); drawSets(); };
 $('wo-eff').onclick = (e) => { const b = e.target.closest('button'); if (b) { WO.eff = WO.eff === b.dataset.e ? '' : b.dataset.e; drawEff(); } };
 $('wo-r-').onclick = () => { WO.rest = Math.max(0, WO.rest - 15); tickRest(); };
 $('wo-r+').onclick = () => { WO.rest += 15; WO.total = Math.max(WO.total, WO.rest); tickRest(); };
-$('wo-rskip').onclick = stopRest;
+$('wo-rskip').onclick = stopRest; $('wo-rgo').onclick = startRest;
 $('wo-x').onclick = closeWorkout;
 $('wo-save').onclick = async () => {
   const done = WO.sets.filter((s) => s.done); if (!done.length) { $('wo-st').textContent = 'Tick at least one set first.'; return; }
