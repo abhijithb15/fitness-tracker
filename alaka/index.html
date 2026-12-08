@@ -396,7 +396,9 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 #wo-style-row input { flex: 1; min-width: 0; width: auto; text-align: left; font-size: 15px; }
 .cyb { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
 .cyb button { background: rgba(242,101,143,.18); color: var(--tx); border: 1px solid rgba(242,101,143,.45); border-radius: 12px; padding: 9px 14px; font: inherit; font-size: 13.5px; font-weight: 600; }
-#cy-feat { padding-left: 18px !important; display: flex; align-items: center; min-height: 64px; text-align: left; cursor: pointer; font: inherit; color: var(--tx); } #cy-feat b { display: block; font-size: 16px; } #cy-feat small { color: var(--t2); font-size: 12.5px; }
+#cy-feat { border-left: 5px solid var(--cyc, #F2658F) !important; padding-left: 16px !important; display: flex; align-items: center; min-height: 64px; text-align: left; cursor: pointer; font: inherit; color: var(--tx); } #cy-feat b { display: block; font-size: 16px; } #cy-feat small { color: var(--t2); font-size: 12.5px; }
+#cy-card { border-left: 5px solid var(--cyc, #F2658F); } #cy-card .big { color: var(--cyc, inherit); } #cy-feat b { color: var(--cyc, inherit); }
+#cy-alert { position: fixed; left: 12px; right: 12px; top: calc(var(--safe-t) + 10px); max-width: 456px; margin: 0 auto; z-index: 50; padding: 12px 14px; border-radius: 16px; background: rgba(32,38,51,.97); border: 1px solid var(--cyc, #F2658F); font-size: 14px; font-weight: 600; transform: translateY(-160%); transition: transform .5s cubic-bezier(.2,1.2,.3,1); } #cy-alert.on { transform: none; } #cy-alert small { display: block; font-weight: 400; color: var(--t2); font-size: 12.5px; }
 #cy-sheet { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.6); display: flex; align-items: flex-end; } #cy-sheet[hidden] { display: none; }
 .cy-panel { width: 100%; max-width: 480px; margin: 0 auto; max-height: 88vh; overflow-y: auto; padding: 12px 12px calc(16px + var(--safe-b, 0px)); background: var(--bg); border-radius: 22px 22px 0 0; }
 #cy-close { display: block; margin: 0 0 8px auto; background: none; border: 0; color: var(--t2); font: inherit; font-size: 14px; padding: 6px 10px; }
@@ -448,8 +450,9 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
         <div class="st" id="t-stats"></div>
       </div>
 
+      <div id="cy-alert" role="status"></div>
       <button class="card feat" id="cy-feat" hidden><span id="cy-ft"></span></button>
-      <div id="cy-sheet" hidden><div class="cy-panel"><button id="cy-close" aria-label="Close">Close</button><div class="card" id="cy-card" hidden><div class="k"><span><i data-i="target" style="color:var(--or)"></i>Cycle</span><span id="cy-day"></span></div><div class="big" id="cy-big" style="font-size:22px"></div><div class="sub" id="cy-sub"></div><div class="note" id="cy-tip" style="margin-top:8px"></div><div class="cyb" id="cy-btns"></div><div class="cyr"><span>Flow today</span><div id="cy-flow"></div></div><div class="cyr"><span>Pain or cramps today</span><div id="cy-pain"></div></div><div class="note" style="font-size:11.5px">Dates are estimates. Cycles can be irregular while breastfeeding.</div></div></div></div>
+      <div id="cy-sheet" hidden><div class="cy-panel"><button id="cy-close" aria-label="Close">Close</button><div class="card" id="cy-card" hidden><div class="k"><span><i data-i="target" style="color:var(--or)"></i>Cycle</span><span id="cy-day"></span></div><div class="big" id="cy-big" style="font-size:22px"></div><div class="sub" id="cy-sub"></div><div class="note" id="cy-tip" style="margin-top:8px"></div><div class="cyb" id="cy-btns"></div><div class="cyr"><span>Flow today</span><div id="cy-flow"></div></div><div class="cyr"><span>Pain or cramps today</span><div id="cy-pain"></div></div><div class="cyr"><button id="cy-notif" style="flex:none;padding:8px 12px" hidden>Turn on phone notifications</button></div><div class="note" style="font-size:11.5px">Dates are estimates. Cycles can be irregular while breastfeeding.</div></div></div></div>
       <div class="sec"><h3>Today's plan</h3><button id="view-plan">View plan <i data-i="chev"></i></button></div>
       <button class="card feat" id="feat"></button>
 
@@ -1272,11 +1275,12 @@ $('wo-save').onclick = async () => {
   const DAY = 864e5, pd = (k) => { const p = String(k).split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); };
   const fmt = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
   function paint(d) {
+    window.__cyLast = d;
     const card = document.getElementById('cy-card'); if (!card || !d) return; card.hidden = false;
     const today = new Date(); today.setHours(0, 0, 0, 0); const todayK = ymd(today);
     const rows = (d.cycle || []).filter((r) => r[0] && r[0] <= todayK).sort((a, b) => a[0] < b[0] ? -1 : 1);
     const $c = (i) => document.getElementById(i), btns = $c('cy-btns');
-    let inPeriod = false, canStart = true;
+    let inPeriod = false, canStart = true, cyc = null;
     if (!rows.length) {
       $c('cy-day').textContent = ''; $c('cy-big').textContent = 'Track your cycle'; $c('cy-sub').textContent = 'Log the first day of your last period to start.';
       $c('cy-tip').textContent = 'Your workouts will be matched to the phase you are in.';
@@ -1295,9 +1299,13 @@ $('wo-save').onclick = async () => {
       canStart = !inPeriod; $c('cy-day').textContent = 'Day ' + dayN;
       $c('cy-big').textContent = ph;
       $c('cy-sub').textContent = toNext > 0 ? 'Next period expected around ' + fmt(next) + ' (in ' + toNext + (toNext > 1 ? ' days)' : ' day)') : toNext === 0 ? 'Next period expected today' : 'Expected ' + fmt(next) + ', not started yet';
-      $c('cy-tip').textContent = tip;
+      $c('cy-tip').textContent = tip; cyc = { ph, toNext };
     }
-    const ft = document.getElementById('cy-ft'), ff = document.getElementById('cy-feat'); ff.hidden = false; ft.innerHTML = '<span><b>Cycle: ' + $c('cy-big').textContent + '</b><small>' + ($c('cy-day').textContent ? $c('cy-day').textContent + '. ' : '') + $c('cy-sub').textContent + '</small></span>';
+    const COL = { 'Period': '#FF5C7A', 'Follicular': '#4ADE80', 'Ovulation window': '#FBBF24', 'Luteal': '#A78BFA', 'Late': '#94A3B8' }, col = cyc ? COL[cyc.ph] : '#F2658F';
+    card.style.setProperty('--cyc', col); document.getElementById('cy-feat').style.setProperty('--cyc', col);
+    const soon = cyc && !inPeriod && cyc.toNext >= 0 && cyc.toNext <= 3;
+    if (soon) { const msg = cyc.toNext === 0 ? 'Period expected today' : 'Period expected in ' + cyc.toNext + (cyc.toNext > 1 ? ' days' : ' day'); $c('cy-sub').textContent = msg + '. Take it easy and keep warm.'; cyAlert(msg); }
+    const ft = document.getElementById('cy-feat'), ff = document.getElementById('cy-feat'); ff.hidden = false; ft.innerHTML = '<span><b>Cycle: ' + $c('cy-big').textContent + '</b><small>' + ($c('cy-day').textContent ? $c('cy-day').textContent + '. ' : '') + $c('cy-sub').textContent + '</small></span>';
     btns.innerHTML = (inPeriod ? '<button data-k="end">Period ended today</button>' : '') + (canStart ? '<div class="cyd"><button data-k="start">Day 1 today</button><input type="date" id="cy-date" max="' + todayK + '" aria-label="Pick the first day of the period"><button data-k="startdate">Save</button></div>' : '');
   }
   document.getElementById('cy-btns').addEventListener('click', async (e) => {
@@ -1314,6 +1322,20 @@ $('wo-save').onclick = async () => {
 
   const sheet = document.getElementById('cy-sheet'), openCy = () => { sheet.hidden = false; }, closeCy = () => { sheet.hidden = true; };
   document.getElementById('cy-feat').addEventListener('click', openCy); document.getElementById('cy-close').addEventListener('click', closeCy); sheet.addEventListener('click', (e) => { if (e.target === sheet) closeCy(); });
+  window.cyAlert = function (msg) {
+    const el = document.getElementById('cy-alert'); el.innerHTML = msg + '<small>Tap to open the cycle card</small>'; el.style.setProperty('--cyc', '#FF5C7A');
+    if (!window.__cyShown) { window.__cyShown = 1; setTimeout(() => el.classList.add('on'), 1200); setTimeout(() => el.classList.remove('on'), 8000); }
+    el.onclick = () => { el.classList.remove('on'); openCy(); };
+    try {
+      const k = ymd(new Date()); if ('Notification' in window && Notification.permission === 'granted' && localStorage.getItem('al_cy_notif') !== k) {
+        localStorage.setItem('al_cy_notif', k);
+        const o = { body: 'Take it easy and keep warm. Open Alaka Fit for the plan.', icon: 'icon-192.png', tag: 'cycle' };
+        if (navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then((r) => r.showNotification(msg, o)).catch(() => new Notification(msg, o)); else new Notification(msg, o);
+      }
+    } catch (e) {}
+  };
+  const nb = document.getElementById('cy-notif');
+  if ('Notification' in window && Notification.permission === 'default') { nb.hidden = false; nb.onclick = () => Notification.requestPermission().then(() => { nb.hidden = true; if (window.__cyLast) { window.__cyShown = 0; paint(window.__cyLast); } }); }
   const LV = ['None', 'Mild', 'Moderate'];
   function chips(d) {
     const todayK = ymd(new Date()), row = (d.cycleDays || []).filter((r) => r[0] === todayK).pop() || [todayK, '', '', ''];
