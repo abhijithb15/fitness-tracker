@@ -394,11 +394,6 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 .mrow .chg { white-space: nowrap; }
 
 #wo-style-row input { flex: 1; min-width: 0; width: auto; text-align: left; font-size: 15px; }
-.ppg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-.ppg label { display: block; aspect-ratio: 3/4; border-radius: 12px; border: 1px dashed rgba(255,255,255,.25); background: rgba(255,255,255,.04) center/cover no-repeat; position: relative; overflow: hidden; cursor: pointer; }
-.ppg label span { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 6px 6px; font-size: 11.5px; text-align: center; background: linear-gradient(transparent, rgba(0,0,0,.65)); }
-.ppg label em { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 26px; color: rgba(255,255,255,.4); }
-.ppg input { display: none; }
 </style>
 </head>
 <body>
@@ -465,7 +460,6 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
     <div class="pager" id="pager">
       <div class="pp">
       <div class="card"><div class="k"><span><i data-i="target" style="color:var(--or)"></i>Your journey</span><span id="j-day"></span></div><div class="big" id="j-big">-</div><div class="sub">lost since 8 Dec</div><div id="c-journey"></div><div class="note" id="n-journey"></div></div>
-      <div class="card" id="pp-card"><div class="k"><span><i data-i="target" style="color:var(--or)"></i>Progress photos</span><span>Only on this phone</span></div><div id="pp-grid"></div><div class="note">Take a front photo in the same spot and light at the start of each phase. Photos stay on this phone and are never uploaded.</div></div>
       </div>
       <div class="pp">
       <div class="card"><div class="k"><span><i data-i="dumbbell" style="color:var(--bl)"></i>Strength</span><span>Reps per set</span></div><div class="big" id="st-big">-</div><div class="sub" id="st-sub"></div><div id="c-lifts" style="margin-top:8px"></div><div class="note" id="n-lifts"></div></div>
@@ -711,24 +705,6 @@ const J_PLAN = [[START, 57.0], [new Date(2026, 11, 31), 56.5], [new Date(2027, 2
 const J_PHASES = [[START, new Date(2027, 0, 31), 'Habit'], [new Date(2027, 0, 31), new Date(2027, 2, 31), 'Tone up'], [new Date(2027, 2, 31), J_END, 'Goal']];
 const J_MILES = [[new Date(2026, 11, 31), '56.5', 12, 20], [new Date(2027, 2, 31), '55', 0, -12], [J_END, 'Goal 54', -22, -12]];
 function planKg(t) { for (let i = 1; i < J_PLAN.length; i++) { const [a, ka] = J_PLAN[i - 1], [b, kb] = J_PLAN[i]; if (t <= b) return ka + (kb - ka) * (t - a) / (b - a); } return J_PLAN[J_PLAN.length - 1][1]; }
-
-function jfigs() {
-  const defs = [['Now', '57 kg', 12.8, 17.6, '#F2658F'], ['Mar', '55 kg', 11.4, 16.9, '#A78BFA'], ['Jun', '54 kg', 10.6, 16.4, '#4ADE80']];
-  const fig = (w, h, c, k) => {
-    const L = [[0, 15], [5, 17], [17, 25], [15, 40], [w, 58], [h, 74], [h - 3, 92], [8.5, 116], [7, 124]];
-    const P = L.map(([x, y]) => [-x, y]).concat(L.slice().reverse().map(([x, y]) => [x, y]));
-    const pts = L.map(([x, y]) => [x, y]).concat(L.slice(0, -1).reverse().map(([x, y]) => [-x, y]));
-    let d = 'M' + (-7) + ' 124 L' + (-8.5) + ' 116'; const left = L.slice(1, -1).reverse().map(([x, y]) => [-x, y]);
-    const all = [[0, 15]].concat(L.slice(1).map(([x, y]) => [x, y]), [[-7, 124]], L.slice(1, -1).reverse().map(([x, y]) => [-x, y]), [[-5, 17]]);
-    const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-    let path = 'M' + mid(all[all.length - 1], all[0]).join(' ');
-    for (let i = 0; i < all.length; i++) { const a = all[i], b = all[(i + 1) % all.length], m = mid(a, b); path += ` Q${a[0]} ${a[1]} ${m[0]} ${m[1]}`; }
-    return `<g transform="translate(${k},4)"><circle cx="0" cy="7" r="7" fill="${c}" fill-opacity=".85"/><path d="${path}Z" fill="${c}" fill-opacity=".55" stroke="${c}" stroke-width="1.5" stroke-linejoin="round"/></g>`;
-  };
-  const W = 340, xs = [62, 170, 278];
-  let g = ''; defs.forEach(([a, b, w, h, c], i) => { g += fig(w, h, c, xs[i]) + `<text x="${xs[i]}" y="146" text-anchor="middle" style="fill:var(--tx);font-weight:600">${a} · ${b}</text>`; });
-  return `<svg class="ch" viewBox="0 0 ${W} 156" role="img" aria-label="Illustration of the body shape at each phase" style="margin-top:6px">${g}</svg><div class="note" style="margin-top:2px">Illustration only. Changes will be gentle and slow, and everyone's body changes in its own way.</div>`;
-}
 function journey(m) {
   const W = 340, H = 280, L = 4, R = 30, T = 34, B = 22, lo = 53, hi = 58;
   const X = (t) => L + (W - L - R) * Math.max(0, Math.min(1, (t - START) / (J_END - START))), Y = (kg) => T + (H - T - B) * (hi - kg) / (hi - lo);
@@ -749,7 +725,7 @@ function journey(m) {
   g += `<circle class="you" cx="${tx.toFixed(1)}" cy="${Y(kg).toFixed(1)}" r="7" fill="#F2658F"/><circle cx="${tx.toFixed(1)}" cy="${Y(kg).toFixed(1)}" r="7" fill="#F2658F" stroke="#1A1F2A" stroke-width="3"/>`;
   g += `<text x="${Math.min(tx + 11, W - R - 52).toFixed(1)}" y="${(Y(kg) + 4).toFixed(1)}" style="fill:#FF8FB1;font-weight:700">You, ${kg.toFixed(1)}</text>`;
   [[new Date(2027, 0, 1), 'Jan'], [new Date(2027, 1, 1), 'Feb'], [new Date(2027, 2, 1), 'Mar'], [new Date(2027, 3, 1), 'Apr'], [new Date(2027, 4, 1), 'May'], [new Date(2027, 5, 1), 'Jun']].forEach(([t, l]) => { g += `<text x="${X(t).toFixed(1)}" y="${H - 6}" text-anchor="middle">${l}</text>`; });
-  $('c-journey').innerHTML = `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Planned weight journey with today marked">${g}</svg>` + jfigs();
+  $('c-journey').innerHTML = `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Planned weight journey with today marked">${g}</svg>`;
   const dayN = Math.max(1, Math.round((m.today - START) / 864e5) + 1), lost = START_KG - kg;
   $('j-day').textContent = `Day ${dayN}`;
   $('j-big').innerHTML = `${Math.max(0, lost).toFixed(1)}<small>kg</small>`;
@@ -1279,27 +1255,6 @@ $('wo-save').onclick = async () => {
   }
 };
 
-</script>
-<script>
-(function(){
-  const NAMES = ['Habit', 'Tone up', 'Goal'], grid = document.getElementById('pp-grid'); if (!grid) return;
-  const get = i => { try { return localStorage.getItem('al_pp_' + i); } catch (e) { return null; } };
-  function draw() {
-    grid.className = 'ppg';
-    grid.innerHTML = NAMES.map((n, i) => { const d = get(i);
-      return '<label' + (d ? ' style="background-image:url(' + d + ');border-style:solid"' : '') + '>' + (d ? '' : '<em>+</em>') + '<span>' + n + '</span><input type="file" accept="image/*" data-i="' + i + '"></label>'; }).join('');
-  }
-  grid.addEventListener('change', e => {
-    const f = e.target.files && e.target.files[0], i = e.target.dataset.i; if (!f) return;
-    const img = new Image(), u = URL.createObjectURL(f);
-    img.onload = () => { const w = 360, h = Math.round(w * img.height / img.width), c = document.createElement('canvas'); c.width = w; c.height = h;
-      c.getContext('2d').drawImage(img, 0, 0, w, h); URL.revokeObjectURL(u);
-      try { localStorage.setItem('al_pp_' + i, c.toDataURL('image/jpeg', .75)); } catch (x) { alert('Could not save the photo'); } draw(); };
-    img.src = u;
-  });
-  grid.addEventListener('contextmenu', e => { const l = e.target.closest('label'); if (l && confirm('Remove this photo?')) { try { localStorage.removeItem('al_pp_' + [...grid.children].indexOf(l)); } catch (x) {} draw(); e.preventDefault(); } });
-  draw();
-})();
 </script>
 </body>
 </html>

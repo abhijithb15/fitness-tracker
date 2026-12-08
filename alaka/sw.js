@@ -1,6 +1,6 @@
 // App shell cache. Data from Apps Script is never cached here; the page keeps
 // the last good copy in localStorage for offline viewing.
-const CACHE = 'alaka-fit-v5';
+const CACHE = 'alaka-fit-v6';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
