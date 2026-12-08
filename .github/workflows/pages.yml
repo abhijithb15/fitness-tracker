@@ -26,7 +26,9 @@ jobs:
         run: |
           mkdir -p site
           cp index.html manifest.json sw.js site/
-          cd site && python ../tools/mkicons.py && ls -la
+          cd site && python ../tools/mkicons.py
+          cd .. && mkdir -p site/alaka && cp alaka/index.html alaka/manifest.json alaka/sw.js site/alaka/
+          cd site/alaka && python ../../tools/mkicons_alaka.py && ls -la . ..
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
