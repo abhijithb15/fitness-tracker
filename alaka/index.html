@@ -711,6 +711,24 @@ const J_PLAN = [[START, 57.0], [new Date(2026, 11, 31), 56.5], [new Date(2027, 2
 const J_PHASES = [[START, new Date(2027, 0, 31), 'Habit'], [new Date(2027, 0, 31), new Date(2027, 2, 31), 'Tone up'], [new Date(2027, 2, 31), J_END, 'Goal']];
 const J_MILES = [[new Date(2026, 11, 31), '56.5', 12, 20], [new Date(2027, 2, 31), '55', 0, -12], [J_END, 'Goal 54', -22, -12]];
 function planKg(t) { for (let i = 1; i < J_PLAN.length; i++) { const [a, ka] = J_PLAN[i - 1], [b, kb] = J_PLAN[i]; if (t <= b) return ka + (kb - ka) * (t - a) / (b - a); } return J_PLAN[J_PLAN.length - 1][1]; }
+
+function jfigs() {
+  const defs = [['Now', '57 kg', 12.8, 17.6, '#F2658F'], ['Mar', '55 kg', 11.4, 16.9, '#A78BFA'], ['Jun', '54 kg', 10.6, 16.4, '#4ADE80']];
+  const fig = (w, h, c, k) => {
+    const L = [[0, 15], [5, 17], [17, 25], [15, 40], [w, 58], [h, 74], [h - 3, 92], [8.5, 116], [7, 124]];
+    const P = L.map(([x, y]) => [-x, y]).concat(L.slice().reverse().map(([x, y]) => [x, y]));
+    const pts = L.map(([x, y]) => [x, y]).concat(L.slice(0, -1).reverse().map(([x, y]) => [-x, y]));
+    let d = 'M' + (-7) + ' 124 L' + (-8.5) + ' 116'; const left = L.slice(1, -1).reverse().map(([x, y]) => [-x, y]);
+    const all = [[0, 15]].concat(L.slice(1).map(([x, y]) => [x, y]), [[-7, 124]], L.slice(1, -1).reverse().map(([x, y]) => [-x, y]), [[-5, 17]]);
+    const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    let path = 'M' + mid(all[all.length - 1], all[0]).join(' ');
+    for (let i = 0; i < all.length; i++) { const a = all[i], b = all[(i + 1) % all.length], m = mid(a, b); path += ` Q${a[0]} ${a[1]} ${m[0]} ${m[1]}`; }
+    return `<g transform="translate(${k},4)"><circle cx="0" cy="7" r="7" fill="${c}" fill-opacity=".85"/><path d="${path}Z" fill="${c}" fill-opacity=".55" stroke="${c}" stroke-width="1.5" stroke-linejoin="round"/></g>`;
+  };
+  const W = 340, xs = [62, 170, 278];
+  let g = ''; defs.forEach(([a, b, w, h, c], i) => { g += fig(w, h, c, xs[i]) + `<text x="${xs[i]}" y="146" text-anchor="middle" style="fill:var(--tx);font-weight:600">${a} · ${b}</text>`; });
+  return `<svg class="ch" viewBox="0 0 ${W} 156" role="img" aria-label="Illustration of the body shape at each phase" style="margin-top:6px">${g}</svg><div class="note" style="margin-top:2px">Illustration only. Changes will be gentle and slow, and everyone's body changes in its own way.</div>`;
+}
 function journey(m) {
   const W = 340, H = 280, L = 4, R = 30, T = 34, B = 22, lo = 53, hi = 58;
   const X = (t) => L + (W - L - R) * Math.max(0, Math.min(1, (t - START) / (J_END - START))), Y = (kg) => T + (H - T - B) * (hi - kg) / (hi - lo);
@@ -731,7 +749,7 @@ function journey(m) {
   g += `<circle class="you" cx="${tx.toFixed(1)}" cy="${Y(kg).toFixed(1)}" r="7" fill="#F2658F"/><circle cx="${tx.toFixed(1)}" cy="${Y(kg).toFixed(1)}" r="7" fill="#F2658F" stroke="#1A1F2A" stroke-width="3"/>`;
   g += `<text x="${Math.min(tx + 11, W - R - 52).toFixed(1)}" y="${(Y(kg) + 4).toFixed(1)}" style="fill:#FF8FB1;font-weight:700">You, ${kg.toFixed(1)}</text>`;
   [[new Date(2027, 0, 1), 'Jan'], [new Date(2027, 1, 1), 'Feb'], [new Date(2027, 2, 1), 'Mar'], [new Date(2027, 3, 1), 'Apr'], [new Date(2027, 4, 1), 'May'], [new Date(2027, 5, 1), 'Jun']].forEach(([t, l]) => { g += `<text x="${X(t).toFixed(1)}" y="${H - 6}" text-anchor="middle">${l}</text>`; });
-  $('c-journey').innerHTML = `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Planned weight journey with today marked">${g}</svg>`;
+  $('c-journey').innerHTML = `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Planned weight journey with today marked">${g}</svg>` + jfigs();
   const dayN = Math.max(1, Math.round((m.today - START) / 864e5) + 1), lost = START_KG - kg;
   $('j-day').textContent = `Day ${dayN}`;
   $('j-big').innerHTML = `${Math.max(0, lost).toFixed(1)}<small>kg</small>`;
