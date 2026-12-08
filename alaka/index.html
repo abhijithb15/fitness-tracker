@@ -401,6 +401,7 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 .cy-panel { width: 100%; max-width: 480px; margin: 0 auto; max-height: 88vh; overflow-y: auto; padding: 12px 12px calc(16px + var(--safe-b, 0px)); background: var(--bg); border-radius: 22px 22px 0 0; }
 #cy-close { display: block; margin: 0 0 8px auto; background: none; border: 0; color: var(--t2); font: inherit; font-size: 14px; padding: 6px 10px; }
 .cyr { margin-top: 12px; } .cyr > span { font-size: 12.5px; color: var(--t2); } .cyr > div { display: flex; gap: 6px; margin-top: 6px; } .cyr button { flex: 1; background: rgba(255,255,255,.06); color: var(--tx); border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 8px 4px; font: inherit; font-size: 13px; } .cyr button.on { background: rgba(242,101,143,.28); border-color: #F2658F; font-weight: 600; }
+.cyd { display: flex; gap: 8px; align-items: center; width: 100%; margin-top: 4px; } .cyd span { font-size: 12.5px; color: var(--t2); flex: 1; }
 .cyb input { background: rgba(255,255,255,.06); color: var(--tx); border: 1px solid rgba(255,255,255,.15); border-radius: 10px; padding: 7px 8px; font: inherit; font-size: 13px; color-scheme: dark; }
 </style>
 </head>
@@ -1297,11 +1298,13 @@ $('wo-save').onclick = async () => {
       $c('cy-tip').textContent = tip;
     }
     const ft = document.getElementById('cy-ft'), ff = document.getElementById('cy-feat'); ff.hidden = false; ft.innerHTML = '<span><b>Cycle: ' + $c('cy-big').textContent + '</b><small>' + ($c('cy-day').textContent ? $c('cy-day').textContent + '. ' : '') + $c('cy-sub').textContent + '</small></span>';
-    btns.innerHTML = (inPeriod ? '<button data-k="end">Period ended today</button>' : '') + (canStart ? '<button data-k="start">Today is day 1 of my period</button>' : '');
+    btns.innerHTML = (inPeriod ? '<button data-k="end">Period ended today</button>' : '') + (canStart ? '<button data-k="start">Today is day 1 of my period</button><div class="cyd"><span>Or pick the first day</span><input type="date" id="cy-date" max="' + todayK + '" aria-label="First day of period"><button data-k="startdate">Save</button></div>' : '');
   }
   document.getElementById('cy-btns').addEventListener('click', async (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    const x = { kind: b.dataset.k, date: ymd(new Date()) };
+    const di = document.getElementById('cy-date');
+    if (b.dataset.k === 'startdate' && !(di && di.value)) { document.getElementById('cy-tip').textContent = 'Pick the date first.'; return; }
+    const x = { kind: b.dataset.k === 'end' ? 'end' : 'start', date: b.dataset.k === 'startdate' ? di.value : ymd(new Date()) };
     b.disabled = true; const tip = document.getElementById('cy-tip');
     try {
       const r = await fetch(API + '?a=cycle&k=' + encodeURIComponent(getKey()) + '&d=' + encodeURIComponent(JSON.stringify(x)) + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', redirect: 'follow' });
