@@ -396,6 +396,7 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 #wo-style-row input { flex: 1; min-width: 0; width: auto; text-align: left; font-size: 15px; }
 .cyb { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
 .cyb button { background: rgba(242,101,143,.18); color: var(--tx); border: 1px solid rgba(242,101,143,.45); border-radius: 12px; padding: 9px 14px; font: inherit; font-size: 13.5px; font-weight: 600; }
+.cyr { margin-top: 12px; } .cyr > span { font-size: 12.5px; color: var(--t2); } .cyr > div { display: flex; gap: 6px; margin-top: 6px; } .cyr button { flex: 1; background: rgba(255,255,255,.06); color: var(--tx); border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 8px 4px; font: inherit; font-size: 13px; } .cyr button.on { background: rgba(242,101,143,.28); border-color: #F2658F; font-weight: 600; }
 .cyb input { background: rgba(255,255,255,.06); color: var(--tx); border: 1px solid rgba(255,255,255,.15); border-radius: 10px; padding: 7px 8px; font: inherit; font-size: 13px; color-scheme: dark; }
 </style>
 </head>
@@ -442,7 +443,7 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
         <div class="st" id="t-stats"></div>
       </div>
 
-      <div class="card" id="cy-card" hidden><div class="k"><span><i data-i="target" style="color:var(--or)"></i>Cycle</span><span id="cy-day"></span></div><div class="big" id="cy-big" style="font-size:22px"></div><div class="sub" id="cy-sub"></div><div class="note" id="cy-tip" style="margin-top:8px"></div><div class="cyb" id="cy-btns"></div><div class="note" style="font-size:11.5px">Dates are estimates. Cycles can be irregular while breastfeeding.</div></div>
+      <div class="card" id="cy-card" hidden><div class="k"><span><i data-i="target" style="color:var(--or)"></i>Cycle</span><span id="cy-day"></span></div><div class="big" id="cy-big" style="font-size:22px"></div><div class="sub" id="cy-sub"></div><div class="note" id="cy-tip" style="margin-top:8px"></div><div class="cyb" id="cy-btns"></div><div class="cyr"><span>Flow today</span><div id="cy-flow"></div></div><div class="cyr"><span>Pain or cramps today</span><div id="cy-pain"></div></div><div class="note" style="font-size:11.5px">Dates are estimates. Cycles can be irregular while breastfeeding.</div></div>
       <div class="sec"><h3>Today's plan</h3><button id="view-plan">View plan <i data-i="chev"></i></button></div>
       <button class="card feat" id="feat"></button>
 
@@ -1290,19 +1291,37 @@ $('wo-save').onclick = async () => {
       $c('cy-sub').textContent = toNext > 0 ? 'Next period expected around ' + fmt(next) + ' (in ' + toNext + (toNext > 1 ? ' days)' : ' day)') : toNext === 0 ? 'Next period expected today' : 'Expected ' + fmt(next) + ', not started yet';
       $c('cy-tip').textContent = tip;
     }
-    btns.innerHTML = (inPeriod ? '<button data-k="end">Period ended today</button>' : '') + (canStart ? '<button data-k="start">Period started</button><input type="date" id="cy-date" max="' + todayK + '" value="' + todayK + '" aria-label="Start date">' : '');
+    btns.innerHTML = (inPeriod ? '<button data-k="end">Period ended today</button>' : '') + (canStart ? '<button data-k="start">Today is day 1 of my period</button>' : '');
   }
   document.getElementById('cy-btns').addEventListener('click', async (e) => {
-    const b = e.target.closest('button'); if (!b) return; const di = document.getElementById('cy-date');
-    const x = { kind: b.dataset.k, date: b.dataset.k === 'start' && di && di.value ? di.value : ymd(new Date()) };
+    const b = e.target.closest('button'); if (!b) return;
+    const x = { kind: b.dataset.k, date: ymd(new Date()) };
     b.disabled = true; const tip = document.getElementById('cy-tip');
     try {
       const r = await fetch(API + '?a=cycle&k=' + encodeURIComponent(getKey()) + '&d=' + encodeURIComponent(JSON.stringify(x)) + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', redirect: 'follow' });
       const j = await r.json(); if (!j.ok) throw new Error(j.error || 'error'); await load();
     } catch (err) { b.disabled = false; tip.textContent = 'Could not save. Check your connection and try again.'; }
   });
-  const r0 = render; render = function (d) { r0(d); try { paint(d); } catch (e) {} };
-  if (lastData) paint(lastData);
+
+  const LV = ['None', 'Mild', 'Moderate'];
+  function chips(d) {
+    const todayK = ymd(new Date()), row = (d.cycleDays || []).filter((r) => r[0] === todayK).pop() || [todayK, '', '', ''];
+    [['cy-flow', 1, 'flow'], ['cy-pain', 2, 'pain']].forEach(([id, i, key]) => { document.getElementById(id).innerHTML = LV.map((l) => '<button data-key="' + key + '" data-v="' + l + '"' + (row[i] === l ? ' class="on"' : '') + '>' + l + '</button>').join(''); });
+    const tip = document.getElementById('cy-tip'), pain = row[2];
+    if (pain === 'Moderate') tip.textContent = 'Pain is moderate today. Rest, or only gentle stretching and a slow walk. Heat on the lower belly can help.';
+    else if (pain === 'Mild') tip.textContent += ' Pain is mild, so keep dance short and easy and skip hard core work.';
+  }
+  document.getElementById('cy-card').addEventListener('click', async (e) => {
+    const b = e.target.closest('.cyr button'); if (!b) return;
+    const x = { date: ymd(new Date()) }; x[b.dataset.key] = b.dataset.v;
+    [...b.parentNode.children].forEach((c) => c.classList.toggle('on', c === b));
+    try {
+      const r = await fetch(API + '?a=cycleday&k=' + encodeURIComponent(getKey()) + '&d=' + encodeURIComponent(JSON.stringify(x)) + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', redirect: 'follow' });
+      const j = await r.json(); if (!j.ok) throw new Error(j.error || 'error'); await load();
+    } catch (err) { document.getElementById('cy-tip').textContent = 'Could not save. Check your connection and try again.'; }
+  });
+  const r0 = render; render = function (d) { r0(d); try { paint(d); chips(d); } catch (e) {} };
+  if (lastData) { paint(lastData); chips(lastData); }
 })();
 </script>
 </body>
