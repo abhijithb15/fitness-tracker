@@ -753,7 +753,7 @@ function awards(m) {
     ['push15', '15 incline pushups', L('Incline pushups') >= 15 ? 'In one set' : `Best ${L('Incline pushups')}`, L('Incline pushups') >= 15, P(L('Incline pushups'), 15), ICON.Chest, '#FF3B5C'],
     ['glute20', '20 glute bridges', L('Glute bridge') >= 20 ? 'In one set' : `Best ${L('Glute bridge')}`, L('Glute bridge') >= 20, P(L('Glute bridge'), 20), ICON.Glutes, '#B055E8'],
     ['sq20', '20 squats', L('Squats') >= 20 ? 'In one set' : `Best ${L('Squats')}`, L('Squats') >= 20, P(L('Squats'), 20), ICON.Legs, '#6E62F5'],
-    ['plank60', '1 min plank', L('Plank') >= 60 ? 'Done' : `Best ${L('Plank')} sec`, L('Plank') >= 60, P(L('Plank'), 60), ICON.Core, '#B055E8'],
+    ['heel15', '15 heel slides', L('Heel slides') >= 15 ? 'In one set' : `Best ${L('Heel slides')}`, L('Heel slides') >= 15, P(L('Heel slides'), 15), ICON.Core, '#B055E8'],
     ['kg1', 'First kg down', lost >= 1 ? 'Done' : `${Math.max(0, lost).toFixed(1)} of 1`, lost >= 1, P(lost, 1), ICON['Full body'], '#2FB765'],
     ['kg2', '2 kg down', lost >= 2 ? 'Done' : `${Math.max(0, lost).toFixed(1)} of 2`, lost >= 2, P(lost, 2), ICON['Full body'], '#4FD682'],
     ['goal', '54 kg goal', kgNow && kgNow <= GOALW0 ? 'Reached' : `${Math.max(0, kgNow - GOALW0).toFixed(1)} kg to go`, kgNow > 0 && kgNow <= GOALW0, P(lost, START_KG - GOALW0), ICON['Full body'], '#4ADE80'],
@@ -960,7 +960,7 @@ function render(d) {
   journey(m);
 
   // Progress: strength
-  const order = ['Glute bridge', 'Squats', 'Reverse lunges', 'Romanian deadlift', 'Clamshells', 'Incline pushups', 'Shoulder press', 'One-arm row', 'Plank', 'Side plank', 'Bird dog', 'Dead bug'];
+  const order = ['Glute bridge', 'Squats', 'Reverse lunges', 'Romanian deadlift', 'Clamshells', 'Incline pushups', 'Shoulder press', 'One-arm row', 'Heel slides', 'Toe taps', 'Bird dog', 'Dead bug', 'Pelvic tilts'];
   const oi = (n) => { const i = order.indexOf(n); return i < 0 ? 99 : i; };
   const lifts = Object.values(m.lifts).filter((L) => L.group !== 'Mobility' && L.group !== 'Cardio').sort((a, b) => oi(a.name) - oi(b.name));
   let up = 0;
