@@ -394,6 +394,11 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 .mrow .chg { white-space: nowrap; }
 
 #wo-style-row input { flex: 1; min-width: 0; width: auto; text-align: left; font-size: 15px; }
+.ppg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.ppg label { display: block; aspect-ratio: 3/4; border-radius: 12px; border: 1px dashed rgba(255,255,255,.25); background: rgba(255,255,255,.04) center/cover no-repeat; position: relative; overflow: hidden; cursor: pointer; }
+.ppg label span { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 6px 6px; font-size: 11.5px; text-align: center; background: linear-gradient(transparent, rgba(0,0,0,.65)); }
+.ppg label em { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 26px; color: rgba(255,255,255,.4); }
+.ppg input { display: none; }
 </style>
 </head>
 <body>
@@ -460,6 +465,7 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
     <div class="pager" id="pager">
       <div class="pp">
       <div class="card"><div class="k"><span><i data-i="target" style="color:var(--or)"></i>Your journey</span><span id="j-day"></span></div><div class="big" id="j-big">-</div><div class="sub">lost since 8 Dec</div><div id="c-journey"></div><div class="note" id="n-journey"></div></div>
+      <div class="card" id="pp-card"><div class="k"><span><i data-i="target" style="color:var(--or)"></i>Progress photos</span><span>Only on this phone</span></div><div id="pp-grid"></div><div class="note">Take a front photo in the same spot and light at the start of each phase. Photos stay on this phone and are never uploaded.</div></div>
       </div>
       <div class="pp">
       <div class="card"><div class="k"><span><i data-i="dumbbell" style="color:var(--bl)"></i>Strength</span><span>Reps per set</span></div><div class="big" id="st-big">-</div><div class="sub" id="st-sub"></div><div id="c-lifts" style="margin-top:8px"></div><div class="note" id="n-lifts"></div></div>
@@ -1255,6 +1261,27 @@ $('wo-save').onclick = async () => {
   }
 };
 
+</script>
+<script>
+(function(){
+  const NAMES = ['Habit', 'Tone up', 'Goal'], grid = document.getElementById('pp-grid'); if (!grid) return;
+  const get = i => { try { return localStorage.getItem('al_pp_' + i); } catch (e) { return null; } };
+  function draw() {
+    grid.className = 'ppg';
+    grid.innerHTML = NAMES.map((n, i) => { const d = get(i);
+      return '<label' + (d ? ' style="background-image:url(' + d + ');border-style:solid"' : '') + '>' + (d ? '' : '<em>+</em>') + '<span>' + n + '</span><input type="file" accept="image/*" data-i="' + i + '"></label>'; }).join('');
+  }
+  grid.addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0], i = e.target.dataset.i; if (!f) return;
+    const img = new Image(), u = URL.createObjectURL(f);
+    img.onload = () => { const w = 360, h = Math.round(w * img.height / img.width), c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h); URL.revokeObjectURL(u);
+      try { localStorage.setItem('al_pp_' + i, c.toDataURL('image/jpeg', .75)); } catch (x) { alert('Could not save the photo'); } draw(); };
+    img.src = u;
+  });
+  grid.addEventListener('contextmenu', e => { const l = e.target.closest('label'); if (l && confirm('Remove this photo?')) { try { localStorage.removeItem('al_pp_' + [...grid.children].indexOf(l)); } catch (x) {} draw(); e.preventDefault(); } });
+  draw();
+})();
 </script>
 </body>
 </html>
