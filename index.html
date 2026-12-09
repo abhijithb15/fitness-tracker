@@ -394,6 +394,30 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 .has-q #status { color: var(--or); }
 .mrow .chg { white-space: nowrap; }
 
+/*MED*/
+.md { position: relative; overflow: hidden; background: linear-gradient(160deg, rgba(167,139,250,.22), rgba(59,130,246,.14) 55%, rgba(24,29,40,.8)); border: 1px solid rgba(167,139,250,.28); }
+.md[hidden] { display: none; }
+.md-top { display: flex; align-items: center; gap: 12px; }
+.md-cap { width: 44px; height: 44px; border-radius: 14px; background: rgba(167,139,250,.18); display: grid; place-items: center; flex: none; }
+.md-cap i { width: 26px; height: 11px; border-radius: 6px; transform: rotate(-35deg); background: linear-gradient(90deg, #A78BFA 50%, #F7F9FC 50%); box-shadow: 0 0 0 1.5px rgba(255,255,255,.35) inset; }
+.md-tx { flex: 1; min-width: 0; } .md-tx b { display: block; font-size: 16px; font-weight: 700; } .md-tx span { font-size: 12px; color: var(--t2); }
+.md-bell { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,255,255,.07); color: var(--t3); } .md-bell svg { width: 18px; height: 18px; } .md-bell.on { color: #FFB547; background: rgba(255,154,31,.16); }
+.md-st { margin: 12px 0 10px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.md-st::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--t3); flex: none; }
+.md-st.ok { color: #86EFAC; } .md-st.ok::before { background: #4ADE80; box-shadow: 0 0 10px rgba(74,222,128,.8); }
+.md-st.due { color: #FFB547; } .md-st.due::before { background: #FF9A1F; animation: mdp 1.4s ease-in-out infinite; }
+@keyframes mdp { 50% { transform: scale(1.6); opacity: .5; } } @media (prefers-reduced-motion: reduce) { .md-st.due::before { animation: none; } }
+.md-dots { display: flex; justify-content: space-between; gap: 4px; margin-bottom: 12px; }
+.md-dots i { flex: 1; max-width: 22px; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.2); display: grid; place-items: center; font-style: normal; font-size: 9px; font-weight: 600; color: var(--t3); }
+.md-dots i.y { background: #4ADE80; border-color: #4ADE80; color: #0B0F16; } .md-dots i.m { border-color: rgba(248,113,113,.55); } .md-dots i.t { box-shadow: 0 0 0 2px rgba(167,139,250,.7); }
+.md-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; text-align: center; }
+.md-row b { display: block; font-size: 20px; font-weight: 700; } .md-row small { font-size: 11px; color: var(--t3); }
+.md-act { display: flex; align-items: center; gap: 10px; }
+.md-take { flex: 1; padding: 12px 14px; border-radius: 14px; background: linear-gradient(135deg, #A78BFA, #6366F1); color: #fff; font-weight: 700; text-align: center; }
+.md-take.undo { background: rgba(255,255,255,.08); color: var(--t2); font-weight: 600; }
+.md-time { font-size: 11px; color: var(--t3); display: grid; gap: 3px; } .md-time input { font: inherit; font-size: 13px; color: var(--tx); background: rgba(255,255,255,.07); border: 0; border-radius: 10px; padding: 6px 8px; color-scheme: dark; }
+/*/MED*/
+
 </style>
 </head>
 <body>
@@ -442,6 +466,17 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 
       <div class="sec"><h3>Today's plan</h3><button id="view-plan">View plan <i data-i="chev"></i></button></div>
       <button class="card feat" id="feat"></button>
+      <!--MED--><div class="card md" id="md" hidden>
+  <div class="md-top">
+    <div class="md-cap" aria-hidden="true"><i></i></div>
+    <div class="md-tx"><b>Lipicard 160</b><span id="md-sub">1 tablet after dinner</span></div>
+    <button class="md-bell" id="md-bell" aria-label="Reminder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
+  </div>
+  <div class="md-st" id="md-st"></div>
+  <div class="md-dots" id="md-dots"></div>
+  <div class="md-row"><div><b id="md-streak">0</b><small>day streak</small></div><div><b id="md-month">0</b><small>this month</small></div><div><b id="md-pct">0%</b><small>last 30 days</small></div></div>
+  <div class="md-act"><button class="btn md-take" id="md-take">Mark as taken</button><label class="md-time">Remind at <input type="time" id="md-time" value="21:00"></label></div>
+</div><!--/MED-->
 
       <div class="sec" id="dt-sec" hidden><h3>Done today</h3><span class="sub" id="dt-sum"></span></div>
       <div class="card list dt" id="donetoday" hidden></div>
@@ -1232,6 +1267,66 @@ $('wo-save').onclick = async () => {
     else { $('wo-save').disabled = false; $('wo-st').textContent = 'Could not save: ' + (e.message || 'error') + '. Try again.'; }
   }
 };
+
+</script>
+<script>
+/*MED*/
+(function () {
+  const $ = (id) => document.getElementById(id), card = $('md'); if (!card) return;
+  const K = 'ft_med', KT = 'ft_med_t', KN = 'ft_med_n', KL = 'ft_med_last';
+  let taken = {}; try { taken = JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) { taken = {}; }
+  if (Array.isArray(taken)) taken = taken.reduce((o, d) => (o[d] = '', o), {});
+  let rt = localStorage.getItem(KT) || '21:00', notify = localStorage.getItem(KN) === '1';
+  const pad = (n) => String(n).padStart(2, '0'), ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const save = () => { try { localStorage.setItem(K, JSON.stringify(taken)); } catch (e) {} };
+  const t12 = (h, m) => ((h % 12) || 12) + ':' + pad(m) + ' ' + (h < 12 ? 'am' : 'pm');
+  function paint() {
+    const now = new Date(), today = ymd(now), [rh, rm] = rt.split(':').map(Number);
+    const isTaken = today in taken, due = now.getHours() * 60 + now.getMinutes() >= rh * 60 + rm;
+    const st = $('md-st'); st.className = 'md-st ' + (isTaken ? 'ok' : due ? 'due' : '');
+    st.textContent = isTaken ? (taken[today] ? 'Taken today at ' + taken[today] : 'Taken today') : due ? 'Due since ' + t12(rh, rm) + '. Take it after food' : 'Due today at ' + t12(rh, rm);
+    const btn = $('md-take'); btn.textContent = isTaken ? 'Undo' : 'Mark as taken'; btn.classList.toggle('undo', isTaken);
+    let dots = ''; const keys = Object.keys(taken).sort(), first = keys[0];
+    for (let i = 13; i >= 0; i--) { const d = new Date(now); d.setDate(d.getDate() - i); const k = ymd(d), y = k in taken, miss = !y && i > 0 && first && k > first;
+      dots += '<i class="' + (y ? 'y ' : '') + (miss ? 'm ' : '') + (i === 0 ? 't' : '') + '">' + (y ? '✓' : d.getDate()) + '</i>'; }
+    $('md-dots').innerHTML = dots;
+    let s = 0, c = new Date(now); if (!isTaken) c.setDate(c.getDate() - 1); while (ymd(c) in taken) { s++; c.setDate(c.getDate() - 1); }
+    $('md-streak').textContent = s;
+    const ym = today.slice(0, 7); $('md-month').textContent = keys.filter((k) => k.startsWith(ym)).length + '/' + now.getDate();
+    let n = 0, win = 0; for (let i = 0; i < 30; i++) { const d = new Date(now); d.setDate(d.getDate() - i); const k = ymd(d); if (first && k < first) break; win++; if (k in taken) n++; }
+    $('md-pct').textContent = win ? Math.round(100 * n / win) + '%' : '0%';
+    $('md-bell').classList.toggle('on', notify); $('md-time').value = rt;
+    card.hidden = false;
+  }
+  function remind() {
+    if (!notify || !('Notification' in window) || Notification.permission !== 'granted') return;
+    const now = new Date(), today = ymd(now), [rh, rm] = rt.split(':').map(Number);
+    if (today in taken || now.getHours() * 60 + now.getMinutes() < rh * 60 + rm || localStorage.getItem(KL) === today) return;
+    try { localStorage.setItem(KL, today); } catch (e) {}
+    const o = { body: 'Time for your Lipicard 160 tablet, after food.', icon: 'icon-192.png', tag: 'lipicard' };
+    if (navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then((r) => r.showNotification('Lipicard 160', o)).catch(() => { try { new Notification('Lipicard 160', o); } catch (e) {} });
+    else try { new Notification('Lipicard 160', o); } catch (e) {}
+  }
+  $('md-take').addEventListener('click', () => {
+    const now = new Date(), today = ymd(now);
+    if (today in taken) delete taken[today]; else taken[today] = t12(now.getHours(), now.getMinutes());
+    save(); paint();
+  });
+  $('md-time').addEventListener('change', (e) => { if (e.target.value) { rt = e.target.value; try { localStorage.setItem(KT, rt); localStorage.removeItem(KL); } catch (x) {} paint(); remind(); } });
+  $('md-bell').addEventListener('click', async () => {
+    if (!notify) {
+      if (!('Notification' in window)) { $('md-st').textContent = 'This browser cannot show notifications'; return; }
+      let p = Notification.permission; if (p === 'default') p = await Notification.requestPermission();
+      if (p !== 'granted') { $('md-st').textContent = 'Allow notifications for this app in phone settings'; return; }
+      notify = true;
+    } else notify = false;
+    try { localStorage.setItem(KN, notify ? '1' : '0'); } catch (e) {} paint(); remind();
+  });
+  paint(); remind();
+  setInterval(() => { paint(); remind(); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { paint(); remind(); } });
+})();
+/*/MED*/
 
 </script>
 </body>
