@@ -1418,9 +1418,10 @@ async function flushQueue() {
 function paintQ() { const n = qGet().length; document.body.classList.toggle('has-q', n > 0); if (n) $('status').textContent = n + (n > 1 ? ' logs are' : ' log is') + ' saved on this phone, waiting to sync.'; }
 window.addEventListener('online', () => { flushQueue().then((n) => { if (n) load(true); }); });
 let lastLoad = 0;
-async function load(force) {
+async function load(force, nc) {
   if (!force && lastData && Date.now() - lastLoad < 45000) return;
   lastLoad = Date.now(); const rb = document.getElementById('rfr'); if (rb) rb.classList.add('spin');
+  if (!lastData) { try { const last = JSON.parse(localStorage.getItem(LS_DATA) || 'null'); if (last) render(last); } catch (e) {} }
   try { await flushQueue(); } catch (e) {}
   const key = getKey();
   if (!key) { $('keybox').style.display = 'block'; $('status').textContent = 'Connect your sheet to see your figures.'; return; }
@@ -1428,7 +1429,7 @@ async function load(force) {
   if (!lastData) { try { const last = JSON.parse(localStorage.getItem(LS_DATA) || 'null'); if (last) render(last); } catch (e) {} }
   if (!lastData) document.body.classList.add('loading');
   try {
-    const res = await fetch(API + '?fmt=json&k=' + encodeURIComponent(key) + (force ? '&nc=1' : '') + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', redirect: 'follow' });
+    const res = await fetch(API + '?fmt=json&k=' + encodeURIComponent(key) + (nc ? '&nc=1' : '') + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', redirect: 'follow' });
     const d = await res.json();
     if (!d.ok) throw new Error(d.error || 'error');
     render(d);
@@ -1442,7 +1443,7 @@ async function load(force) {
     } else { $('status').textContent = 'Offline. Showing your last saved figures.'; paintQ(); }
   } finally { const rb2 = document.getElementById('rfr'); if (rb2) rb2.classList.remove('spin'); }
 }
-(document.getElementById('rfr') || {}).onclick = () => load(true);
+(document.getElementById('rfr') || {}).onclick = () => load(true, true);
 $('keysave').onclick = () => { const v = $('keyin').value.trim(); if (v) { try { localStorage.setItem(LS_KEY, v); } catch (e) {} load(true); } };
 paintIcons();
 // Hero photo drifts slower than the page when scrolling
