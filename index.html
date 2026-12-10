@@ -438,6 +438,47 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 .sg-crave { width: 100%; padding: 10px; border-radius: 12px; border: 1px dashed rgba(45,212,191,.4); color: #5EEAD4; font-size: 13px; font-weight: 600; text-align: center; } .sg-crave b { margin-left: 4px; } .sg-crave:active { background: rgba(45,212,191,.12); }
 /*/SG*/
 
+/*LR*/
+.lr { position: relative; overflow: hidden; background: linear-gradient(160deg, rgba(56,189,248,.2), rgba(99,102,241,.12) 55%, rgba(24,29,40,.8)); border: 1px solid rgba(56,189,248,.28); }
+.lr-top { display: flex; align-items: center; gap: 12px; }
+.lr-ic { width: 44px; height: 44px; border-radius: 14px; background: rgba(56,189,248,.16); display: grid; place-items: center; color: #7DD3FC; flex: none; } .lr-ic svg { width: 24px; height: 24px; }
+.lr-tx { flex: 1; min-width: 0; } .lr-tx b { display: block; font-size: 16px; font-weight: 700; } .lr-tx span { display: block; font-size: 12px; color: var(--t2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lr-streak { text-align: right; } .lr-streak b { display: block; font-size: 30px; line-height: 1; font-weight: 800; color: #7DD3FC; } .lr-streak small { font-size: 11px; color: var(--t3); }
+.lr-body { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.05); }
+.lr-topic { font-size: 15px; font-weight: 700; line-height: 1.3; } .lr-focus { margin-top: 6px; font-size: 12.5px; line-height: 1.5; color: var(--t2); }
+.lr-plan { display: grid; gap: 4px; margin-top: 10px; font-size: 12px; color: var(--t2); } .lr-plan b { display: inline-block; min-width: 22px; color: #7DD3FC; font-weight: 700; }
+.lr-link { display: inline-block; margin-top: 10px; font-size: 12.5px; font-weight: 600; color: #7DD3FC; text-decoration: none; border-bottom: 1px dashed rgba(125,211,252,.5); }
+.lr-act { display: flex; gap: 8px; margin-top: 12px; }
+.lr-act button { flex: 1; padding: 13px 12px; border-radius: 14px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.lr-go { background: linear-gradient(135deg, #38BDF8, #6366F1); color: #fff; } .lr-run { background: rgba(56,189,248,.18); color: #BAE6FD; border: 1px solid rgba(56,189,248,.4); } .lr-ok { background: linear-gradient(135deg, #2DD4BF, #22C55E); color: #06251F; } .lr-sec { flex: none !important; background: rgba(255,255,255,.08); color: var(--t2); font-weight: 600 !important; }
+.lr-dots { display: flex; justify-content: space-between; gap: 4px; margin: 14px 0 12px; }
+.lr-dots i { flex: 1; max-width: 22px; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.2); display: grid; place-items: center; font-style: normal; font-size: 9px; font-weight: 600; color: var(--t3); }
+.lr-dots i.y { background: #38BDF8; border-color: #38BDF8; color: #0B0F16; } .lr-dots i.t { box-shadow: 0 0 0 2px rgba(56,189,248,.7); }
+.lr-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; } .lr-row b { display: block; font-size: 18px; font-weight: 700; } .lr-row small { font-size: 11px; color: var(--t3); }
+/*/LR*/
+
+/*CMP*/
+.cmp .md-tx b::after, .cmp .sg-tx b::after, .cmp .lr-tx b::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-right: 2px solid var(--t3); border-bottom: 2px solid var(--t3); transform: translateY(-3px) rotate(45deg); transition: transform .2s; }
+.cmp.open .md-tx b::after, .cmp.open .sg-tx b::after, .cmp.open .lr-tx b::after { transform: translateY(0) rotate(-135deg); }
+.md-top, .sg-top, .lr-top { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cmp:not(.open) { padding: 10px 12px; margin-bottom: 10px; }
+.cmp:not(.open) .md-dots, .cmp:not(.open) .md-row, .cmp:not(.open) .md-time, .cmp:not(.open) .md-bell, .cmp:not(.open) .md-tx span,
+.cmp:not(.open) .sg-bar, .cmp:not(.open) .sg-goal, .cmp:not(.open) .sg-dots, .cmp:not(.open) .sg-row, .cmp:not(.open) .sg-crave, .cmp:not(.open) .sg-tx span,
+.cmp:not(.open) .lr-body, .cmp:not(.open) .lr-dots, .cmp:not(.open) .lr-row, .cmp:not(.open) .lr-tx span { display: none; }
+/* Lipicard: one slim row, status under the title, button on the right */
+.md.cmp:not(.open) { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; align-items: center; }
+.md.cmp:not(.open) .md-top { grid-column: 1; grid-row: 1; }
+.md.cmp:not(.open) .md-st { grid-column: 1; grid-row: 2; margin: 2px 0 0 46px; font-size: 11.5px; }
+.md.cmp:not(.open) .md-act { grid-column: 2; grid-row: 1 / 3; }
+.md.cmp:not(.open) .md-take { flex: none; padding: 9px 14px; font-size: 12.5px; border-radius: 12px; }
+.md.cmp:not(.open) .md-cap, .sg.cmp:not(.open) .sg-ic, .lr.cmp:not(.open) .lr-ic { width: 34px; height: 34px; border-radius: 11px; }
+.md.cmp:not(.open) .md-tx b, .sg.cmp:not(.open) .sg-tx b, .lr.cmp:not(.open) .lr-tx b { font-size: 14.5px; }
+.sg.cmp:not(.open) .sg-streak b, .lr.cmp:not(.open) .lr-streak b { font-size: 22px; }
+.sg.cmp:not(.open) .sg-act, .lr.cmp:not(.open) .lr-act { margin: 8px 0 0; }
+.sg.cmp:not(.open) .sg-act button, .lr.cmp:not(.open) .lr-act button { padding: 8px 10px; font-size: 12.5px; border-radius: 12px; }
+.sg.cmp:not(.open) .sg-slip { margin: 8px 0 0; }
+/*/CMP*/
+
 /*QT*/
 .qt { position: absolute; z-index: 2; right: 18px; width: 47%; top: calc(var(--safe-t) + 126px); padding: 6px 2px 6px 16px; pointer-events: none; }
 .qt::before { content: ""; position: absolute; inset: -26px -26px -26px -34px; z-index: -1; background: radial-gradient(closest-side, rgba(14,10,8,.62), rgba(14,10,8,.34) 58%, rgba(14,10,8,0)); filter: blur(4px); }
@@ -448,6 +489,10 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 @media (prefers-reduced-motion: no-preference) { .qt.on p, .qt.on .qd { animation: qtin .9s cubic-bezier(.2,.7,.2,1) both; } .qt.on .qd { animation-delay: .25s; } }
 @keyframes qtin { from { opacity: 0; transform: translateY(6px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
 @media (max-width: 350px) { .qt p { font-size: 13.5px; } }
+/*/QT*/
+/*QT*/
+.qt.ml { width: 54%; } .qt.ml p { font: 500 14px/1.5 "Noto Sans Malayalam", "Manjari", "Kartika", system-ui, sans-serif; font-style: normal; text-wrap: pretty; }
+.qt.ml .qd { font-size: 11px; letter-spacing: 0; font-family: "Noto Sans Malayalam", "Manjari", system-ui, sans-serif; }
 /*/QT*/
 
 /*BL*/
@@ -564,6 +609,22 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
   <div class="sg-row"><div><b id="sg-best">0</b><small>best streak</small></div><div><b id="sg-clean">0</b><small>clean days</small></div><div><b id="sg-cr">0</b><small>cravings beaten</small></div></div>
   <button class="sg-crave" id="sg-crave">I resisted a craving <b>+1</b></button>
 </div><!--/SG-->
+      <!--LR--><div class="card lr" id="lr">
+  <div class="lr-top">
+    <div class="lr-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><circle cx="12" cy="10" r="3"/><path d="M12 7v-.01M15 10h.01M12 13v.01M9 10h-.01"/></svg></div>
+    <div class="lr-tx"><b>20 min radiology</b><span id="lr-sub">Daily learning</span></div>
+    <div class="lr-streak"><b id="lr-n">0</b><small>day streak</small></div>
+  </div>
+  <div class="lr-body">
+    <div class="lr-topic" id="lr-topic"></div>
+    <div class="lr-focus" id="lr-focus"></div>
+    <div class="lr-plan"><span><b>5</b> min read the pattern</span><span><b>10</b> min scroll cases</span><span><b>5</b> min recall, no notes</span></div>
+    <a class="lr-link" id="lr-link" target="_blank" rel="noopener">Find cases on Radiopaedia</a>
+  </div>
+  <div class="lr-act" id="lr-act"></div>
+  <div class="lr-dots" id="lr-dots"></div>
+  <div class="lr-row"><div><b id="lr-best">0</b><small>best streak</small></div><div><b id="lr-days">0</b><small>days done</small></div><div><b id="lr-hrs">0</b><small>hours learned</small></div></div>
+</div><!--/LR-->
 
       <div class="sec" id="dt-sec" hidden><h3>Done today</h3><span class="sub" id="dt-sum"></span></div>
       <div class="card list dt" id="donetoday" hidden></div>
@@ -1388,7 +1449,7 @@ $('wo-save').onclick = async () => {
   }
   window.ftPush = (a, d) => { setq(q().filter((x) => !(x.a === a && x.d.date === d.date)).concat([{ a, d }])); flush(); };
   window.ftFlush = flush; window.addEventListener('online', flush);
-  window.ftHealthSync = (d) => { flush().then(() => { try { window.ftMedSync && window.ftMedSync(d.med || []); window.ftSugarSync && window.ftSugarSync(d.sugar || []); window.ftBloodSync && window.ftBloodSync(d.blood || []); } catch (e) {} }); };
+  window.ftHealthSync = (d) => { flush().then(() => { try { window.ftMedSync && window.ftMedSync(d.med || []); window.ftSugarSync && window.ftSugarSync(d.sugar || []); window.ftBloodSync && window.ftBloodSync(d.blood || []); window.ftLearnSync && window.ftLearnSync(d.learn || []); } catch (e) {} }); };
 })();
 /*/MED*/
 /*MED*/
@@ -1504,6 +1565,61 @@ $('wo-save').onclick = async () => {
 })();
 /*/SG*/
 
+/*LR*/
+(function () {
+  const $ = (id) => document.getElementById(id); if (!$('lr')) return;
+  const TOP = [{"t": "Chest X-ray: the ABCDE sweep", "f": "Check rotation and inspiration first, then airway, breathing (lungs), cardiac, diaphragm, everything else (bones, lines, soft tissue).", "q": "chest x-ray systematic approach"}, {"t": "CT brain: a safe order of review", "f": "Blood, cisterns, brain parenchyma, ventricles, bone. Compare grey-white differentiation side to side before calling a scan normal.", "q": "ct head systematic review"}, {"t": "Acute stroke on MRI", "f": "DWI bright with low ADC means restricted diffusion. Match it with FLAIR to judge timing, and look at the vessels.", "q": "acute ischaemic stroke mri dwi"}, {"t": "Liver lesions: enhancement patterns", "f": "Haemangioma fills in from the edge, FNH enhances early with a central scar, HCC washes out. Know the phase for each.", "q": "liver lesion enhancement patterns"}, {"t": "Acute pancreatitis and its collections", "f": "Revised Atlanta: acute peripancreatic fluid collection, pseudocyst, acute necrotic collection, walled-off necrosis, with timing.", "q": "acute pancreatitis atlanta classification"}, {"t": "Right iliac fossa on ultrasound", "f": "Graded compression, non-compressible tubular blind-ending structure, diameter above 6 mm, wall, fat echogenicity, free fluid.", "q": "acute appendicitis ultrasound"}, {"t": "Renal masses and Bosniak", "f": "Learn the Bosniak 2019 classes on CT and MRI, and which features push a cyst from II to IIF to III.", "q": "bosniak classification 2019"}, {"t": "Thyroid nodules and TI-RADS", "f": "Score composition, echogenicity, shape, margin and echogenic foci. Then match the total to the size threshold for FNAC.", "q": "thyroid ti-rads"}, {"t": "Breast imaging and BI-RADS", "f": "Go through categories 0 to 6 and what each one means for the patient. Practise describing a mass with the lexicon.", "q": "bi-rads categories"}, {"t": "Obstetric biometry", "f": "BPD, HC, AC and FL: how each is measured, the planes needed, and the common pitfalls. Add liquor and placental position.", "q": "fetal biometry ultrasound"}, {"t": "Ovarian cysts and O-RADS", "f": "Simple, haemorrhagic, endometrioma, dermoid: the typical sonographic look of each and when follow-up is needed.", "q": "o-rads ultrasound"}, {"t": "Knee MRI: menisci and ligaments", "f": "Meniscal tear types, bucket-handle signs, ACL fibre continuity and secondary signs, and the usual bone bruise pattern.", "q": "knee mri meniscal tear acl"}, {"t": "Shoulder MRI: rotator cuff", "f": "Tendinosis versus partial and full thickness tear on fat-suppressed fluid-sensitive images. Tendon retraction and muscle atrophy.", "q": "rotator cuff tear mri"}, {"t": "Lumbar spine MRI", "f": "Disc bulge, protrusion, extrusion and sequestration. Check the canal, lateral recess, foramina, and Modic endplate changes.", "q": "lumbar disc herniation mri"}, {"t": "Lung nodules and follow-up", "f": "Solid versus subsolid, size and growth. Revisit the Fleischner and Lung-RADS follow-up logic.", "q": "fleischner society pulmonary nodule"}, {"t": "CT pulmonary angiography", "f": "Filling defects, the central versus peripheral clot, and right heart strain signs: RV to LV ratio and septal bowing.", "q": "pulmonary embolism ct angiography"}, {"t": "HRCT patterns", "f": "UIP, NSIP, organising pneumonia and hypersensitivity pneumonitis: distribution and the key features that separate them.", "q": "hrct patterns interstitial lung disease"}, {"t": "Intussusception on ultrasound", "f": "Target and pseudokidney signs, typical site, and signs that suggest the bowel is compromised.", "q": "intussusception ultrasound"}, {"t": "Trauma: FAST and solid organ injury", "f": "Free fluid sites on FAST, then CT grading of liver, spleen and kidney injury, and active contrast extravasation.", "q": "aast organ injury scale ct"}, {"t": "Bowel obstruction on CT", "f": "Small versus large bowel, find the transition point, and look for closed loop, ischaemia and the cause.", "q": "small bowel obstruction ct"}, {"t": "CT physics and dose", "f": "What CTDIvol and DLP mean, how pitch, kV and mAs change dose, and the common artefacts: beam hardening, streak, motion.", "q": "ct dose parameters ctdi dlp"}, {"t": "MRI sequences refresher", "f": "T1, T2, FLAIR, STIR, DWI and GRE: what each is best at, plus chemical shift and susceptibility artefacts.", "q": "mri sequences basics"}, {"t": "Contrast safety", "f": "Iodinated contrast reactions, kidney risk factors, gadolinium cautions and what to do first in a reaction.", "q": "contrast media adverse reactions"}, {"t": "Doppler: carotids and leg veins", "f": "Carotid stenosis velocity criteria and plaque features, and the direct and indirect signs of deep vein thrombosis.", "q": "carotid doppler stenosis grading"}, {"t": "Spotter practice", "f": "Pick ten images. For each, give the diagnosis, two signs and one differential, in under a minute. Mark yourself honestly.", "q": "radiology spotters"}, {"t": "Head and neck nodal levels", "f": "Levels I to VII and the drainage of common primaries. Know the major neck spaces and their contents.", "q": "neck nodal levels"}, {"t": "Heart on the chest film", "f": "Chamber enlargement signs, pulmonary venous hypertension grades, pericardial effusion and the usual valve calcification sites.", "q": "cardiac enlargement chest radiograph"}, {"t": "Reporting craft", "f": "Take one old report. Rewrite the impression in three lines: diagnosis, key negatives, and what the clinician should do next.", "q": "radiology report structure"}];
+  const K = 'ft_lr', KE = 'ft_lr_end';
+  let log = {}; try { log = JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) { log = {}; }
+  const pad = (n) => String(n).padStart(2, '0'), ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const save = () => { try { localStorage.setItem(K, JSON.stringify(log)); } catch (e) {} };
+  const todayTopic = () => { const n = new Date(); return TOP[Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 86400000) % TOP.length]; };
+  const getEnd = () => { try { return +localStorage.getItem(KE) || 0; } catch (e) { return 0; } };
+  const setEnd = (v) => { try { v ? localStorage.setItem(KE, String(v)) : localStorage.removeItem(KE); } catch (e) {} };
+  const done = (k) => !!(log[k] && log[k].m);
+  function streaks() {
+    const keys = Object.keys(log).filter(done).sort(); let best = 0, run = 0, prev = null;
+    keys.forEach((k) => { if (prev) { const p = new Date(prev + 'T00:00:00'); p.setDate(p.getDate() + 1); run = ymd(p) === k ? run + 1 : 1; } else run = 1; prev = k; best = Math.max(best, run); });
+    const now = new Date(), t = ymd(now); let c = new Date(now), cur = 0; if (!done(t)) c.setDate(c.getDate() - 1);
+    while (done(ymd(c))) { cur++; c.setDate(c.getDate() - 1); }
+    return { cur, best, days: keys.length, mins: keys.reduce((a, k) => a + (log[k].m || 0), 0) };
+  }
+  let tick = null;
+  function push(k) { try { window.ftPush && window.ftPush('learn', { date: k, done: done(k), mins: (log[k] || {}).m || 0, topic: (log[k] || {}).t || '' }); } catch (e) {} }
+  function finish(auto) { const k = ymd(new Date()), tp = todayTopic(); log[k] = { m: 20, t: tp.t }; setEnd(0); save(); push(k); paint(); if (auto && navigator.vibrate) { try { navigator.vibrate([200, 100, 200]); } catch (e) {} } }
+  function paint() {
+    const now = new Date(), k = ymd(now), tp = todayTopic(), s = streaks(), end = getEnd(), dn = done(k);
+    $('lr-sub').textContent = dn ? 'Done today: ' + (log[k].t || tp.t) : tp.t;
+    $('lr-topic').textContent = tp.t; $('lr-focus').textContent = tp.f;
+    $('lr-link').href = 'https://radiopaedia.org/search?q=' + encodeURIComponent(tp.q) + '&scope=articles';
+    $('lr-n').textContent = s.cur; $('lr-best').textContent = s.best; $('lr-days').textContent = s.days; $('lr-hrs').textContent = (Math.round(s.mins / 6) / 10).toString();
+    let dots = ''; for (let i = 13; i >= 0; i--) { const d = new Date(now); d.setDate(d.getDate() - i); const kk = ymd(d); dots += '<i class="' + (done(kk) ? 'y' : '') + (i === 0 ? ' t' : '') + '">' + ['S', 'M', 'T', 'W', 'T', 'F', 'S'][d.getDay()] + '</i>'; }
+    $('lr-dots').innerHTML = dots;
+    $('lr-act').innerHTML = dn ? '<button class="lr-ok" id="lr-undo">Done today. Tap to undo</button>' : end ? '<button class="lr-run" id="lr-stop"><span id="lr-left">20:00</span> left. Tap to stop</button>' : '<button class="lr-go" id="lr-go">Start 20 min</button><button class="lr-sec" id="lr-man">Mark done</button>';
+    clearInterval(tick); if (end && !dn) { const upd = () => { const left = getEnd() - Date.now(); if (left <= 0) { clearInterval(tick); finish(true); return; } const el = $('lr-left'); if (el) el.textContent = pad(Math.floor(left / 60000)) + ':' + pad(Math.floor(left / 1000) % 60); }; upd(); tick = setInterval(upd, 500); }
+  }
+  $('lr-act').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'lr-go') { setEnd(Date.now() + 20 * 60000); paint(); }
+    else if (b.id === 'lr-stop') { setEnd(0); paint(); }
+    else if (b.id === 'lr-man') finish(false);
+    else if (b.id === 'lr-undo') { const k = ymd(new Date()); delete log[k]; save(); push(k); paint(); } });
+  window.ftLearnSync = (rows) => { try { const q = (window.ftPending && window.ftPending('learn')) || []; rows.forEach((r) => { const k = r[0]; if (!k || q.indexOf(k) >= 0) return; if (r[1] === 'Yes') log[k] = { m: +r[2] || 20, t: r[3] || '' }; else delete log[k]; }); save(); paint(); } catch (e) {} };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) paint(); });
+  paint();
+})();
+/*/LR*/
+
+/*CMP*/
+(function () {
+  ['md', 'sg', 'lr'].forEach((id) => {
+    const el = document.getElementById(id); if (!el) return; const top = el.querySelector('.' + id + '-top'); if (!top) return;
+    const K = 'ft_cmp_' + id; let open = false; try { open = localStorage.getItem(K) === '1'; } catch (e) {}
+    el.classList.add('cmp'); el.classList.toggle('open', open);
+    top.addEventListener('click', (e) => { if (e.target.closest('button,input,label,a')) return; open = !el.classList.toggle('open'); open = el.classList.contains('open'); try { localStorage.setItem(K, open ? '1' : '0'); } catch (x) {} if (window.fitPagerNow) window.fitPagerNow(); });
+  });
+})();
+/*/CMP*/
+
 /*BL*/
 (function () {
   const $ = (id) => document.getElementById(id); if (!$('bl')) return;
@@ -1593,15 +1709,15 @@ $('wo-save').onclick = async () => {
 /*QT*/
 (function () {
   const el = document.getElementById('qt'); if (!el) return;
-  const Q = ["Small steps, taken daily, move mountains.", "You don't need a perfect day. You need a day you showed up.", "Strong is built one quiet rep at a time.", "Today's effort is tomorrow's easy.", "Discipline is a promise you keep to yourself.", "Run the day before it runs you.", "Progress is slow only if you stop.", "The body keeps the score. Give it good numbers.", "Be the person who laces up even when it's dull.", "Consistency beats intensity, every single week.", "One more km. One more rep. One more day.", "Your future self is watching what you do now.", "Sweat now, shine later.", "Skip the excuse, keep the streak.", "Hard days build the strongest habits.", "Motivation starts the run. Habit finishes it.", "Nobody regrets a workout once it's done.", "Respect the process, trust the plan.", "Fuel well, move often, rest properly.", "Every sunrise is a free restart.", "Be stronger than your last excuse.", "The plan works if you do.", "Slow runs still lap the couch.", "Build the body you'll thank in ten years.", "Today is a good day to get a little better.", "Make the habit so small you can't say no.", "Rest is part of training, not a break from it.", "Chase progress, not perfection.", "Show up tired. Leave proud.", "A streak is just ordinary days, stacked.", "Your only competition is yesterday's you.", "Fitness is a long game. Play it calmly.", "What you repeat, you become.", "Sugar says later. Strength says now.", "Earn your appetite, then feed it well.", "Calm mind, steady pace, strong finish.", "Let the work be louder than the doubt.", "Every rep is a vote for who you're becoming.", "Start where you are. Use what you have.", "The hardest part is the first five minutes.", "Breathe, brace, begin.", "You are one workout away from a better mood.", "Keep the promise, even when nobody's watching.", "Healthy is a habit, not a mood.", "Today's sweat is next year's strength.", "Run for the heart you want at sixty.", "Good numbers come from boring consistency.", "Don't count the days. Make the days count.", "Light weights, clean form, long game.", "The scale moves slowly. Strength moves quietly.", "Win the morning, steady the day.", "Gentle with the body, firm with the habit.", "Plan the work, then work the plan.", "Energy follows action. Start moving.", "Be proud of every km, however slow.", "Strong core, steady mind.", "No shortcuts here, and that's the good news.", "Make today count a little more than yesterday.", "Keep going. The curve is bending your way."];
+  const EN = ["Small steps, taken daily, move mountains.", "You don't need a perfect day. You need a day you showed up.", "Strong is built one quiet rep at a time.", "Today's effort is tomorrow's easy.", "Discipline is a promise you keep to yourself.", "Run the day before it runs you.", "Progress is slow only if you stop.", "The body keeps the score. Give it good numbers.", "Be the person who laces up even when it's dull.", "Consistency beats intensity, every single week.", "One more km. One more rep. One more day.", "Your future self is watching what you do now.", "Sweat now, shine later.", "Skip the excuse, keep the streak.", "Hard days build the strongest habits.", "Motivation starts the run. Habit finishes it.", "Nobody regrets a workout once it's done.", "Respect the process, trust the plan.", "Fuel well, move often, rest properly.", "Every sunrise is a free restart.", "Be stronger than your last excuse.", "The plan works if you do.", "Slow runs still lap the couch.", "Build the body you'll thank in ten years.", "Today is a good day to get a little better.", "Make the habit so small you can't say no.", "Rest is part of training, not a break from it.", "Chase progress, not perfection.", "Show up tired. Leave proud.", "A streak is just ordinary days, stacked.", "Your only competition is yesterday's you.", "Fitness is a long game. Play it calmly.", "What you repeat, you become.", "Sugar says later. Strength says now.", "Earn your appetite, then feed it well.", "Calm mind, steady pace, strong finish.", "Let the work be louder than the doubt.", "Every rep is a vote for who you're becoming.", "Start where you are. Use what you have.", "The hardest part is the first five minutes.", "Breathe, brace, begin.", "You are one workout away from a better mood.", "Keep the promise, even when nobody's watching.", "Healthy is a habit, not a mood.", "Today's sweat is next year's strength.", "Run for the heart you want at sixty.", "Good numbers come from boring consistency.", "Don't count the days. Make the days count.", "Light weights, clean form, long game.", "The scale moves slowly. Strength moves quietly.", "Win the morning, steady the day.", "Gentle with the body, firm with the habit.", "Plan the work, then work the plan.", "Energy follows action. Start moving.", "Be proud of every km, however slow.", "Strong core, steady mind.", "No shortcuts here, and that's the good news.", "Make today count a little more than yesterday.", "Keep going. The curve is bending your way."], ML = ["ഇന്നത്തെ ചെറിയ ചുവട്, നാളത്തെ വലിയ ദൂരം.", "തളർന്നാലും തുടങ്ങുക, തുടങ്ങിയാൽ ശക്തി വരും.", "ഒരു ദിവസം കൂടി മതി, ശീലം തനിയെ ഉണ്ടാകും.", "ഓരോ ഓട്ടവും ഓരോ ചെറിയ വിജയമാണ്.", "ഒരേ കാര്യം ദിവസവും ചെയ്താൽ ശരീരം ശക്തമാകും.", "വൈകിയാലും വേണ്ടില്ല, മുടങ്ങരുത്.", "ഇന്നത്തെ വിയർപ്പ്, നാളത്തെ ആരോഗ്യം.", "നിന്റെ മത്സരം ഇന്നലത്തെ നിന്നോടാണ്.", "വേഗത കുറഞ്ഞാലും ദിശ തെറ്റരുത്.", "ഒഴിവുകഴിവ് വിടൂ, സ്ട്രീക്ക് കാക്കൂ.", "വിശ്രമവും പരിശീലനത്തിന്റെ ഭാഗമാണ്.", "ക്ഷമയോടെ ഓടൂ, ലക്ഷ്യം അടുത്തുതന്നെ.", "ആരോഗ്യം ഒരു ശീലമാണ്, ഒരു മൂഡല്ല.", "കഷ്ടപ്പെട്ട ദിവസങ്ങളാണ് ശക്തി തരുന്നത്.", "മധുരത്തോട് ഇന്ന് ഇല്ല പറയൂ, ശരീരം നന്ദി പറയും.", "ഒരു കിലോമീറ്റർ കൂടി, ഒരു റെപ് കൂടി, ഒരു ദിവസം കൂടി.", "പുലർച്ചെ ജയിച്ചാൽ ദിവസം മുഴുവൻ ജയമാണ്.", "ആരും കാണാത്തപ്പോഴും ചെയ്യുന്നതാണ് അച്ചടക്കം.", "ഇന്ന് മടി തോന്നിയാൽ, ഇന്ന് തന്നെ ഓടൂ.", "ചെറിയ ശീലങ്ങൾ, വലിയ മാറ്റങ്ങൾ.", "ഓരോ ദിവസവും ഒരു പുതിയ തുടക്കമാണ്.", "ശരീരത്തോട് കരുണ, ശീലത്തോട് കർശനം.", "ഇന്ന് ചെയ്തതിനെ നാളെ നന്ദിയോടെ ഓർക്കും.", "ശാന്തമായ മനസ്സ്, സ്ഥിരമായ ചുവട്.", "ഓടാൻ തോന്നാത്ത ദിവസമാണ് ഏറ്റവും വിലയുള്ളത്.", "നല്ല ഫലം വരുന്നത് സ്ഥിരതയിൽ നിന്നാണ്.", "ഹൃദയത്തിനായി ഇന്ന് കുറച്ച് ദൂരം ഓടൂ.", "പ്ലാൻ ചെയ്യുക, പിന്നെ പ്ലാൻ പ്രകാരം ചെയ്യുക.", "ഒരു സ്ട്രീക്ക് എന്നാൽ സാധാരണ ദിവസങ്ങളുടെ കൂട്ടമാണ്.", "ക്ഷീണിച്ചു വന്നാലും അഭിമാനത്തോടെ മടങ്ങൂ."];
   let shown = '';
   function paint() {
-    const d = new Date(Date.now() + 19800000), day = Math.floor(d.getTime() / 86400000), key = String(day);
+    const d = new Date(Date.now() + 19800000), day = Math.floor(d.getTime() / 86400000), wd = d.getUTCDay(), ml = wd === 1 || wd === 4 || wd === 6, key = day + (ml ? 'm' : 'e');
     if (key === shown) return; shown = key;
-    const i = (day * 7 + 3) % Q.length;
-    document.getElementById('qt-t').textContent = Q[i];
-    document.getElementById('qt-d').textContent = d.toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' }) + "\u2019s thought";
-    el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+    const L = ml ? ML : EN, i = (day * 7 + 3) % L.length;
+    document.getElementById('qt-t').textContent = L[i];
+    document.getElementById('qt-d').textContent = ml ? '\u0d07\u0d28\u0d4d\u0d28\u0d24\u0d4d\u0d24\u0d46 \u0d1a\u0d3f\u0d28\u0d4d\u0d24' : d.toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' }) + "\u2019s thought";
+    el.classList.toggle('ml', ml); el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
   }
   paint(); document.addEventListener('visibilitychange', () => { if (!document.hidden) paint(); });
 })();
