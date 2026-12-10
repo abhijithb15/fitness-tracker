@@ -1411,9 +1411,14 @@ async function sendLog(x) {
 }
 let flushing = false;
 async function flushQueue() {
-  if (flushing || !getKey()) return 0; const q = qGet(); if (!q.length) return 0; flushing = true; const left = []; let sent = 0;
-  for (const x of q) { try { await sendLog(x); sent++; } catch (e) { if (e.net) left.push(x); } } // a rejected log is dropped, an offline one waits
-  qSet(left); flushing = false; paintQ(); return sent;
+  if (flushing || !getKey()) return 0; if (!qGet().length) return 0; flushing = true; let sent = 0; const skip = new Set();
+  // Works on the live queue, so a log or undo added while sending is not lost
+  for (;;) {
+    const x = qGet().find((y) => !skip.has(JSON.stringify(y))); if (!x) break; const s = JSON.stringify(x);
+    try { await sendLog(x); sent++; skip.add(s); qSet(qGet().filter((y) => JSON.stringify(y) !== s)); }
+    catch (e) { skip.add(s); if (!e.net) qSet(qGet().filter((y) => JSON.stringify(y) !== s)); } // a rejected log is dropped, an offline one waits
+  }
+  flushing = false; paintQ(); return sent;
 }
 function paintQ() { const n = qGet().length; document.body.classList.toggle('has-q', n > 0); if (n) $('status').textContent = n + (n > 1 ? ' logs are' : ' log is') + ' saved on this phone, waiting to sync.'; }
 window.addEventListener('online', () => { flushQueue().then((n) => { if (n) load(true); }); });
@@ -1463,7 +1468,7 @@ function patchWorkout(x, remove) {
   const kept = lastData.workouts.filter((w) => !same(w));
   if (!remove) { const dur = x.sec ? Math.max(1, Math.round(x.sec / 60)) : (x.hold && x.reps ? Math.max(1, Math.round(x.reps * x.hold / 60)) : '');
     kept.push([key, x.ex, x.group || '', x.sets || '', x.sec ? '' : (x.reps || ''), x.w || '', dur, '', [x.sec ? x.sec + ' sec each set' : '', x.hold ? x.hold + ' sec hold per rep' : ''].filter(Boolean).join('. ')]); }
-  lastData = Object.assign({}, lastData, { workouts: kept }); render(lastData);
+  lastData = Object.assign({}, lastData, { workouts: kept }); render(lastData); try { localStorage.setItem(LS_DATA, JSON.stringify(lastData)); } catch (e) {}
 }
 const WO = { r: null, sets: [], eff: '', ng: '', rest: 0, restT: null, restMax: 90 };
 function openWorkout(r) {
@@ -1503,7 +1508,9 @@ $('wo-rskip').onclick = stopRest; $('wo-rgo').onclick = startRest;
 $('wo-x').onclick = closeWorkout;
 $('wo-sub').addEventListener('click', (e) => { const bt = e.target.closest('#wo-undo'); if (!bt || !WO.r) return; const x = { __a: 'wdel', date: M.tk, ex: WO.r[1] };
   patchWorkout(x, true); closeWorkout();
-  sendLog(x).then(() => load(true)).catch(() => { load(true); }); });
+  // keep the undo on the phone until the sheet confirms it, so closing the app cannot lose it
+  const q = qGet().filter((y) => y.__a || !(String(y.date) === String(x.date) && String(y.ex).toLowerCase() === String(x.ex).toLowerCase())); q.push(x); qSet(q);
+  flushQueue().then(() => load(true)).catch(() => { load(true); }); });
 $('wo-save').onclick = async () => {
   const done = WO.sets.filter((s) => s.done); if (!done.length) { $('wo-st').textContent = 'Tick at least one set first.'; return; }
   const r = WO.r, vs = done.map((s) => s.v), low = Math.min(...vs), sec = WO.unit === 'sec' || WO.single;
