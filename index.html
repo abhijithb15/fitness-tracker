@@ -455,6 +455,12 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 .lr-note input { flex: 1; min-width: 0; font: inherit; font-size: 13.5px; color: var(--tx); background: rgba(255,255,255,.07); border: 0; border-radius: 12px; padding: 10px 12px; outline: none; } .lr-note input::placeholder { color: var(--t3); }
 .lr-note .btn { padding: 0 16px; border-radius: 12px; font-size: 13px; }
 .lr-hist { margin-top: 12px; display: grid; gap: 6px; } .lr-hist div { display: grid; grid-template-columns: 54px 1fr; gap: 8px; font-size: 12px; color: var(--t2); line-height: 1.4; } .lr-hist b { color: #7DD3FC; font-weight: 600; } .lr-hist:empty { display: none; }
+.lr-act .lr-det { background: rgba(255,255,255,.08); color: var(--t2); }
+.lr-act .lr-un { flex: none; background: transparent; color: #FCA5A5; border: 1px solid rgba(252,165,165,.45); padding-left: 18px; padding-right: 18px; }
+.lr.lr-col { background: linear-gradient(160deg, rgba(45,212,191,.16), rgba(34,197,94,.08) 60%, rgba(24,29,40,.8)); border-color: rgba(45,212,191,.35); }
+.lr.lr-col .lr-note, .lr.lr-col .lr-dots, .lr.lr-col .lr-row, .lr.lr-col .lr-hist { display: none; }
+.lr.lr-col .lr-act { margin-top: 10px; } .lr.lr-col .lr-act button { padding: 9px 12px; font-size: 13px; }
+.lr.lr-col .lr-ic { background: rgba(45,212,191,.18); color: #5EEAD4; }
 /*/LR*/
 
 /*CMP*/
@@ -694,8 +700,8 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
     <div class="lr-tx"><b>Radiology study</b><span id="lr-sub">20 minutes a day</span></div>
     <div class="lr-streak"><b id="lr-n">0</b><small>day streak</small></div>
   </div>
-  <div class="lr-act" id="lr-act"></div>
   <div class="lr-note"><input id="lr-in" placeholder="What did you study? (optional)" maxlength="120" autocomplete="off"><button class="btn" id="lr-save" hidden>Save</button></div>
+  <div class="lr-act" id="lr-act"></div>
   <div class="lr-dots" id="lr-dots"></div>
   <div class="lr-row"><div><b id="lr-best">0</b><small>best streak</small></div><div><b id="lr-days">0</b><small>days studied</small></div><div><b id="lr-hrs">0</b><small>hours total</small></div></div>
   <div class="lr-hist" id="lr-hist"></div>
@@ -1661,7 +1667,7 @@ $('wo-save').onclick = async () => {
 /*LR*/
 (function () {
   const $ = (id) => document.getElementById(id); if (!$('lr')) return;
-  const K = 'ft_lr';
+  const K = 'ft_lr'; let more = false;
   let log = {}; try { log = JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) { log = {}; }
   const pad = (n) => String(n).padStart(2, '0'), ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   const save = () => { try { localStorage.setItem(K, JSON.stringify(log)); } catch (e) {} };
@@ -1677,20 +1683,22 @@ $('wo-save').onclick = async () => {
   function push(k) { try { window.ftPush && window.ftPush('learn', { date: k, done: done(k), mins: (log[k] || {}).m || 0, topic: (log[k] || {}).t || '' }); } catch (e) {} }
   function paint(keepInput) {
     const now = new Date(), k = ymd(now), s = streaks(), dn = done(k);
-    $('lr-sub').textContent = dn ? (log[k].t ? 'Today: ' + log[k].t : 'Studied today') : '20 minutes a day';
+    $('lr-sub').textContent = dn ? '\u2713 Studied today' + (log[k].t ? ': ' + log[k].t : '') : '20 minutes a day';
     $('lr-n').textContent = s.cur; $('lr-best').textContent = s.best; $('lr-days').textContent = s.days; $('lr-hrs').textContent = (Math.round(s.mins / 6) / 10).toString();
     let dots = ''; for (let i = 13; i >= 0; i--) { const d = new Date(now); d.setDate(d.getDate() - i); const kk = ymd(d); dots += '<i class="' + (done(kk) ? 'y' : '') + (i === 0 ? ' t' : '') + '">' + ['S', 'M', 'T', 'W', 'T', 'F', 'S'][d.getDay()] + '</i>'; }
     $('lr-dots').innerHTML = dots;
-    $('lr-act').innerHTML = dn ? '<button class="lr-ok" id="lr-undo">Studied today. Tap to undo</button>' : '<button class="lr-go" id="lr-yes">Studied today</button>';
+    $('lr').classList.toggle('lr-col', dn && !more);
+    $('lr-act').innerHTML = dn ? '<button class="lr-det" id="lr-det">' + (more ? 'Hide details' : 'Details') + '</button><button class="lr-un" id="lr-undo">Undo</button>' : '<button class="lr-go" id="lr-yes">Studied today</button>';
     if (!keepInput) { $('lr-in').value = dn ? (log[k].t || '') : ''; $('lr-save').hidden = true; }
     const rec = Object.keys(log).filter((x) => done(x) && log[x].t).sort().reverse().slice(0, 5);
     $('lr-hist').innerHTML = rec.map((x) => { const d = new Date(x + 'T00:00:00'); return '<div><b>' + d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + '</b><span>' + esc(log[x].t) + '</span></div>'; }).join('');
   }
   function setNote() { const k = ymd(new Date()), t = $('lr-in').value.trim(); if (!t && !done(k)) return; log[k] = { m: (log[k] && log[k].m) || 20, t }; save(); push(k); $('lr-save').hidden = true; paint(true); }
   $('lr-act').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const k = ymd(new Date());
-    if (b.id === 'lr-yes') { log[k] = { m: 20, t: $('lr-in').value.trim() }; save(); push(k); paint(true); }
-    else if (b.id === 'lr-undo') { delete log[k]; save(); push(k); paint(); } });
-  $('lr-in').addEventListener('input', () => { $('lr-save').hidden = false; });
+    if (b.id === 'lr-yes') { log[k] = { m: 20, t: $('lr-in').value.trim() }; more = false; save(); push(k); paint(); }
+    else if (b.id === 'lr-det') { more = !more; paint(true); }
+    else if (b.id === 'lr-undo') { delete log[k]; more = false; save(); push(k); paint(); } });
+  $('lr-in').addEventListener('input', () => { $('lr-save').hidden = !done(ymd(new Date())); }); // only when editing an already saved day
   $('lr-in').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); setNote(); $('lr-in').blur(); } });
   $('lr-save').addEventListener('click', setNote);
   window.ftLearnSync = (rows) => { try { const q = (window.ftPending && window.ftPending('learn')) || []; rows.forEach((r) => { const k = r[0]; if (!k || q.indexOf(k) >= 0) return; if (r[1] === 'Yes') log[k] = { m: +r[2] || 20, t: r[3] || '' }; else delete log[k]; }); save(); paint(document.activeElement === $('lr-in')); } catch (e) {} };
