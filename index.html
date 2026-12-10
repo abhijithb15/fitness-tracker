@@ -444,10 +444,6 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 .lr-ic { width: 44px; height: 44px; border-radius: 14px; background: rgba(56,189,248,.16); display: grid; place-items: center; color: #7DD3FC; flex: none; } .lr-ic svg { width: 24px; height: 24px; }
 .lr-tx { flex: 1; min-width: 0; } .lr-tx b { display: block; font-size: 16px; font-weight: 700; } .lr-tx span { display: block; font-size: 12px; color: var(--t2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lr-streak { text-align: right; } .lr-streak b { display: block; font-size: 30px; line-height: 1; font-weight: 800; color: #7DD3FC; } .lr-streak small { font-size: 11px; color: var(--t3); }
-.lr-body { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.05); }
-.lr-topic { font-size: 15px; font-weight: 700; line-height: 1.3; } .lr-focus { margin-top: 6px; font-size: 12.5px; line-height: 1.5; color: var(--t2); }
-.lr-plan { display: grid; gap: 4px; margin-top: 10px; font-size: 12px; color: var(--t2); } .lr-plan b { display: inline-block; min-width: 22px; color: #7DD3FC; font-weight: 700; }
-.lr-link { display: inline-block; margin-top: 10px; font-size: 12.5px; font-weight: 600; color: #7DD3FC; text-decoration: none; border-bottom: 1px dashed rgba(125,211,252,.5); }
 .lr-act { display: flex; gap: 8px; margin-top: 12px; }
 .lr-act button { flex: 1; padding: 13px 12px; border-radius: 14px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
 .lr-go { background: linear-gradient(135deg, #38BDF8, #6366F1); color: #fff; } .lr-run { background: rgba(56,189,248,.18); color: #BAE6FD; border: 1px solid rgba(56,189,248,.4); } .lr-ok { background: linear-gradient(135deg, #2DD4BF, #22C55E); color: #06251F; } .lr-sec { flex: none !important; background: rgba(255,255,255,.08); color: var(--t2); font-weight: 600 !important; }
@@ -455,6 +451,10 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 .lr-dots i { flex: 1; max-width: 22px; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.2); display: grid; place-items: center; font-style: normal; font-size: 9px; font-weight: 600; color: var(--t3); }
 .lr-dots i.y { background: #38BDF8; border-color: #38BDF8; color: #0B0F16; } .lr-dots i.t { box-shadow: 0 0 0 2px rgba(56,189,248,.7); }
 .lr-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; } .lr-row b { display: block; font-size: 18px; font-weight: 700; } .lr-row small { font-size: 11px; color: var(--t3); }
+.lr-note { display: flex; gap: 8px; margin-top: 8px; } .lr-note[hidden] { display: none; }
+.lr-note input { flex: 1; min-width: 0; font: inherit; font-size: 13.5px; color: var(--tx); background: rgba(255,255,255,.07); border: 0; border-radius: 12px; padding: 10px 12px; outline: none; } .lr-note input::placeholder { color: var(--t3); }
+.lr-note .btn { padding: 0 16px; border-radius: 12px; font-size: 13px; }
+.lr-hist { margin-top: 12px; display: grid; gap: 6px; } .lr-hist div { display: grid; grid-template-columns: 54px 1fr; gap: 8px; font-size: 12px; color: var(--t2); line-height: 1.4; } .lr-hist b { color: #7DD3FC; font-weight: 600; } .lr-hist:empty { display: none; }
 /*/LR*/
 
 /*CMP*/
@@ -464,7 +464,7 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 .cmp:not(.open) { padding: 10px 12px; margin-bottom: 10px; }
 .cmp:not(.open) .md-dots, .cmp:not(.open) .md-row, .cmp:not(.open) .md-time, .cmp:not(.open) .md-bell, .cmp:not(.open) .md-tx span,
 .cmp:not(.open) .sg-bar, .cmp:not(.open) .sg-goal, .cmp:not(.open) .sg-dots, .cmp:not(.open) .sg-row, .cmp:not(.open) .sg-crave, .cmp:not(.open) .sg-tx span,
-.cmp:not(.open) .lr-body, .cmp:not(.open) .lr-dots, .cmp:not(.open) .lr-row, .cmp:not(.open) .lr-tx span { display: none; }
+.cmp:not(.open) .lr-dots, .cmp:not(.open) .lr-row, .cmp:not(.open) .lr-hist { display: none; }
 /* Lipicard: one slim row, status under the title, button on the right */
 .md.cmp:not(.open) { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; align-items: center; }
 .md.cmp:not(.open) .md-top { grid-column: 1; grid-row: 1; }
@@ -533,6 +533,15 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 .dt table { width: 100%; border-collapse: collapse; margin-top: 2px; } .dt td { padding: 4px 0; font-variant-numeric: tabular-nums; } .dt td:last-child { text-align: right; color: #fff; font-weight: 600; }
 .dt p { margin: 8px 0 0; line-height: 1.45; color: var(--t2); }
 .bl-foot { font-size: 10.5px; line-height: 1.5; color: var(--t3); margin: 4px 4px 16px; text-align: center; }
+/*BL2*/
+.bl-sum2 { grid-template-columns: 1fr 1fr; } .bl-sum2 b { font-size: 20px; }
+.bl-m { padding: 14px 16px; } .bl-m::before { display: none; }
+.bl-h { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; } .bl-h > div { min-width: 0; } .bl-h b { display: block; font-size: 16px; font-weight: 700; } .bl-h span { display: block; margin-top: 3px; font-size: 12px; line-height: 1.4; color: var(--t2); }
+.bl-h svg.sp { width: 64px; height: 28px; flex: none; margin-top: 2px; }
+.bl-v { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; } .bl-v .v { font-size: 32px; font-weight: 800; letter-spacing: -.8px; font-variant-numeric: tabular-nums; line-height: 1; } .bl-v .v small { font-size: 12px; font-weight: 500; color: var(--t3); margin-left: 5px; letter-spacing: 0; }
+.bl-v .pill { font-size: 12px; padding: 4px 10px; }
+.bl-s { margin-top: 10px; } .bl-s .dl { font-size: 12px; white-space: normal; }
+/*/BL2*/
 /*/BL*/
 
 </style>
@@ -611,19 +620,15 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 </div><!--/SG-->
       <!--LR--><div class="card lr" id="lr">
   <div class="lr-top">
-    <div class="lr-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><circle cx="12" cy="10" r="3"/><path d="M12 7v-.01M15 10h.01M12 13v.01M9 10h-.01"/></svg></div>
-    <div class="lr-tx"><b>20 min radiology</b><span id="lr-sub">Daily learning</span></div>
+    <div class="lr-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><circle cx="12" cy="10" r="3"/></svg></div>
+    <div class="lr-tx"><b>Radiology study</b><span id="lr-sub">20 minutes a day</span></div>
     <div class="lr-streak"><b id="lr-n">0</b><small>day streak</small></div>
   </div>
-  <div class="lr-body">
-    <div class="lr-topic" id="lr-topic"></div>
-    <div class="lr-focus" id="lr-focus"></div>
-    <div class="lr-plan"><span><b>5</b> min read the pattern</span><span><b>10</b> min scroll cases</span><span><b>5</b> min recall, no notes</span></div>
-    <a class="lr-link" id="lr-link" target="_blank" rel="noopener">Find cases on Radiopaedia</a>
-  </div>
   <div class="lr-act" id="lr-act"></div>
+  <div class="lr-note"><input id="lr-in" placeholder="What did you study? (optional)" maxlength="120" autocomplete="off"><button class="btn" id="lr-save" hidden>Save</button></div>
   <div class="lr-dots" id="lr-dots"></div>
-  <div class="lr-row"><div><b id="lr-best">0</b><small>best streak</small></div><div><b id="lr-days">0</b><small>days done</small></div><div><b id="lr-hrs">0</b><small>hours learned</small></div></div>
+  <div class="lr-row"><div><b id="lr-best">0</b><small>best streak</small></div><div><b id="lr-days">0</b><small>days studied</small></div><div><b id="lr-hrs">0</b><small>hours total</small></div></div>
+  <div class="lr-hist" id="lr-hist"></div>
 </div><!--/LR-->
 
       <div class="sec" id="dt-sec" hidden><h3>Done today</h3><span class="sub" id="dt-sum"></span></div>
@@ -657,15 +662,13 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
       <div class="card" id="meas-card" hidden><div class="k"><span><i data-i="target" style="color:var(--pu, #A78BFA)"></i>Measurements</span><span>cm</span></div><div id="meas"></div><div class="note" id="n-meas"></div></div>
       </div>
       <!--BL--><div class="pp" id="bl-pp">
-      <div class="card bl" id="bl"><div class="k"><span><i data-i="target" style="color:#F87171"></i>Blood investigations</span><span id="bl-n"></span></div>
-        <div class="bl-sum" id="bl-sum"></div>
+      <div class="card bl" id="bl"><div class="k"><span><i data-i="target" style="color:#F87171"></i>Lipid profile</span><span id="bl-n"></span></div>
+        <div class="bl-sum bl-sum2" id="bl-sum"></div>
         <div class="bl-sub" id="bl-asof"></div>
       </div>
-      <div class="card bl" id="bl-lip"></div>
+      <div id="bl-tiles"></div>
       <div class="card bl" id="bl-chart"></div>
-      <div class="card bl" id="bl-att"></div>
-      <div id="bl-groups"></div>
-      <p class="bl-foot">Values are taken from your lab reports. Reference ranges are the ones printed on each report. Trends are for tracking; interpretation stays with your physician.</p>
+      <p class="bl-foot">Values come from your lab reports and the ranges printed on them. For tracking only; your physician interprets them.</p>
       </div><!--/BL-->
       <div class="pp">
       <div class="card"><div class="k"><span><i data-i="trophy" style="color:var(--or)"></i>Awards</span><span id="a-count"></span></div><div class="aw" id="awards"></div></div>
@@ -1568,15 +1571,12 @@ $('wo-save').onclick = async () => {
 /*LR*/
 (function () {
   const $ = (id) => document.getElementById(id); if (!$('lr')) return;
-  const TOP = [{"t": "Chest X-ray: the ABCDE sweep", "f": "Check rotation and inspiration first, then airway, breathing (lungs), cardiac, diaphragm, everything else (bones, lines, soft tissue).", "q": "chest x-ray systematic approach"}, {"t": "CT brain: a safe order of review", "f": "Blood, cisterns, brain parenchyma, ventricles, bone. Compare grey-white differentiation side to side before calling a scan normal.", "q": "ct head systematic review"}, {"t": "Acute stroke on MRI", "f": "DWI bright with low ADC means restricted diffusion. Match it with FLAIR to judge timing, and look at the vessels.", "q": "acute ischaemic stroke mri dwi"}, {"t": "Liver lesions: enhancement patterns", "f": "Haemangioma fills in from the edge, FNH enhances early with a central scar, HCC washes out. Know the phase for each.", "q": "liver lesion enhancement patterns"}, {"t": "Acute pancreatitis and its collections", "f": "Revised Atlanta: acute peripancreatic fluid collection, pseudocyst, acute necrotic collection, walled-off necrosis, with timing.", "q": "acute pancreatitis atlanta classification"}, {"t": "Right iliac fossa on ultrasound", "f": "Graded compression, non-compressible tubular blind-ending structure, diameter above 6 mm, wall, fat echogenicity, free fluid.", "q": "acute appendicitis ultrasound"}, {"t": "Renal masses and Bosniak", "f": "Learn the Bosniak 2019 classes on CT and MRI, and which features push a cyst from II to IIF to III.", "q": "bosniak classification 2019"}, {"t": "Thyroid nodules and TI-RADS", "f": "Score composition, echogenicity, shape, margin and echogenic foci. Then match the total to the size threshold for FNAC.", "q": "thyroid ti-rads"}, {"t": "Breast imaging and BI-RADS", "f": "Go through categories 0 to 6 and what each one means for the patient. Practise describing a mass with the lexicon.", "q": "bi-rads categories"}, {"t": "Obstetric biometry", "f": "BPD, HC, AC and FL: how each is measured, the planes needed, and the common pitfalls. Add liquor and placental position.", "q": "fetal biometry ultrasound"}, {"t": "Ovarian cysts and O-RADS", "f": "Simple, haemorrhagic, endometrioma, dermoid: the typical sonographic look of each and when follow-up is needed.", "q": "o-rads ultrasound"}, {"t": "Knee MRI: menisci and ligaments", "f": "Meniscal tear types, bucket-handle signs, ACL fibre continuity and secondary signs, and the usual bone bruise pattern.", "q": "knee mri meniscal tear acl"}, {"t": "Shoulder MRI: rotator cuff", "f": "Tendinosis versus partial and full thickness tear on fat-suppressed fluid-sensitive images. Tendon retraction and muscle atrophy.", "q": "rotator cuff tear mri"}, {"t": "Lumbar spine MRI", "f": "Disc bulge, protrusion, extrusion and sequestration. Check the canal, lateral recess, foramina, and Modic endplate changes.", "q": "lumbar disc herniation mri"}, {"t": "Lung nodules and follow-up", "f": "Solid versus subsolid, size and growth. Revisit the Fleischner and Lung-RADS follow-up logic.", "q": "fleischner society pulmonary nodule"}, {"t": "CT pulmonary angiography", "f": "Filling defects, the central versus peripheral clot, and right heart strain signs: RV to LV ratio and septal bowing.", "q": "pulmonary embolism ct angiography"}, {"t": "HRCT patterns", "f": "UIP, NSIP, organising pneumonia and hypersensitivity pneumonitis: distribution and the key features that separate them.", "q": "hrct patterns interstitial lung disease"}, {"t": "Intussusception on ultrasound", "f": "Target and pseudokidney signs, typical site, and signs that suggest the bowel is compromised.", "q": "intussusception ultrasound"}, {"t": "Trauma: FAST and solid organ injury", "f": "Free fluid sites on FAST, then CT grading of liver, spleen and kidney injury, and active contrast extravasation.", "q": "aast organ injury scale ct"}, {"t": "Bowel obstruction on CT", "f": "Small versus large bowel, find the transition point, and look for closed loop, ischaemia and the cause.", "q": "small bowel obstruction ct"}, {"t": "CT physics and dose", "f": "What CTDIvol and DLP mean, how pitch, kV and mAs change dose, and the common artefacts: beam hardening, streak, motion.", "q": "ct dose parameters ctdi dlp"}, {"t": "MRI sequences refresher", "f": "T1, T2, FLAIR, STIR, DWI and GRE: what each is best at, plus chemical shift and susceptibility artefacts.", "q": "mri sequences basics"}, {"t": "Contrast safety", "f": "Iodinated contrast reactions, kidney risk factors, gadolinium cautions and what to do first in a reaction.", "q": "contrast media adverse reactions"}, {"t": "Doppler: carotids and leg veins", "f": "Carotid stenosis velocity criteria and plaque features, and the direct and indirect signs of deep vein thrombosis.", "q": "carotid doppler stenosis grading"}, {"t": "Spotter practice", "f": "Pick ten images. For each, give the diagnosis, two signs and one differential, in under a minute. Mark yourself honestly.", "q": "radiology spotters"}, {"t": "Head and neck nodal levels", "f": "Levels I to VII and the drainage of common primaries. Know the major neck spaces and their contents.", "q": "neck nodal levels"}, {"t": "Heart on the chest film", "f": "Chamber enlargement signs, pulmonary venous hypertension grades, pericardial effusion and the usual valve calcification sites.", "q": "cardiac enlargement chest radiograph"}, {"t": "Reporting craft", "f": "Take one old report. Rewrite the impression in three lines: diagnosis, key negatives, and what the clinician should do next.", "q": "radiology report structure"}];
-  const K = 'ft_lr', KE = 'ft_lr_end';
+  const K = 'ft_lr';
   let log = {}; try { log = JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) { log = {}; }
   const pad = (n) => String(n).padStart(2, '0'), ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   const save = () => { try { localStorage.setItem(K, JSON.stringify(log)); } catch (e) {} };
-  const todayTopic = () => { const n = new Date(); return TOP[Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 86400000) % TOP.length]; };
-  const getEnd = () => { try { return +localStorage.getItem(KE) || 0; } catch (e) { return 0; } };
-  const setEnd = (v) => { try { v ? localStorage.setItem(KE, String(v)) : localStorage.removeItem(KE); } catch (e) {} };
   const done = (k) => !!(log[k] && log[k].m);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function streaks() {
     const keys = Object.keys(log).filter(done).sort(); let best = 0, run = 0, prev = null;
     keys.forEach((k) => { if (prev) { const p = new Date(prev + 'T00:00:00'); p.setDate(p.getDate() + 1); run = ymd(p) === k ? run + 1 : 1; } else run = 1; prev = k; best = Math.max(best, run); });
@@ -1584,27 +1584,27 @@ $('wo-save').onclick = async () => {
     while (done(ymd(c))) { cur++; c.setDate(c.getDate() - 1); }
     return { cur, best, days: keys.length, mins: keys.reduce((a, k) => a + (log[k].m || 0), 0) };
   }
-  let tick = null;
   function push(k) { try { window.ftPush && window.ftPush('learn', { date: k, done: done(k), mins: (log[k] || {}).m || 0, topic: (log[k] || {}).t || '' }); } catch (e) {} }
-  function finish(auto) { const k = ymd(new Date()), tp = todayTopic(); log[k] = { m: 20, t: tp.t }; setEnd(0); save(); push(k); paint(); if (auto && navigator.vibrate) { try { navigator.vibrate([200, 100, 200]); } catch (e) {} } }
-  function paint() {
-    const now = new Date(), k = ymd(now), tp = todayTopic(), s = streaks(), end = getEnd(), dn = done(k);
-    $('lr-sub').textContent = dn ? 'Done today: ' + (log[k].t || tp.t) : tp.t;
-    $('lr-topic').textContent = tp.t; $('lr-focus').textContent = tp.f;
-    $('lr-link').href = 'https://radiopaedia.org/search?q=' + encodeURIComponent(tp.q) + '&scope=articles';
+  function paint(keepInput) {
+    const now = new Date(), k = ymd(now), s = streaks(), dn = done(k);
+    $('lr-sub').textContent = dn ? (log[k].t ? 'Today: ' + log[k].t : 'Studied today') : '20 minutes a day';
     $('lr-n').textContent = s.cur; $('lr-best').textContent = s.best; $('lr-days').textContent = s.days; $('lr-hrs').textContent = (Math.round(s.mins / 6) / 10).toString();
     let dots = ''; for (let i = 13; i >= 0; i--) { const d = new Date(now); d.setDate(d.getDate() - i); const kk = ymd(d); dots += '<i class="' + (done(kk) ? 'y' : '') + (i === 0 ? ' t' : '') + '">' + ['S', 'M', 'T', 'W', 'T', 'F', 'S'][d.getDay()] + '</i>'; }
     $('lr-dots').innerHTML = dots;
-    $('lr-act').innerHTML = dn ? '<button class="lr-ok" id="lr-undo">Done today. Tap to undo</button>' : end ? '<button class="lr-run" id="lr-stop"><span id="lr-left">20:00</span> left. Tap to stop</button>' : '<button class="lr-go" id="lr-go">Start 20 min</button><button class="lr-sec" id="lr-man">Mark done</button>';
-    clearInterval(tick); if (end && !dn) { const upd = () => { const left = getEnd() - Date.now(); if (left <= 0) { clearInterval(tick); finish(true); return; } const el = $('lr-left'); if (el) el.textContent = pad(Math.floor(left / 60000)) + ':' + pad(Math.floor(left / 1000) % 60); }; upd(); tick = setInterval(upd, 500); }
+    $('lr-act').innerHTML = dn ? '<button class="lr-ok" id="lr-undo">Studied today. Tap to undo</button>' : '<button class="lr-go" id="lr-yes">Studied today</button>';
+    if (!keepInput) { $('lr-in').value = dn ? (log[k].t || '') : ''; $('lr-save').hidden = true; }
+    const rec = Object.keys(log).filter((x) => done(x) && log[x].t).sort().reverse().slice(0, 5);
+    $('lr-hist').innerHTML = rec.map((x) => { const d = new Date(x + 'T00:00:00'); return '<div><b>' + d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + '</b><span>' + esc(log[x].t) + '</span></div>'; }).join('');
   }
-  $('lr-act').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
-    if (b.id === 'lr-go') { setEnd(Date.now() + 20 * 60000); paint(); }
-    else if (b.id === 'lr-stop') { setEnd(0); paint(); }
-    else if (b.id === 'lr-man') finish(false);
-    else if (b.id === 'lr-undo') { const k = ymd(new Date()); delete log[k]; save(); push(k); paint(); } });
-  window.ftLearnSync = (rows) => { try { const q = (window.ftPending && window.ftPending('learn')) || []; rows.forEach((r) => { const k = r[0]; if (!k || q.indexOf(k) >= 0) return; if (r[1] === 'Yes') log[k] = { m: +r[2] || 20, t: r[3] || '' }; else delete log[k]; }); save(); paint(); } catch (e) {} };
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) paint(); });
+  function setNote() { const k = ymd(new Date()), t = $('lr-in').value.trim(); if (!t && !done(k)) return; log[k] = { m: (log[k] && log[k].m) || 20, t }; save(); push(k); $('lr-save').hidden = true; paint(true); }
+  $('lr-act').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const k = ymd(new Date());
+    if (b.id === 'lr-yes') { log[k] = { m: 20, t: $('lr-in').value.trim() }; save(); push(k); paint(true); }
+    else if (b.id === 'lr-undo') { delete log[k]; save(); push(k); paint(); } });
+  $('lr-in').addEventListener('input', () => { $('lr-save').hidden = false; });
+  $('lr-in').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); setNote(); $('lr-in').blur(); } });
+  $('lr-save').addEventListener('click', setNote);
+  window.ftLearnSync = (rows) => { try { const q = (window.ftPending && window.ftPending('learn')) || []; rows.forEach((r) => { const k = r[0]; if (!k || q.indexOf(k) >= 0) return; if (r[1] === 'Yes') log[k] = { m: +r[2] || 20, t: r[3] || '' }; else delete log[k]; }); save(); paint(document.activeElement === $('lr-in')); } catch (e) {} };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) paint(document.activeElement === $('lr-in')); });
   paint();
 })();
 /*/LR*/
@@ -1632,8 +1632,8 @@ $('wo-save').onclick = async () => {
     ['Blood count', /^(Haemoglobin|RBC|MCV|MCH|Platelets)/i],
     ['Heart markers', /^(Lipoprotein|Troponin)/i]
   ];
-  const LIP = ['Triglycerides', 'HDL cholesterol', 'LDL cholesterol', 'Total cholesterol'];
-  const SHORT = { 'Triglycerides': 'Triglycerides', 'HDL cholesterol': 'HDL (good)', 'LDL cholesterol': 'LDL (bad)', 'Total cholesterol': 'Total cholesterol' };
+  const LIP = ['Triglycerides', 'HDL cholesterol', 'LDL cholesterol', 'Total cholesterol', 'VLDL cholesterol'];
+  const SHORT = { 'Triglycerides': 'Triglycerides', 'HDL cholesterol': 'HDL (good)', 'LDL cholesterol': 'LDL (bad)', 'Total cholesterol': 'Total cholesterol', 'VLDL cholesterol': 'VLDL' };
   const COL = { ok: '#4ADE80', am: '#FFB547', rd: '#F87171', na: '#7D8798' };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const num = (s) => { const m = String(s == null ? '' : s).match(/-?\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : null; };
@@ -1684,25 +1684,28 @@ $('wo-save').onclick = async () => {
     const ly = {}; lips.map((it) => [it.name, Y(it.last.v)]).sort((a, b) => a[1] - b[1]).forEach((e, i, A) => { ly[e[0]] = i && e[1] - ly[A[i - 1][0]] < 12 ? ly[A[i - 1][0]] + 12 : e[1]; });
     lips.forEach((it) => { const col = C[it.name]; const pts = it.pts.map((p) => X(p.t).toFixed(1) + ',' + Y(p.v).toFixed(1)); s += '<polyline fill="none" stroke="' + col + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="' + pts.join(' ') + '"/>' + it.pts.map((p) => '<circle cx="' + X(p.t).toFixed(1) + '" cy="' + Y(p.v).toFixed(1) + '" r="3.2" fill="#151a24" stroke="' + col + '" stroke-width="2"/>').join('') + '<text class="lb" x="' + (X(it.last.t) + 7) + '" y="' + (ly[it.name] + 3.5) + '" style="fill:' + col + '">' + fmt(it.last.v) + '</text>'; });
     s += '</svg><div class="bl-leg">' + lips.map((it) => '<span><i style="background:' + C[it.name] + '"></i>' + esc(SHORT[it.name]) + '</span>').join('') + '</div>'; return s; }
-  function row(it, i) { return '<div class="bl-row" data-i="' + i + '" style="--c:' + COL[it.st.k] + '"><button type="button" aria-expanded="false"><div class="a"><b>' + esc(it.name) + '</b><span>' + (it.st.k === 'ok' ? '' : '<u style="text-decoration:none;color:' + COL[it.st.k] + '">' + it.st.t + '</u> · ') + 'ref ' + esc(it.ref.replace('-', ' to ')) + '</span></div><div class="b"><b>' + fmt(it.last.v) + '</b><small>' + esc(it.unit) + '</small></div>' + spark(it) + '</button><div class="dt"><table>' + it.pts.map((p) => '<tr><td>' + esc(p.label) + '</td><td>' + esc(p.raw) + ' ' + esc(it.unit) + '</td></tr>').join('') + '</table>' + (it.comment ? '<p>' + esc(it.comment) + '</p>' : '') + '</div></div>'; }
+  const WHAT = { 'Triglycerides': 'Fat in your blood. Rises with sugar, refined carbs and alcohol.', 'HDL cholesterol': 'The protective cholesterol. Higher is better.', 'LDL cholesterol': 'The cholesterol that clogs arteries. Lower is better.', 'Total cholesterol': 'All cholesterol together. Lower is better.', 'VLDL cholesterol': 'Carries triglycerides. Lower is better.' };
+  const WORD = (it) => it.st.k === 'ok' ? 'On target' : (it.range.hi != null && it.last.v > it.range.hi ? (it.st.k === 'am' ? 'Slightly high' : 'High') : (it.st.k === 'am' ? 'Slightly low' : 'Low'));
+  function says(it) { if (!it.prev) return '<span class="dl eq">First report</span>';
+    if (it.trend === 'nc') return '<span class="dl eq">Lab method changed, so it cannot be compared with ' + esc(it.prev.label.replace(/ 20\d\d$/, '')) + '</span>';
+    const d = it.last.v - it.prev.v, ab = fmt(Math.abs(d)), since = ' since ' + esc(it.prev.label.replace(/ 20\d\d$/, ''));
+    if (d === 0) return '<span class="dl eq">No change' + since + '</span>';
+    return '<span class="dl ' + it.trend + '">' + (d > 0 ? 'Up ' : 'Down ') + ab + since + (it.trend === 'up' ? '. Better' : it.trend === 'dn' ? '. Worse' : '') + '</span>'; }
+  function card(it) { return '<div class="card bl bl-m" style="--c:' + COL[it.st.k] + '"><div class="bl-h"><div><b>' + esc(SHORT[it.name] || it.name) + '</b><span>' + esc(WHAT[it.name] || '') + '</span></div>' + spark(it) + '</div><div class="bl-v"><div class="v">' + fmt(it.last.v) + '<small>' + esc(it.unit) + '</small></div><span class="pill">' + WORD(it) + '</span></div>' + bar(it) + '<div class="bl-s">' + says(it) + '</div></div>'; }
   function paint(rows) {
-    const D = parse(rows), I = D.items; if (!I.length) return;
-    const ok = I.filter((i) => i.st.k === 'ok').length, am = I.filter((i) => i.st.k === 'am').length, rd = I.filter((i) => i.st.k === 'rd').length, imp = I.filter((i) => i.trend === 'up').length;
-    $('bl-n').textContent = D.cols.length + ' reports';
-    $('bl-sum').innerHTML = '<div class="g"><b>' + ok + '</b><span>In range</span></div><div class="a"><b>' + am + '</b><span>Slightly off</span></div><div class="r"><b>' + rd + '</b><span>Well off</span></div>';
-    const lastCol = D.cols[D.cols.length - 1]; $('bl-asof').textContent = 'Latest report ' + (lastCol ? lastCol.label : '') + ' · ' + imp + ' markers improved since the previous report';
-    const lips = LIP.map((n) => I.find((i) => i.name === n)).filter(Boolean);
-    $('bl-lip').innerHTML = '<h3>Lipid profile<small>mg/dL</small></h3><div class="bl-tiles">' + lips.map(tile).join('') + '</div>';
-    $('bl-chart').innerHTML = '<h3>Lipids over time<small>' + D.cols.length + ' reports</small></h3>' + chart(lips, D.cols);
-    const att = I.filter((i) => i.st.k !== 'ok' && i.lip < 0).sort((a, b) => b.st.d - a.st.d).slice(0, 6);
-    $('bl-att').innerHTML = att.length ? '<h3>Needs attention<small>outside range</small></h3><div class="bl-att">' + att.map((i) => '<div style="--c:' + COL[i.st.k] + '"><b>' + esc(i.name) + '</b><span class="pill" style="--c:' + COL[i.st.k] + '">' + fmt(i.last.v) + ' ' + esc(i.unit) + ' · ' + i.st.t + '</span><em>' + (i.comment ? esc(i.comment.split('. ')[0]) : 'Reference ' + esc(i.ref)) + '</em></div>').join('') + '</div>' : '<h3>Needs attention</h3><div class="bl-sub">Nothing outside range apart from the lipid profile.</div>';
-    let all = []; $('bl-groups').innerHTML = GROUPS.map((g) => { const its = I.filter((i) => i.group === g[0]); if (!its.length) return ''; return '<div class="card bl bl-grp"><h3>' + g[0] + '<small>' + its.length + ' tests</small></h3>' + its.map((i) => { all.push(i); return row(i, all.length - 1); }).join('') + '</div>'; }).join('');
-    document.querySelectorAll('#bl-groups .bl-row button').forEach((b) => b.addEventListener('click', () => { const r = b.parentNode, o = r.classList.toggle('open'); b.setAttribute('aria-expanded', String(o)); if (window.fitPagerNow) window.fitPagerNow(); }));
+    const D = parse(rows), I = LIP.map((n) => D.items.find((i) => i.name === n)).filter(Boolean); if (!I.length) return;
+    const ok = I.filter((i) => i.st.k === 'ok').length, imp = I.filter((i) => i.trend === 'up').length, lastCol = D.cols[D.cols.length - 1];
+    $('bl-n').textContent = lastCol ? lastCol.label : '';
+    $('bl-sum').innerHTML = '<div class="g"><b>' + ok + ' of ' + I.length + '</b><span>on target</span></div><div class="g"><b>' + imp + '</b><span>better than last report</span></div>';
+    $('bl-asof').textContent = D.cols.length + ' reports so far. Each box shows your latest value, the target, and how it moved.';
+    $('bl-tiles').innerHTML = I.map(card).join('');
+    const four = ['Triglycerides', 'HDL cholesterol', 'LDL cholesterol', 'Total cholesterol'].map((n) => I.find((i) => i.name === n)).filter(Boolean);
+    $('bl-chart').innerHTML = '<h3>Over time<small>' + D.cols.length + ' reports</small></h3>' + chart(four, D.cols);
     if (window.fitPagerNow) window.fitPagerNow();
   }
   window.ftBloodSync = (rows) => { try { if (rows && rows.length > 2) { paint(rows); try { localStorage.setItem('ft_blood', JSON.stringify(rows)); } catch (e) {} } } catch (e) {} };
   let init = DEF; try { const c = JSON.parse(localStorage.getItem('ft_blood') || 'null'); if (c && c.length > 2) init = c; } catch (e) {}
-  if (init.length > 2) paint(init); else $('bl-asof').textContent = 'Loading your reports from the sheet\u2026';
+  if (init.length > 2) paint(init); else $('bl-asof').textContent = 'Loading your reports from the sheet…';
 })();
 /*/BL*/
 
