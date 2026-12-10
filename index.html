@@ -545,6 +545,15 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 
 .co-hab { display: grid; gap: 14px; width: 100%; } .co-hab .r { display: grid; grid-template-columns: 62px 1fr 76px; align-items: center; gap: 8px; font-size: 12.5px; color: var(--t2); } .co-hab .dt { display: flex; gap: 3px; } .co-hab .dt i { flex: 1; height: 14px; max-width: 12px; border-radius: 3px; background: rgba(255,255,255,.1); } .co-hab .dt i.on { background: var(--tone); } .co-hab .v { text-align: right; } .co-hab .v b { color: var(--tx); font-size: 18px; } .co-hab .v small { font-size: 10.5px; color: var(--t3); }
 
+/*PR*/
+.prr { display: grid; grid-template-columns: 1fr auto 46px; gap: 8px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 13.5px; } .prr:last-child { border-bottom: 0; }
+.prr span { color: var(--t2); } .prr b { font-weight: 700; font-variant-numeric: tabular-nums; } .prr small { color: var(--t3); font-size: 11px; text-align: right; }
+.msr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; } .msr label { display: block; font-size: 11px; color: var(--t3); margin-bottom: 4px; }
+.msr input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; font-weight: 600; color: var(--tx); background: rgba(255,255,255,.07); border: 0; border-radius: 12px; padding: 11px 10px; outline: none; text-align: center; } .msr input::placeholder { color: var(--t3); font-weight: 500; }
+.ms-go { width: 100%; margin-top: 10px; padding: 12px; border-radius: 14px; font-weight: 700; background: linear-gradient(135deg, #A78BFA, #6366F1); color: #fff; text-align: center; }
+.ms-st { font-size: 12px; color: var(--gr); min-height: 16px; margin-top: 6px; }
+/*/PR*/
+
 /*QT*/
 .qt { position: absolute; z-index: 2; right: 18px; width: 47%; top: calc(var(--safe-t) + 126px); padding: 6px 2px 6px 16px; pointer-events: none; }
 .qt::before { content: ""; position: absolute; inset: -26px -26px -26px -34px; z-index: -1; background: radial-gradient(closest-side, rgba(14,10,8,.62), rgba(14,10,8,.34) 58%, rgba(14,10,8,0)); filter: blur(4px); }
@@ -731,6 +740,9 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
       </div>
       <div class="pp">
       <div class="card"><div class="k"><span><i data-i="scale" style="color:var(--gr)"></i>Weight</span><span>7-day average</span></div><div class="big" id="b-big">-</div><div class="sub" id="b-sub"></div><div id="c-body"></div><div class="note" id="n-body"></div></div>
+      <!--PR--><div class="card" id="meas-in"><div class="k"><span><i data-i="target" style="color:var(--pu, #A78BFA)"></i>Log measurements</span><span>cm</span></div>
+        <div class="msr"><div><label for="ms-sh">Shoulders</label><input id="ms-sh" type="number" inputmode="decimal" step="0.1" placeholder="cm"></div><div><label for="ms-chest">Chest</label><input id="ms-chest" type="number" inputmode="decimal" step="0.1" placeholder="cm"></div><div><label for="ms-waist">Waist</label><input id="ms-waist" type="number" inputmode="decimal" step="0.1" placeholder="cm"></div></div>
+        <button class="ms-go" id="ms-save">Save measurements</button><div class="ms-st" id="ms-st"></div><div class="note">Every 2 weeks, in the morning, relaxed. Fill only what you measured.</div></div><!--/PR-->
       <div class="card" id="meas-card" hidden><div class="k"><span><i data-i="target" style="color:var(--pu, #A78BFA)"></i>Measurements</span><span>cm</span></div><div id="meas"></div><div class="note" id="n-meas"></div></div>
       </div>
       <!--BL--><div class="pp" id="bl-pp">
@@ -744,6 +756,7 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
       </div><!--/BL-->
       <div class="pp">
       <div class="card"><div class="k"><span><i data-i="trophy" style="color:var(--or)"></i>Awards</span><span id="a-count"></span></div><div class="aw" id="awards"></div></div>
+      <!--PR--><div class="card"><div class="k"><span><i data-i="trophy" style="color:var(--or)"></i>Personal records</span><span>Best so far</span></div><div id="pr-list"></div></div><!--/PR-->
       </div>
     </div>
     </div>
@@ -1097,7 +1110,7 @@ const PLAY_I = `<svg viewBox="0 0 24 24" stroke="none"><path d="${'M5 5a2 2 0 0 
 function paintIcons(root) { (root || document).querySelectorAll('i[data-i]').forEach((el) => { if (!el.firstChild) el.innerHTML = svgI(LI[el.dataset.i] || ''); }); }
 
 function render(d) {
-  lastData = d; const m = M = build(d); setTimeout(() => { try { window.ftCoach && window.ftCoach(M); } catch (e) {} }, 0); const q = m.q, t = m.days[m.tk] || { km: 0, kcal: 0, steps: 0, items: [] };
+  lastData = d; const m = M = build(d); setTimeout(() => { try { window.ftCoach && window.ftCoach(M); window.ftPR && window.ftPR(M); } catch (e) {} }, 0); const q = m.q, t = m.days[m.tk] || { km: 0, kcal: 0, steps: 0, items: [] };
   const st = m.streak, tgt = m.target || GOAL_KM;
   const mon = addDays(m.today, -((m.today.getDay() + 6) % 7));
   const wk = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((l, i) => { const dt = addDays(mon, i), k = ymd(dt), o = m.days[k] || {}; return { l, k, dt, v: o.km || 0, t: k === m.tk, fu: dt > m.today }; });
@@ -1923,6 +1936,47 @@ $('wo-save').onclick = async () => {
   window.ftCoach = (mm) => { m = mm; if (!list.length) { plan(); show(0); } else { const cur = idx; plan(); idx = Math.min(cur, list.length - 1); const segs = $seg.children; for (let k = 0; k < segs.length; k++) segs[k].className = k < idx ? 'd' : k === idx ? 'a' : ''; } };
 })();
 /*/CO*/
+
+/*PR*/
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const pc = (v) => { const mn = Math.floor(v), s = Math.round((v - mn) * 60); return mn + ':' + String(s === 60 ? 0 : s).padStart(2, '0'); };
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const dl = (k) => { const p = String(k).split('-'); return p.length === 3 ? (+p[2]) + ' ' + MON[+p[1] - 1] : ''; };
+  const kg = (w) => (Math.round(w * 10) / 10).toString();
+  window.ftPR = function (m) {
+    const el = $('pr-list'); if (!el) return; const rows = [];
+    if (m.longest > 0) rows.push(['Longest run', (Math.round(m.longest * 10) / 10) + ' km', '']);
+    if (m.fastest > 0) rows.push(['Fastest pace (3 km+)', pc(m.fastest) + ' /km', '']);
+    if (m.bestWeek > 0) rows.push(['Best week', (Math.round(m.bestWeek * 10) / 10) + ' km', '']);
+    if ((m.best || 0) > 0) rows.push(['Best run streak', m.best + ' days', '']);
+    const L = Object.keys(m.lifts || {}).map((n) => { const s = (m.lifts[n].s || []).filter((x) => x.v > 0 || x.w > 0); if (!s.length) return null;
+      const top = s.reduce((a, b) => ((b.w || 0) > (a.w || 0) + .001 || (Math.abs((b.w || 0) - (a.w || 0)) <= .001 && b.v > a.v)) ? b : a);
+      const u = top.unit === 'sec' ? ' sec' : ' reps'; return { n, c: s.length, txt: (top.w > 0 ? kg(top.w) + ' kg × ' + top.v + u.replace(' reps', '') : top.v + u), k: top.k }; })
+      .filter(Boolean).sort((a, b) => b.c - a.c).slice(0, 6);
+    L.forEach((x) => rows.push([x.n, x.txt, dl(x.k)]));
+    el.innerHTML = rows.length ? rows.map((r) => '<div class="prr"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b><small>' + esc(r[2]) + '</small></div>').join('') : '<div class="note">Your records appear here after a few logs.</div>';
+    const bd = (m && lastData && Array.isArray(lastData.body)) ? lastData.body : [];
+    ['waist', 'chest', 'sh'].forEach((id, i) => { const c = [2, 3, 8][i]; let v = ''; for (let j = bd.length - 1; j >= 0; j--) { const n = parseFloat(bd[j][c]); if (n > 0) { v = n; break; } } const inp = $('ms-' + id); if (inp && !inp.value) inp.placeholder = v ? String(v) : 'cm'; });
+  };
+  const sv = $('ms-save'); if (!sv) return;
+  sv.onclick = function () {
+    const f = (id) => { const n = parseFloat($('ms-' + id).value); return n > 0 && n < 250 ? Math.round(n * 10) / 10 : ''; };
+    const x = { __a: 'body', date: M.tk, waist: f('waist'), chest: f('chest'), shoulders: f('sh') };
+    if (x.waist === '' && x.chest === '' && x.shoulders === '') { $('ms-st').textContent = 'Enter at least one measurement in cm.'; return; }
+    try { navigator.vibrate && navigator.vibrate(40); } catch (e) {}
+    // show it straight away, then sync in the background (the offline queue keeps it safe)
+    if (lastData && Array.isArray(lastData.body)) { const body = lastData.body.map((r) => r.slice()); let row = body.find((r) => { const d = parseDate(r[0], M.today); return d && ymd(d) === x.date; });
+      if (!row) { row = [x.date, '', '', '', '', '', '', '', '']; body.push(row); }
+      if (x.waist !== '') row[2] = String(x.waist); if (x.chest !== '') row[3] = String(x.chest); if (x.shoulders !== '') row[8] = String(x.shoulders);
+      lastData = Object.assign({}, lastData, { body }); try { localStorage.setItem(LS_DATA, JSON.stringify(lastData)); } catch (e) {} render(lastData); }
+    const q = qGet(); q.push(x); qSet(q); ['waist', 'chest', 'sh'].forEach((id) => { $('ms-' + id).value = ''; }); $('ms-st').textContent = 'Saved to your sheet.';
+    setTimeout(() => { const s = $('ms-st'); if (s) s.textContent = ''; }, 3500);
+    flushQueue().then((n) => { if (n) load(true); }).catch(() => {});
+  };
+})();
+/*/PR*/
 
 /*BL*/
 (function () {
