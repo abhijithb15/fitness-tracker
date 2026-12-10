@@ -438,6 +438,58 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 .sg-crave { width: 100%; padding: 10px; border-radius: 12px; border: 1px dashed rgba(45,212,191,.4); color: #5EEAD4; font-size: 13px; font-weight: 600; text-align: center; } .sg-crave b { margin-left: 4px; } .sg-crave:active { background: rgba(45,212,191,.12); }
 /*/SG*/
 
+/*QT*/
+.qt { position: absolute; z-index: 2; right: 18px; width: 47%; top: calc(var(--safe-t) + 126px); padding: 6px 2px 6px 16px; pointer-events: none; }
+.qt::before { content: ""; position: absolute; inset: -26px -26px -26px -34px; z-index: -1; background: radial-gradient(closest-side, rgba(14,10,8,.62), rgba(14,10,8,.34) 58%, rgba(14,10,8,0)); filter: blur(4px); }
+.qt::after { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 2px; border-radius: 2px; background: linear-gradient(180deg, #FFB547, rgba(255,122,26,0)); }
+.qt .qm { position: absolute; left: 10px; top: -22px; font: 800 56px/1 Georgia, "Times New Roman", serif; color: #FFB547; opacity: .5; font-style: normal; }
+.qt p { margin: 0; font: italic 500 15px/1.38 Georgia, "Times New Roman", serif; color: #FFF7EC; text-shadow: 0 1px 10px rgba(0,0,0,.65), 0 0 2px rgba(0,0,0,.4); letter-spacing: .1px; text-wrap: balance; }
+.qt .qd { display: block; margin-top: 8px; font: 500 10.5px/1 var(--txt); letter-spacing: .6px; color: rgba(255,226,190,.82); text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+@media (prefers-reduced-motion: no-preference) { .qt.on p, .qt.on .qd { animation: qtin .9s cubic-bezier(.2,.7,.2,1) both; } .qt.on .qd { animation-delay: .25s; } }
+@keyframes qtin { from { opacity: 0; transform: translateY(6px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+@media (max-width: 350px) { .qt p { font-size: 13.5px; } }
+/*/QT*/
+
+/*BL*/
+.bl { --ok: #4ADE80; --am: #FFB547; --rd: #F87171; }
+.bl-sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.bl-sum div { background: var(--s2); border-radius: 14px; padding: 10px 6px; text-align: center; }
+.bl-sum b { display: block; font-size: 22px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.bl-sum span { display: block; margin-top: 3px; font-size: 10.5px; color: var(--t2); }
+.bl-sum .g b { color: var(--ok); } .bl-sum .a b { color: var(--am); } .bl-sum .r b { color: var(--rd); }
+.bl-sub { margin-top: 10px; font-size: 11.5px; color: var(--t3); }
+.bl h3 { margin: 0; font-size: 15px; font-weight: 600; display: flex; justify-content: space-between; align-items: baseline; } .bl h3 small { font-size: 11px; font-weight: 400; color: var(--t3); }
+.bl-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.bl-t { background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.06); border-radius: 16px; padding: 12px 12px 11px; position: relative; overflow: hidden; }
+.bl-t::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c, var(--t3)); }
+.bl-t .nm { font-size: 11.5px; color: var(--t2); font-weight: 500; }
+.bl-t .v { margin-top: 4px; font-size: 26px; font-weight: 700; letter-spacing: -.5px; font-variant-numeric: tabular-nums; line-height: 1.1; } .bl-t .v small { font-size: 11px; font-weight: 400; color: var(--t3); margin-left: 3px; letter-spacing: 0; }
+.bl-t .rw { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 6px; }
+.pill { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 10.5px; font-weight: 600; background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); white-space: nowrap; }
+.dl { font-size: 10.5px; font-weight: 600; white-space: nowrap; } .dl.up { color: var(--ok); } .dl.dn { color: var(--rd); } .dl.eq { color: var(--t3); }
+.rb { position: relative; height: 6px; border-radius: 3px; background: rgba(255,255,255,.1); margin-top: 11px; }
+.rb i.z { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: rgba(74,222,128,.4); }
+.rb i.m { position: absolute; top: -3px; width: 4px; height: 12px; border-radius: 2px; background: var(--c); box-shadow: 0 0 0 2px #151a24; transform: translateX(-2px); }
+.rr { display: flex; justify-content: space-between; margin-top: 5px; font-size: 9.5px; color: var(--t3); }
+.bl-leg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 11px; color: var(--t2); } .bl-leg i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.bl svg.ch { width: 100%; height: auto; display: block; margin-top: 8px; overflow: visible; }
+.bl svg.ch text { font: 500 10px var(--txt); fill: #7D8798; } .bl svg.ch text.lb { font-weight: 700; font-size: 10.5px; }
+.bl-att { margin-top: 10px; display: grid; gap: 8px; }
+.bl-att div { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 9px 11px; border-radius: 12px; background: rgba(255,255,255,.045); border-left: 3px solid var(--c); }
+.bl-att b { font-size: 13px; font-weight: 600; } .bl-att em { font-style: normal; font-size: 11px; color: var(--t3); grid-column: 1 / 3; }
+.bl-grp { margin-bottom: 12px; padding: 14px 14px 6px; }
+.bl-row { border-top: 1px solid var(--sep); } .bl-row:first-of-type { border-top: 0; }
+.bl-row button { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 1fr auto 52px; gap: 10px; align-items: center; padding: 11px 0; cursor: pointer; }
+.bl-row .a { min-width: 0; } .bl-row .a b { display: block; font-size: 13.5px; font-weight: 500; } .bl-row .a span { display: block; font-size: 10.5px; color: var(--t3); margin-top: 1px; }
+.bl-row .b { text-align: right; } .bl-row .b b { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--c); } .bl-row .b small { display: block; font-size: 10px; color: var(--t3); }
+.bl-row svg.sp { width: 52px; height: 22px; }
+.bl-row .dt { display: none; padding: 0 0 12px; font-size: 12px; color: var(--t2); }
+.bl-row.open .dt { display: block; }
+.dt table { width: 100%; border-collapse: collapse; margin-top: 2px; } .dt td { padding: 4px 0; font-variant-numeric: tabular-nums; } .dt td:last-child { text-align: right; color: #fff; font-weight: 600; }
+.dt p { margin: 8px 0 0; line-height: 1.45; color: var(--t2); }
+.bl-foot { font-size: 10.5px; line-height: 1.5; color: var(--t3); margin: 4px 4px 16px; text-align: center; }
+/*/BL*/
+
 </style>
 </head>
 <body>
@@ -451,6 +503,7 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
     <div class="hero">
       <img class="ph" src="https://images.unsplash.com/photo-1726521812943-b9156174ea3b?w=1100&q=80&fm=jpg" alt="" decoding="async" fetchpriority="high" onerror="this.remove()">
       <div class="shade"></div>
+      <!--QT--><div class="qt" id="qt" aria-live="polite"><i class="qm" aria-hidden="true">&ldquo;</i><p id="qt-t"></p><span class="qd" id="qt-d">Today&rsquo;s thought</span></div><!--/QT-->
       <div class="hello">
         <div class="hi" id="hi">Good evening, Abhijith 👋</div>
         <h1>Stay Consistent</h1>
@@ -526,7 +579,7 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
         <div class="wk2" id="week"></div>
       </div>
 
-    <div class="seg" id="seg" role="tablist"><button aria-selected="true">Journey</button><button>Strength</button><button>Running</button><button>Body</button><button>Awards</button></div>
+    <div class="seg" id="seg" role="tablist"><button aria-selected="true">Journey</button><button>Strength</button><button>Running</button><button>Body</button><!--BL--><button>Blood</button><!--/BL--><button>Awards</button></div>
     <div class="pager" id="pager">
       <div class="pp">
       <div class="card"><div class="k"><span><i data-i="target" style="color:var(--or)"></i>Your journey</span><span id="j-day"></span></div><div class="big" id="j-big">-</div><div class="sub">lost since 21 Nov</div><div id="c-journey"></div><div class="note" id="n-journey"></div></div>
@@ -542,6 +595,17 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
       <div class="card"><div class="k"><span><i data-i="scale" style="color:var(--gr)"></i>Weight</span><span>7-day average</span></div><div class="big" id="b-big">-</div><div class="sub" id="b-sub"></div><div id="c-body"></div><div class="note" id="n-body"></div></div>
       <div class="card" id="meas-card" hidden><div class="k"><span><i data-i="target" style="color:var(--pu, #A78BFA)"></i>Measurements</span><span>cm</span></div><div id="meas"></div><div class="note" id="n-meas"></div></div>
       </div>
+      <!--BL--><div class="pp" id="bl-pp">
+      <div class="card bl" id="bl"><div class="k"><span><i data-i="target" style="color:#F87171"></i>Blood investigations</span><span id="bl-n"></span></div>
+        <div class="bl-sum" id="bl-sum"></div>
+        <div class="bl-sub" id="bl-asof"></div>
+      </div>
+      <div class="card bl" id="bl-lip"></div>
+      <div class="card bl" id="bl-chart"></div>
+      <div class="card bl" id="bl-att"></div>
+      <div id="bl-groups"></div>
+      <p class="bl-foot">Values are taken from your lab reports. Reference ranges are the ones printed on each report. Trends are for tracking; interpretation stays with your physician.</p>
+      </div><!--/BL-->
       <div class="pp">
       <div class="card"><div class="k"><span><i data-i="trophy" style="color:var(--or)"></i>Awards</span><span id="a-count"></span></div><div class="aw" id="awards"></div></div>
       </div>
@@ -1193,6 +1257,7 @@ $('sheet').addEventListener('touchmove', (e) => { if (sy != null) { const dy = M
 $('sheet').addEventListener('touchend', (e) => { if (sy != null) { const dy = e.changedTouches[0].clientY - sy; $('sheet').style.transform = ''; if (dy > 90) closeSheet(); } sy = null; });
 const segBtns = Array.from(document.querySelectorAll('#seg button'));
 function fitPager(i) { const p = $('pager'), el = p.children[i === undefined ? Math.round(p.scrollLeft / (p.clientWidth + 16)) : i]; if (el && el.offsetHeight) p.style.height = el.offsetHeight + 'px'; }
+window.fitPagerNow = () => fitPager();
 if (window.ResizeObserver) { const ro = new ResizeObserver(() => fitPager()); Array.from($('pager').children).forEach((c) => ro.observe(c)); }
 function goSeg(i) { $('pager').scrollTo({ left: i * ($('pager').clientWidth + 16), behavior: 'smooth' }); }
 segBtns.forEach((b, i) => b.addEventListener('click', () => goSeg(i)));
@@ -1323,7 +1388,7 @@ $('wo-save').onclick = async () => {
   }
   window.ftPush = (a, d) => { setq(q().filter((x) => !(x.a === a && x.d.date === d.date)).concat([{ a, d }])); flush(); };
   window.ftFlush = flush; window.addEventListener('online', flush);
-  window.ftHealthSync = (d) => { flush().then(() => { try { window.ftMedSync && window.ftMedSync(d.med || []); window.ftSugarSync && window.ftSugarSync(d.sugar || []); } catch (e) {} }); };
+  window.ftHealthSync = (d) => { flush().then(() => { try { window.ftMedSync && window.ftMedSync(d.med || []); window.ftSugarSync && window.ftSugarSync(d.sugar || []); window.ftBloodSync && window.ftBloodSync(d.blood || []); } catch (e) {} }); };
 })();
 /*/MED*/
 /*MED*/
@@ -1438,6 +1503,109 @@ $('wo-save').onclick = async () => {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) paint(); });
 })();
 /*/SG*/
+
+/*BL*/
+(function () {
+  const $ = (id) => document.getElementById(id); if (!$('bl')) return;
+  const DEF = [];
+  const GROUPS = [
+    ['Liver function', /^(ALT|AST|Alkaline|Bilirubin|Total protein|Albumin)/i],
+    ['Vitamins and minerals', /^(Vitamin|Folate|Iron|Homocysteine)/i],
+    ['Kidney and electrolytes', /^(Uric|Urea|Creatinine|Sodium|Potassium|Chloride)/i],
+    ['Sugar and thyroid', /^(Fasting|HbA1c|TSH)/i],
+    ['Blood count', /^(Haemoglobin|RBC|MCV|MCH|Platelets)/i],
+    ['Heart markers', /^(Lipoprotein|Troponin)/i]
+  ];
+  const LIP = ['Triglycerides', 'HDL cholesterol', 'LDL cholesterol', 'Total cholesterol'];
+  const SHORT = { 'Triglycerides': 'Triglycerides', 'HDL cholesterol': 'HDL (good)', 'LDL cholesterol': 'LDL (bad)', 'Total cholesterol': 'Total cholesterol' };
+  const COL = { ok: '#4ADE80', am: '#FFB547', rd: '#F87171', na: '#7D8798' };
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const num = (s) => { const m = String(s == null ? '' : s).match(/-?\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : null; };
+  const fmt = (v) => v == null ? '-' : (Math.abs(v) >= 100 ? String(Math.round(v)) : String(Math.round(v * 100) / 100));
+  function rng(ref) { ref = String(ref || '').replace(/\s/g, ''); let m;
+    if ((m = ref.match(/^<(\d+(?:\.\d+)?)$/))) return { lo: null, hi: +m[1] };
+    if ((m = ref.match(/^>(\d+(?:\.\d+)?)$/))) return { lo: +m[1], hi: null };
+    if ((m = ref.match(/^(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)$/))) return { lo: +m[1], hi: +m[2] };
+    return { lo: null, hi: null }; }
+  const dist = (v, r) => v == null ? null : r.hi != null && v > r.hi ? (v - r.hi) / r.hi : r.lo != null && v < r.lo ? (r.lo - v) / r.lo : 0;
+  function stat(v, r) { const d = dist(v, r); if (d == null || (r.lo == null && r.hi == null)) return { k: 'na', t: 'No range', d: 0 };
+    if (d === 0) return { k: 'ok', t: 'In range', d: 0 };
+    return { k: d > 0.35 ? 'rd' : 'am', t: (r.hi != null && v > r.hi ? 'High' : 'Low'), d }; }
+  function parse(rows) {
+    const h = rows[0] || [], cols = []; for (let c = 3; c < h.length; c++) { const t = Date.parse(h[c]); if (isNaN(t)) break; cols.push({ c, t, label: h[c] }); }
+    const items = []; rows.slice(1).forEach((r) => { if (!r[0] || !r[2] && !r[3] && !r[4] && !r[5]) return; if (/^source/i.test(r[0])) return;
+      const range = rng(r[2]), pts = cols.map((c) => ({ t: c.t, label: c.label, raw: r[c.c], v: num(r[c.c]) })).filter((p) => p.v != null);
+      if (!pts.length) return;
+      const g = (GROUPS.find((x) => x[1].test(r[0])) || [null])[0], last = pts[pts.length - 1], prev = pts.length > 1 ? pts[pts.length - 2] : null, st = stat(last.v, range);
+      let trend = 'eq', note = '';
+      if (prev) { const d0 = dist(prev.v, range) || 0, d1 = dist(last.v, range) || 0; if (/not comparable/i.test(r[6] || '')) { trend = 'nc'; note = 'method differs'; }
+        else if (d1 < d0 - 0.005) trend = 'up'; else if (d1 > d0 + 0.005) trend = 'dn'; }
+      items.push({ name: r[0], unit: r[1] || '', ref: r[2] || '', range, pts, last, prev, st, trend, note, comment: r[7] || '', group: g, lip: LIP.indexOf(r[0]) });
+    });
+    return { items, cols };
+  }
+  function bar(it) { const { lo, hi } = it.range, v = it.last.v; if (lo == null && hi == null) return '';
+    let a, b, z0, z1;
+    if (lo != null && hi != null) { const w = hi - lo; a = Math.max(0, lo - w * .7); b = hi + w * .7; z0 = lo; z1 = hi; }
+    else if (hi != null) { a = 0; b = Math.max(hi * 1.8, v * 1.15); z0 = 0; z1 = hi; }
+    else { a = 0; b = Math.max(lo * 2, v * 1.15); z0 = lo; z1 = b; }
+    const p = (x) => Math.max(0, Math.min(100, (x - a) / (b - a) * 100));
+    return '<div class="rb" style="--c:' + COL[it.st.k] + '"><i class="z" style="left:' + p(z0) + '%;width:' + (p(z1) - p(z0)) + '%"></i><i class="m" style="left:' + p(v) + '%"></i></div><div class="rr"><span>' + esc(it.ref.replace('-', ' to ')) + ' ' + esc(it.unit) + '</span><span>target</span></div>'; }
+  function delta(it) { if (!it.prev) return '<span class="dl eq">first value</span>'; const d = it.last.v - it.prev.v, s = (d > 0 ? '+' : d < 0 ? '' : '') + fmt(d);
+    if (it.trend === 'nc') return '<span class="dl eq">method differs</span>';
+    return '<span class="dl ' + it.trend + '">' + (d === 0 ? 'no change' : (d > 0 ? '▲' : '▼') + ' ' + s) + '</span>'; }
+  function spark(it) { const P = it.pts; if (P.length < 2) return '<svg class="sp" viewBox="0 0 52 22"><circle cx="46" cy="11" r="3" fill="' + COL[it.st.k] + '"/></svg>';
+    const vs = P.map((p) => p.v), mn = Math.min.apply(null, vs), mx = Math.max.apply(null, vs), t0 = P[0].t, t1 = P[P.length - 1].t;
+    const X = (p) => 4 + (p.t - t0) / (t1 - t0 || 1) * 44, Y = (p) => mx === mn ? 11 : 18 - (p.v - mn) / (mx - mn) * 14;
+    return '<svg class="sp" viewBox="0 0 52 22"><polyline fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-linejoin="round" points="' + P.map((p) => X(p).toFixed(1) + ',' + Y(p).toFixed(1)).join(' ') + '"/>' + P.map((p, i) => '<circle cx="' + X(p).toFixed(1) + '" cy="' + Y(p).toFixed(1) + '" r="' + (i === P.length - 1 ? 3 : 2) + '" fill="' + (i === P.length - 1 ? COL[it.st.k] : '#8893A5') + '"/>').join('') + '</svg>'; }
+  function tile(it) { return '<div class="bl-t" style="--c:' + COL[it.st.k] + '"><div class="nm">' + esc(SHORT[it.name] || it.name) + '</div><div class="v">' + fmt(it.last.v) + '<small>' + esc(it.unit) + '</small></div><div class="rw"><span class="pill">' + it.st.t + '</span>' + delta(it) + '</div>' + bar(it) + '</div>'; }
+  function chart(lips, cols) { const T = cols.map((c) => c.t); if (T.length < 2) return '';
+    const W = 320, H = 170, L = 8, R = 34, Tp = 10, B = 24, t0 = Math.min.apply(null, T), t1 = Math.max.apply(null, T), mx = Math.max.apply(null, [].concat.apply([], lips.map((i) => i.pts.map((p) => p.v)))) * 1.1;
+    const X = (t) => L + (t - t0) / (t1 - t0) * (W - L - R), Y = (v) => Tp + (1 - v / mx) * (H - Tp - B), C = { 'Triglycerides': '#FF9A1F', 'Total cholesterol': '#A78BFA', 'LDL cholesterol': '#F472B6', 'HDL cholesterol': '#4ADE80' };
+    let s = '<svg class="ch" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Lipid trend">';
+    [0, .25, .5, .75, 1].forEach((f) => { const y = Tp + f * (H - Tp - B); s += '<line x1="' + L + '" x2="' + (W - R + 6) + '" y1="' + y + '" y2="' + y + '" stroke="rgba(255,255,255,.07)"/>' + (f < 1 ? '<text x="' + L + '" y="' + (y - 3) + '" style="font-size:9px">' + Math.round(mx * (1 - f)) + '</text>' : ''); });
+    cols.forEach((c) => { s += '<text x="' + X(c.t) + '" y="' + (H - 6) + '" text-anchor="' + (c.t === t0 ? 'start' : c.t === t1 ? 'end' : 'middle') + '">' + esc(c.label.replace(/ 20\d\d$/, '')) + '</text>'; });
+    const ly = {}; lips.map((it) => [it.name, Y(it.last.v)]).sort((a, b) => a[1] - b[1]).forEach((e, i, A) => { ly[e[0]] = i && e[1] - ly[A[i - 1][0]] < 12 ? ly[A[i - 1][0]] + 12 : e[1]; });
+    lips.forEach((it) => { const col = C[it.name]; const pts = it.pts.map((p) => X(p.t).toFixed(1) + ',' + Y(p.v).toFixed(1)); s += '<polyline fill="none" stroke="' + col + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="' + pts.join(' ') + '"/>' + it.pts.map((p) => '<circle cx="' + X(p.t).toFixed(1) + '" cy="' + Y(p.v).toFixed(1) + '" r="3.2" fill="#151a24" stroke="' + col + '" stroke-width="2"/>').join('') + '<text class="lb" x="' + (X(it.last.t) + 7) + '" y="' + (ly[it.name] + 3.5) + '" style="fill:' + col + '">' + fmt(it.last.v) + '</text>'; });
+    s += '</svg><div class="bl-leg">' + lips.map((it) => '<span><i style="background:' + C[it.name] + '"></i>' + esc(SHORT[it.name]) + '</span>').join('') + '</div>'; return s; }
+  function row(it, i) { return '<div class="bl-row" data-i="' + i + '" style="--c:' + COL[it.st.k] + '"><button type="button" aria-expanded="false"><div class="a"><b>' + esc(it.name) + '</b><span>' + (it.st.k === 'ok' ? '' : '<u style="text-decoration:none;color:' + COL[it.st.k] + '">' + it.st.t + '</u> · ') + 'ref ' + esc(it.ref.replace('-', ' to ')) + '</span></div><div class="b"><b>' + fmt(it.last.v) + '</b><small>' + esc(it.unit) + '</small></div>' + spark(it) + '</button><div class="dt"><table>' + it.pts.map((p) => '<tr><td>' + esc(p.label) + '</td><td>' + esc(p.raw) + ' ' + esc(it.unit) + '</td></tr>').join('') + '</table>' + (it.comment ? '<p>' + esc(it.comment) + '</p>' : '') + '</div></div>'; }
+  function paint(rows) {
+    const D = parse(rows), I = D.items; if (!I.length) return;
+    const ok = I.filter((i) => i.st.k === 'ok').length, am = I.filter((i) => i.st.k === 'am').length, rd = I.filter((i) => i.st.k === 'rd').length, imp = I.filter((i) => i.trend === 'up').length;
+    $('bl-n').textContent = D.cols.length + ' reports';
+    $('bl-sum').innerHTML = '<div class="g"><b>' + ok + '</b><span>In range</span></div><div class="a"><b>' + am + '</b><span>Slightly off</span></div><div class="r"><b>' + rd + '</b><span>Well off</span></div>';
+    const lastCol = D.cols[D.cols.length - 1]; $('bl-asof').textContent = 'Latest report ' + (lastCol ? lastCol.label : '') + ' · ' + imp + ' markers improved since the previous report';
+    const lips = LIP.map((n) => I.find((i) => i.name === n)).filter(Boolean);
+    $('bl-lip').innerHTML = '<h3>Lipid profile<small>mg/dL</small></h3><div class="bl-tiles">' + lips.map(tile).join('') + '</div>';
+    $('bl-chart').innerHTML = '<h3>Lipids over time<small>' + D.cols.length + ' reports</small></h3>' + chart(lips, D.cols);
+    const att = I.filter((i) => i.st.k !== 'ok' && i.lip < 0).sort((a, b) => b.st.d - a.st.d).slice(0, 6);
+    $('bl-att').innerHTML = att.length ? '<h3>Needs attention<small>outside range</small></h3><div class="bl-att">' + att.map((i) => '<div style="--c:' + COL[i.st.k] + '"><b>' + esc(i.name) + '</b><span class="pill" style="--c:' + COL[i.st.k] + '">' + fmt(i.last.v) + ' ' + esc(i.unit) + ' · ' + i.st.t + '</span><em>' + (i.comment ? esc(i.comment.split('. ')[0]) : 'Reference ' + esc(i.ref)) + '</em></div>').join('') + '</div>' : '<h3>Needs attention</h3><div class="bl-sub">Nothing outside range apart from the lipid profile.</div>';
+    let all = []; $('bl-groups').innerHTML = GROUPS.map((g) => { const its = I.filter((i) => i.group === g[0]); if (!its.length) return ''; return '<div class="card bl bl-grp"><h3>' + g[0] + '<small>' + its.length + ' tests</small></h3>' + its.map((i) => { all.push(i); return row(i, all.length - 1); }).join('') + '</div>'; }).join('');
+    document.querySelectorAll('#bl-groups .bl-row button').forEach((b) => b.addEventListener('click', () => { const r = b.parentNode, o = r.classList.toggle('open'); b.setAttribute('aria-expanded', String(o)); if (window.fitPagerNow) window.fitPagerNow(); }));
+    if (window.fitPagerNow) window.fitPagerNow();
+  }
+  window.ftBloodSync = (rows) => { try { if (rows && rows.length > 2) { paint(rows); try { localStorage.setItem('ft_blood', JSON.stringify(rows)); } catch (e) {} } } catch (e) {} };
+  let init = DEF; try { const c = JSON.parse(localStorage.getItem('ft_blood') || 'null'); if (c && c.length > 2) init = c; } catch (e) {}
+  if (init.length > 2) paint(init); else $('bl-asof').textContent = 'Loading your reports from the sheet\u2026';
+})();
+/*/BL*/
+
+/*QT*/
+(function () {
+  const el = document.getElementById('qt'); if (!el) return;
+  const Q = ["Small steps, taken daily, move mountains.", "You don't need a perfect day. You need a day you showed up.", "Strong is built one quiet rep at a time.", "Today's effort is tomorrow's easy.", "Discipline is a promise you keep to yourself.", "Run the day before it runs you.", "Progress is slow only if you stop.", "The body keeps the score. Give it good numbers.", "Be the person who laces up even when it's dull.", "Consistency beats intensity, every single week.", "One more km. One more rep. One more day.", "Your future self is watching what you do now.", "Sweat now, shine later.", "Skip the excuse, keep the streak.", "Hard days build the strongest habits.", "Motivation starts the run. Habit finishes it.", "Nobody regrets a workout once it's done.", "Respect the process, trust the plan.", "Fuel well, move often, rest properly.", "Every sunrise is a free restart.", "Be stronger than your last excuse.", "The plan works if you do.", "Slow runs still lap the couch.", "Build the body you'll thank in ten years.", "Today is a good day to get a little better.", "Make the habit so small you can't say no.", "Rest is part of training, not a break from it.", "Chase progress, not perfection.", "Show up tired. Leave proud.", "A streak is just ordinary days, stacked.", "Your only competition is yesterday's you.", "Fitness is a long game. Play it calmly.", "What you repeat, you become.", "Sugar says later. Strength says now.", "Earn your appetite, then feed it well.", "Calm mind, steady pace, strong finish.", "Let the work be louder than the doubt.", "Every rep is a vote for who you're becoming.", "Start where you are. Use what you have.", "The hardest part is the first five minutes.", "Breathe, brace, begin.", "You are one workout away from a better mood.", "Keep the promise, even when nobody's watching.", "Healthy is a habit, not a mood.", "Today's sweat is next year's strength.", "Run for the heart you want at sixty.", "Good numbers come from boring consistency.", "Don't count the days. Make the days count.", "Light weights, clean form, long game.", "The scale moves slowly. Strength moves quietly.", "Win the morning, steady the day.", "Gentle with the body, firm with the habit.", "Plan the work, then work the plan.", "Energy follows action. Start moving.", "Be proud of every km, however slow.", "Strong core, steady mind.", "No shortcuts here, and that's the good news.", "Make today count a little more than yesterday.", "Keep going. The curve is bending your way."];
+  let shown = '';
+  function paint() {
+    const d = new Date(Date.now() + 19800000), day = Math.floor(d.getTime() / 86400000), key = String(day);
+    if (key === shown) return; shown = key;
+    const i = (day * 7 + 3) % Q.length;
+    document.getElementById('qt-t').textContent = Q[i];
+    document.getElementById('qt-d').textContent = d.toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' }) + "\u2019s thought";
+    el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  }
+  paint(); document.addEventListener('visibilitychange', () => { if (!document.hidden) paint(); });
+})();
+/*/QT*/
 
 </script>
 </body>
