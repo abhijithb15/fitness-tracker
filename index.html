@@ -448,19 +448,15 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 .lr-act button { flex: 1; padding: 13px 12px; border-radius: 14px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
 .lr-go { background: linear-gradient(135deg, #38BDF8, #6366F1); color: #fff; } .lr-run { background: rgba(56,189,248,.18); color: #BAE6FD; border: 1px solid rgba(56,189,248,.4); } .lr-ok { background: linear-gradient(135deg, #2DD4BF, #22C55E); color: #06251F; } .lr-sec { flex: none !important; background: rgba(255,255,255,.08); color: var(--t2); font-weight: 600 !important; }
 .lr-dots { display: flex; justify-content: space-between; gap: 4px; margin: 14px 0 12px; }
-.lr-dots i { flex: 1; max-width: 22px; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.2); display: grid; place-items: center; font-style: normal; font-size: 9px; font-weight: 600; color: var(--t3); }
-.lr-dots i.y { background: #38BDF8; border-color: #38BDF8; color: #0B0F16; } .lr-dots i.t { box-shadow: 0 0 0 2px rgba(56,189,248,.7); }
+.lr-dots button { flex: 1; max-width: 22px; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.2); display: grid; place-items: center; font-style: normal; font-size: 9px; font-weight: 600; color: var(--t3); }
+.lr-dots button.y { background: #38BDF8; border-color: #38BDF8; color: #0B0F16; } .lr-dots button.t { box-shadow: 0 0 0 2px rgba(56,189,248,.7); }
 .lr-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; } .lr-row b { display: block; font-size: 18px; font-weight: 700; } .lr-row small { font-size: 11px; color: var(--t3); }
 .lr-note { display: flex; gap: 8px; margin-top: 8px; } .lr-note[hidden] { display: none; }
 .lr-note input { flex: 1; min-width: 0; font: inherit; font-size: 13.5px; color: var(--tx); background: rgba(255,255,255,.07); border: 0; border-radius: 12px; padding: 10px 12px; outline: none; } .lr-note input::placeholder { color: var(--t3); }
 .lr-note .btn { padding: 0 16px; border-radius: 12px; font-size: 13px; }
 .lr-hist { margin-top: 12px; display: grid; gap: 6px; } .lr-hist div { display: grid; grid-template-columns: 54px 1fr; gap: 8px; font-size: 12px; color: var(--t2); line-height: 1.4; } .lr-hist b { color: #7DD3FC; font-weight: 600; } .lr-hist:empty { display: none; }
-.lr-act .lr-det { background: rgba(255,255,255,.08); color: var(--t2); }
-.lr-act .lr-un { flex: 1; background: transparent; color: #FCA5A5; border: 1px solid rgba(252,165,165,.45); padding-left: 18px; padding-right: 18px; }
-.lr.lr-col { background: linear-gradient(160deg, rgba(45,212,191,.16), rgba(34,197,94,.08) 60%, rgba(24,29,40,.8)); border-color: rgba(45,212,191,.35); }
-.lr.lr-col .lr-note, .lr.lr-col .lr-dots, .lr.lr-col .lr-row, .lr.lr-col .lr-hist { display: none; }
-.lr.lr-col .lr-act { margin-top: 10px; } .lr.lr-col .lr-act button { padding: 9px 12px; font-size: 13px; }
-.lr.lr-col .lr-ic { background: rgba(45,212,191,.18); color: #5EEAD4; }
+.lr-act .lr-un { flex: 1; background: rgba(255,255,255,.08); color: var(--t2); }
+.lr-dots button { padding: 0; }
 /*/LR*/
 
 /*CMP*/
@@ -1685,10 +1681,10 @@ $('wo-save').onclick = async () => {
     const now = new Date(), k = ymd(now), s = streaks(), dn = done(k);
     $('lr-sub').textContent = dn ? '\u2713 Studied today' + (log[k].t ? ': ' + log[k].t : '') : '20 minutes a day';
     $('lr-n').textContent = s.cur; $('lr-best').textContent = s.best; $('lr-days').textContent = s.days; $('lr-hrs').textContent = (Math.round(s.mins / 6) / 10).toString();
-    let dots = ''; for (let i = 13; i >= 0; i--) { const d = new Date(now); d.setDate(d.getDate() - i); const kk = ymd(d); dots += '<i class="' + (done(kk) ? 'y' : '') + (i === 0 ? ' t' : '') + '">' + ['S', 'M', 'T', 'W', 'T', 'F', 'S'][d.getDay()] + '</i>'; }
+    let dots = ''; for (let i = 13; i >= 0; i--) { const d = new Date(now); d.setDate(d.getDate() - i); const kk = ymd(d); dots += '<button data-k="' + kk + '" class="' + (done(kk) ? 'y' : '') + (i === 0 ? ' t' : '') + '" aria-label="' + kk + '">' + (done(kk) ? '\u2713' : d.getDate()) + '</button>'; }
     $('lr-dots').innerHTML = dots;
-    $('lr').classList.toggle('lr-col', dn && !more);
-    $('lr-act').innerHTML = dn ? '<button class="lr-un" id="lr-undo">Undo</button>' : '<button class="lr-go" id="lr-yes">Studied today</button>';
+    
+    $('lr-act').innerHTML = dn ? '<button class="lr-un" id="lr-undo">Undo today</button>' : '<button class="lr-go" id="lr-yes">Studied today</button>';
     if (!keepInput) { $('lr-in').value = dn ? (log[k].t || '') : ''; $('lr-save').hidden = true; }
     const rec = Object.keys(log).filter((x) => done(x) && log[x].t).sort().reverse().slice(0, 5);
     $('lr-hist').innerHTML = rec.map((x) => { const d = new Date(x + 'T00:00:00'); return '<div><b>' + d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + '</b><span>' + esc(log[x].t) + '</span></div>'; }).join('');
@@ -1696,8 +1692,8 @@ $('wo-save').onclick = async () => {
   function setNote() { const k = ymd(new Date()), t = $('lr-in').value.trim(); if (!t && !done(k)) return; log[k] = { m: (log[k] && log[k].m) || 20, t }; save(); push(k); $('lr-save').hidden = true; paint(true); }
   $('lr-act').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const k = ymd(new Date());
     if (b.id === 'lr-yes') { log[k] = { m: 20, t: $('lr-in').value.trim() }; more = false; save(); push(k); paint(); }
-    else if (b.id === 'lr-det') { more = !more; paint(true); }
     else if (b.id === 'lr-undo') { delete log[k]; more = false; save(); push(k); paint(); } });
+  $('lr-dots').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; if (done(k)) delete log[k]; else log[k] = { m: 20, t: '' }; save(); push(k); paint(true); });
   $('lr-in').addEventListener('input', () => { $('lr-save').hidden = !done(ymd(new Date())); }); // only when editing an already saved day
   $('lr-in').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); setNote(); $('lr-in').blur(); } });
   $('lr-save').addEventListener('click', setNote);
