@@ -456,7 +456,7 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 .lr-note .btn { padding: 0 16px; border-radius: 12px; font-size: 13px; }
 .lr-hist { margin-top: 12px; display: grid; gap: 6px; } .lr-hist div { display: grid; grid-template-columns: 54px 1fr; gap: 8px; font-size: 12px; color: var(--t2); line-height: 1.4; } .lr-hist b { color: #7DD3FC; font-weight: 600; } .lr-hist:empty { display: none; }
 .lr-act .lr-det { background: rgba(255,255,255,.08); color: var(--t2); }
-.lr-act .lr-un { flex: none; background: transparent; color: #FCA5A5; border: 1px solid rgba(252,165,165,.45); padding-left: 18px; padding-right: 18px; }
+.lr-act .lr-un { flex: 1; background: transparent; color: #FCA5A5; border: 1px solid rgba(252,165,165,.45); padding-left: 18px; padding-right: 18px; }
 .lr.lr-col { background: linear-gradient(160deg, rgba(45,212,191,.16), rgba(34,197,94,.08) 60%, rgba(24,29,40,.8)); border-color: rgba(45,212,191,.35); }
 .lr.lr-col .lr-note, .lr.lr-col .lr-dots, .lr.lr-col .lr-row, .lr.lr-col .lr-hist { display: none; }
 .lr.lr-col .lr-act { margin-top: 10px; } .lr.lr-col .lr-act button { padding: 9px 12px; font-size: 13px; }
@@ -1688,7 +1688,7 @@ $('wo-save').onclick = async () => {
     let dots = ''; for (let i = 13; i >= 0; i--) { const d = new Date(now); d.setDate(d.getDate() - i); const kk = ymd(d); dots += '<i class="' + (done(kk) ? 'y' : '') + (i === 0 ? ' t' : '') + '">' + ['S', 'M', 'T', 'W', 'T', 'F', 'S'][d.getDay()] + '</i>'; }
     $('lr-dots').innerHTML = dots;
     $('lr').classList.toggle('lr-col', dn && !more);
-    $('lr-act').innerHTML = dn ? '<button class="lr-det" id="lr-det">' + (more ? 'Hide details' : 'Details') + '</button><button class="lr-un" id="lr-undo">Undo</button>' : '<button class="lr-go" id="lr-yes">Studied today</button>';
+    $('lr-act').innerHTML = dn ? '<button class="lr-un" id="lr-undo">Undo</button>' : '<button class="lr-go" id="lr-yes">Studied today</button>';
     if (!keepInput) { $('lr-in').value = dn ? (log[k].t || '') : ''; $('lr-save').hidden = true; }
     const rec = Object.keys(log).filter((x) => done(x) && log[x].t).sort().reverse().slice(0, 5);
     $('lr-hist').innerHTML = rec.map((x) => { const d = new Date(x + 'T00:00:00'); return '<div><b>' + d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + '</b><span>' + esc(log[x].t) + '</span></div>'; }).join('');
