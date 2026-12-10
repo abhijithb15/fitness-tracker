@@ -535,6 +535,10 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 @media (prefers-reduced-motion: reduce) { .co-bg i, .rise, .co-in.coin, .co-heart, .co-fl, .co-sp i { animation: none !important; } .co-in.coout { transition: none; } .rise { opacity: 1; } .co-seg i.a::after { animation-duration: 0s !important; width: 100%; } }
 /*/CO*/
 
+.rfr { position: absolute; z-index: 6; top: calc(env(safe-area-inset-top, 0px) + 12px); right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 0; display: grid; place-items: center; color: #fff; background: rgba(0,0,0,.38); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); cursor: pointer; }
+.rfr svg { width: 18px; height: 18px; } .rfr.spin svg { animation: corot .8s linear infinite; } @keyframes corot { to { transform: rotate(360deg); } }
+.wo-undo { margin-left: 4px; border: 0; background: rgba(251,113,133,.16); color: #FDA4AF; padding: 4px 10px; border-radius: 10px; font: 600 12px inherit; cursor: pointer; }
+
 /*QT*/
 .qt { position: absolute; z-index: 2; right: 18px; width: 47%; top: calc(var(--safe-t) + 126px); padding: 6px 2px 6px 16px; pointer-events: none; }
 .qt::before { content: ""; position: absolute; inset: -26px -26px -26px -34px; z-index: -1; background: radial-gradient(closest-side, rgba(14,10,8,.62), rgba(14,10,8,.34) 58%, rgba(14,10,8,0)); filter: blur(4px); }
@@ -630,6 +634,7 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
         <div class="wbf" id="b3"></div>
         <div class="tick" id="tick"><div class="tk" id="tk"></div></div>
       </div>
+      <button class="rfr" id="rfr" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg></button>
       <a class="credit" href="https://unsplash.com/photos/HJ7QJ9VSyy4" target="_blank" rel="noopener">Photo: Burak Başgöze / Unsplash</a>
     </div>
 
@@ -1395,7 +1400,8 @@ const LS_Q = 'ft_queue';
 function qGet() { try { return JSON.parse(localStorage.getItem(LS_Q) || '[]'); } catch (e) { return []; } }
 function qSet(a) { try { localStorage.setItem(LS_Q, JSON.stringify(a)); } catch (e) {} }
 async function sendLog(x) {
-  let d; try { const res = await fetch(API + '?a=log&k=' + encodeURIComponent(getKey()) + '&d=' + encodeURIComponent(JSON.stringify(x)) + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', redirect: 'follow' }); d = await res.json(); }
+  const act = x.__a || 'log'; if (x.__a) { x = Object.assign({}, x); delete x.__a; }
+  let d; try { const res = await fetch(API + '?a=' + act + '&k=' + encodeURIComponent(getKey()) + '&d=' + encodeURIComponent(JSON.stringify(x)) + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', redirect: 'follow' }); d = await res.json(); }
   catch (err) { const e = new Error('offline'); e.net = true; throw e; }
   if (!d.ok) throw new Error(d.error || 'error'); return d;
 }
@@ -1406,8 +1412,11 @@ async function flushQueue() {
   qSet(left); flushing = false; paintQ(); return sent;
 }
 function paintQ() { const n = qGet().length; document.body.classList.toggle('has-q', n > 0); if (n) $('status').textContent = n + (n > 1 ? ' logs are' : ' log is') + ' saved on this phone, waiting to sync.'; }
-window.addEventListener('online', () => { flushQueue().then((n) => { if (n) load(); }); });
-async function load() {
+window.addEventListener('online', () => { flushQueue().then((n) => { if (n) load(true); }); });
+let lastLoad = 0;
+async function load(force) {
+  if (!force && lastData && Date.now() - lastLoad < 45000) return;
+  lastLoad = Date.now(); const rb = document.getElementById('rfr'); if (rb) rb.classList.add('spin');
   try { await flushQueue(); } catch (e) {}
   const key = getKey();
   if (!key) { $('keybox').style.display = 'block'; $('status').textContent = 'Connect your sheet to see your figures.'; return; }
@@ -1427,9 +1436,10 @@ async function load() {
       $('status').textContent = 'The saved key was not accepted. Open the link from Claude again.';
       try { localStorage.removeItem(LS_KEY); } catch (x) {} $('keybox').style.display = 'block';
     } else { $('status').textContent = 'Offline. Showing your last saved figures.'; paintQ(); }
-  } finally { }
+  } finally { const rb2 = document.getElementById('rfr'); if (rb2) rb2.classList.remove('spin'); }
 }
-$('keysave').onclick = () => { const v = $('keyin').value.trim(); if (v) { try { localStorage.setItem(LS_KEY, v); } catch (e) {} load(); } };
+(document.getElementById('rfr') || {}).onclick = () => load(true);
+$('keysave').onclick = () => { const v = $('keyin').value.trim(); if (v) { try { localStorage.setItem(LS_KEY, v); } catch (e) {} load(true); } };
 paintIcons();
 // Hero photo drifts slower than the page when scrolling
 { let ticking = false; addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false;
@@ -1452,7 +1462,7 @@ function openWorkout(r) {
   const dv = single ? 0 : (done ? (done.sec || done.reps) : 0), dn = single ? 1 : (done ? (r[1] === 'Seated row' && done.sets >= 6 ? Math.round(done.sets / 2) : done.sets) : 0);
   WO.sets = Array.from({ length: dn || n }, () => ({ v: dv || tg.v, done: true }));
   $('wo-t').textContent = nice(r[1]);
-  $('wo-sub').innerHTML = `Plan: <b>${esc(String(r[3]).replace(/\s*x\s*/i, ' × '))}</b>${r[4] ? ' · ' + esc(wt(r[4])) : ''}${done ? `<div class="wo-al">Already logged today: ${esc(done.how)}. Saving again replaces it.</div>` : ''}${r[5] ? `<div class="wo-nt">${esc(r[5])}</div>` : ''}`;
+  $('wo-sub').innerHTML = `Plan: <b>${esc(String(r[3]).replace(/\s*x\s*/i, ' × '))}</b>${r[4] ? ' · ' + esc(wt(r[4])) : ''}${done ? `<div class="wo-al">Already logged today: ${esc(done.how)}. Saving again replaces it. <button class="wo-undo" id="wo-undo">Undo this log</button></div>` : ''}${r[5] ? `<div class="wo-nt">${esc(r[5])}</div>` : ''}`;
   const w = num(r[4]); $('wo-wrow').hidden = !w; $('wo-w').value = (done && done.w) || w || '';
   $('wo-st').textContent = ''; $('wo-save').disabled = false; stopRest(); drawSets(); drawEff(); drawNg();
   document.querySelector('.wo-tools').hidden = single; closeSheet(); $('scrim').classList.add('on'); $('wo').classList.add('on'); document.body.classList.add('lock'); $('wo').scrollTop = 0;
@@ -1477,6 +1487,9 @@ $('wo-r-').onclick = () => { WO.rest = Math.max(0, WO.rest - 15); tickRest(); };
 $('wo-r+').onclick = () => { WO.rest += 15; WO.total = Math.max(WO.total, WO.rest); tickRest(); };
 $('wo-rskip').onclick = stopRest; $('wo-rgo').onclick = startRest;
 $('wo-x').onclick = closeWorkout;
+$('wo-sub').addEventListener('click', async (e) => { const bt = e.target.closest('#wo-undo'); if (!bt || !WO.r) return; bt.disabled = true; bt.textContent = 'Removing…';
+  try { await sendLog({ __a: 'wdel', date: M.tk, ex: WO.r[1] }); $('wo-st').textContent = 'Log removed'; setTimeout(() => { closeWorkout(); load(true); }, 400); }
+  catch (er) { bt.disabled = false; bt.textContent = 'Undo this log'; $('wo-st').textContent = er.net ? 'No connection. Try again when online.' : 'Could not undo: ' + (er.message || 'error'); } });
 $('wo-save').onclick = async () => {
   const done = WO.sets.filter((s) => s.done); if (!done.length) { $('wo-st').textContent = 'Tick at least one set first.'; return; }
   const r = WO.r, vs = done.map((s) => s.v), low = Math.min(...vs), sec = WO.unit === 'sec' || WO.single;
@@ -1486,7 +1499,7 @@ $('wo-save').onclick = async () => {
   $('wo-save').disabled = true; $('wo-st').textContent = 'Saving…';
   try { await sendLog(x);
     $('wo-st').textContent = 'Saved'; try { navigator.vibrate && navigator.vibrate(60); } catch (e) {}
-    setTimeout(() => { closeWorkout(); load(); }, 500);
+    setTimeout(() => { closeWorkout(); load(true); }, 500);
   } catch (e) {
     if (e.net) { const q = qGet(); q.push(x); qSet(q); $('wo-st').textContent = 'No connection. Saved on this phone, it goes to the sheet when you are online.'; paintQ();
       setTimeout(closeWorkout, 1600); }
