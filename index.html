@@ -1896,7 +1896,7 @@ $('wo-save').onclick = async () => {
     return slide('win', 'trend', 'Me, then vs now', body); }
 
   /* ---------- player ---------- */
-  const ORDER = [sFamily, sOne, sAdh, sHab, sRoute, sCmp, sGrid, sStrWin, sTip];
+  const ORDER = [sFamily, sHab, sRoute, sTip];
   let m = null, list = [], idx = 0, timer = null, t0 = 0, rem = DUR, vis = true, started = false;
   function order() { return ORDER; }
   function plan() { list = order().filter((fn) => { try { return !!fn(m); } catch (e) { return false; } }); $seg.innerHTML = list.map(() => '<i></i>').join(''); }
