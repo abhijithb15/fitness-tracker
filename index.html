@@ -1426,7 +1426,7 @@ async function load(force) {
   if (!lastData) { try { const last = JSON.parse(localStorage.getItem(LS_DATA) || 'null'); if (last) render(last); } catch (e) {} }
   if (!lastData) document.body.classList.add('loading');
   try {
-    const res = await fetch(API + '?fmt=json&k=' + encodeURIComponent(key) + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', redirect: 'follow' });
+    const res = await fetch(API + '?fmt=json&k=' + encodeURIComponent(key) + (force ? '&nc=1' : '') + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', redirect: 'follow' });
     const d = await res.json();
     if (!d.ok) throw new Error(d.error || 'error');
     render(d);
@@ -1453,6 +1453,15 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 load();
 
 // ---------- workout mode: tick sets, rest timer, effort, save straight to the sheet ----------
+// ---- instant UI: patch the local data first, sync to the sheet in the background
+function patchWorkout(x, remove) {
+  if (!lastData || !Array.isArray(lastData.workouts)) return; const key = String(x.date), ex = String(x.ex).toLowerCase();
+  const same = (w) => { const d = parseDate(w[0], M.today); return d && ymd(d) === key && String(w[1]).toLowerCase() === ex; };
+  const kept = lastData.workouts.filter((w) => !same(w));
+  if (!remove) { const dur = x.sec ? Math.max(1, Math.round(x.sec / 60)) : (x.hold && x.reps ? Math.max(1, Math.round(x.reps * x.hold / 60)) : '');
+    kept.push([key, x.ex, x.group || '', x.sets || '', x.sec ? '' : (x.reps || ''), x.w || '', dur, '', [x.sec ? x.sec + ' sec each set' : '', x.hold ? x.hold + ' sec hold per rep' : ''].filter(Boolean).join('. ')]); }
+  lastData = Object.assign({}, lastData, { workouts: kept }); render(lastData);
+}
 const WO = { r: null, sets: [], eff: '', ng: '', rest: 0, restT: null, restMax: 90 };
 function openWorkout(r) {
   const mm = String(r[3]).match(/^\s*(\d+(?:\.\d+)?)\s*min/i), single = !!mm && !/[x×]/i.test(String(r[3]));
@@ -1489,24 +1498,19 @@ $('wo-r-').onclick = () => { WO.rest = Math.max(0, WO.rest - 15); tickRest(); };
 $('wo-r+').onclick = () => { WO.rest += 15; WO.total = Math.max(WO.total, WO.rest); tickRest(); };
 $('wo-rskip').onclick = stopRest; $('wo-rgo').onclick = startRest;
 $('wo-x').onclick = closeWorkout;
-$('wo-sub').addEventListener('click', async (e) => { const bt = e.target.closest('#wo-undo'); if (!bt || !WO.r) return; bt.disabled = true; bt.textContent = 'Removing…';
-  try { await sendLog({ __a: 'wdel', date: M.tk, ex: WO.r[1] }); $('wo-st').textContent = 'Log removed'; setTimeout(() => { closeWorkout(); load(true); }, 400); }
-  catch (er) { bt.disabled = false; bt.textContent = 'Undo this log'; $('wo-st').textContent = er.net ? 'No connection. Try again when online.' : 'Could not undo: ' + (er.message || 'error'); } });
+$('wo-sub').addEventListener('click', (e) => { const bt = e.target.closest('#wo-undo'); if (!bt || !WO.r) return; const x = { __a: 'wdel', date: M.tk, ex: WO.r[1] };
+  patchWorkout(x, true); closeWorkout();
+  sendLog(x).then(() => load(true)).catch(() => { load(true); }); });
 $('wo-save').onclick = async () => {
   const done = WO.sets.filter((s) => s.done); if (!done.length) { $('wo-st').textContent = 'Tick at least one set first.'; return; }
   const r = WO.r, vs = done.map((s) => s.v), low = Math.min(...vs), sec = WO.unit === 'sec' || WO.single;
   let sets = WO.single ? '' : done.length; if (!WO.single && r[1] === 'Seated row' && WO.each) sets *= 2; // the sheet counts each arm as a set for this one
   const x = { date: M.tk, ex: r[1], group: r[2], sets, reps: sec ? '' : low, sec: sec ? (WO.single ? low * 60 : low) : '', w: $('wo-wrow').hidden ? '' : num($('wo-w').value) || '', each: WO.each, rpe: WO.ng ? (WO.eff || 'n/a') + '. Niggle: ' + WO.ng : WO.eff,
     hold: (String(r[5]).match(/(\d+)\s*sec hold/i) || [])[1] || '', reps_list: new Set(vs).size > 1 ? vs.join(', ') : '' };
-  $('wo-save').disabled = true; $('wo-st').textContent = 'Saving…';
-  try { await sendLog(x);
-    $('wo-st').textContent = 'Saved'; try { navigator.vibrate && navigator.vibrate(60); } catch (e) {}
-    setTimeout(() => { closeWorkout(); load(true); }, 500);
-  } catch (e) {
-    if (e.net) { const q = qGet(); q.push(x); qSet(q); $('wo-st').textContent = 'No connection. Saved on this phone, it goes to the sheet when you are online.'; paintQ();
-      setTimeout(closeWorkout, 1600); }
-    else { $('wo-save').disabled = false; $('wo-st').textContent = 'Could not save: ' + (e.message || 'error') + '. Try again.'; }
-  }
+  // Instant: show it done, close the sheet, and send to the sheet in the background (the offline queue keeps it safe)
+  try { navigator.vibrate && navigator.vibrate(60); } catch (e) {}
+  const q = qGet(); q.push(x); qSet(q); patchWorkout(x, false); closeWorkout();
+  flushQueue().then((n) => { if (n) load(true); }).catch(() => {});
 };
 
 </script>
