@@ -393,6 +393,99 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 .has-q #status { color: var(--or); }
 .mrow .chg { white-space: nowrap; }
 
+/*MED*/
+.md { position: relative; overflow: hidden; background: linear-gradient(160deg, rgba(167,139,250,.22), rgba(59,130,246,.14) 55%, rgba(24,29,40,.8)); border: 1px solid rgba(167,139,250,.28); }
+.md[hidden] { display: none; }
+.md-top { display: flex; align-items: center; gap: 12px; }
+.md-cap { width: 44px; height: 44px; border-radius: 14px; background: rgba(167,139,250,.18); display: grid; place-items: center; flex: none; }
+.md-cap i { width: 26px; height: 11px; border-radius: 6px; transform: rotate(-35deg); background: linear-gradient(90deg, #A78BFA 50%, #F7F9FC 50%); box-shadow: 0 0 0 1.5px rgba(255,255,255,.35) inset; }
+.md-tx { flex: 1; min-width: 0; } .md-tx b { display: block; font-size: 16px; font-weight: 700; } .md-tx span { font-size: 12px; color: var(--t2); }
+.md-bell { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,255,255,.07); color: var(--t3); } .md-bell svg { width: 18px; height: 18px; } .md-bell.on { color: #FF8FB1; background: rgba(255,154,31,.16); }
+.md-st { margin: 12px 0 10px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.md-st::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--t3); flex: none; }
+.md-st.ok { color: #F9A8D4; } .md-st.ok::before { background: #4ADE80; box-shadow: 0 0 10px rgba(74,222,128,.8); }
+.md-st.due { color: #FF8FB1; } .md-st.due::before { background: #F2658F; animation: mdp 1.4s ease-in-out infinite; }
+@keyframes mdp { 50% { transform: scale(1.6); opacity: .5; } } @media (prefers-reduced-motion: reduce) { .md-st.due::before { animation: none; } }
+.md-dots { display: flex; justify-content: space-between; gap: 4px; margin-bottom: 12px; }
+.md-dots i { flex: 1; max-width: 22px; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.2); display: grid; place-items: center; font-style: normal; font-size: 9px; font-weight: 600; color: var(--t3); }
+.md-dots i.y { background: #4ADE80; border-color: #4ADE80; color: #0B0F16; } .md-dots i.m { border-color: rgba(248,113,113,.55); } .md-dots i.t { box-shadow: 0 0 0 2px rgba(167,139,250,.7); }
+.md-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; text-align: center; }
+.md-row b { display: block; font-size: 20px; font-weight: 700; } .md-row small { font-size: 11px; color: var(--t3); }
+.md-act { display: flex; align-items: center; gap: 10px; }
+.md-take { flex: 1; padding: 12px 14px; border-radius: 14px; background: linear-gradient(135deg, #A78BFA, #6366F1); color: #fff; font-weight: 700; text-align: center; }
+.md-take.undo { background: rgba(255,255,255,.08); color: var(--t2); font-weight: 600; }
+.md-time { font-size: 11px; color: var(--t3); display: grid; gap: 3px; } .md-time input { font: inherit; font-size: 13px; color: var(--tx); background: rgba(255,255,255,.07); border: 0; border-radius: 10px; padding: 6px 8px; color-scheme: dark; }
+/*/MED*/
+
+
+
+
+/*CO*/
+.actv { display: none !important; }
+.coach { display: block !important; --tone: #F2658F; position: relative; overflow: hidden; height: 218px; padding: 0; background: #0E131C; border: 1px solid rgba(255,255,255,.09); touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+.co-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.co-bg i { position: absolute; width: 200px; height: 200px; border-radius: 50%; background-color: var(--tone); opacity: .3; filter: blur(46px); transition: background-color .9s ease; will-change: transform; }
+.co-bg i:nth-child(1) { right: -60px; top: -70px; animation: codrift 13s ease-in-out infinite alternate; }
+.co-bg i:nth-child(2) { left: -80px; bottom: -110px; opacity: .18; animation: codrift 17s ease-in-out infinite alternate-reverse; }
+@keyframes codrift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-34px, 26px) scale(1.25); } }
+.co-seg { position: absolute; z-index: 3; left: 16px; right: 16px; top: 11px; display: flex; gap: 4px; }
+.co-seg i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.14); overflow: hidden; }
+.co-seg i.d::after, .co-seg i.a::after { content: ""; display: block; height: 100%; background: rgba(255,255,255,.9); border-radius: 2px; }
+.co-seg i.d::after { width: 100%; }
+.co-seg i.a::after { width: 0; animation: coseg var(--dur, 6.8s) linear forwards; }
+.coach.hold .co-seg i.a::after { animation-play-state: paused; }
+@keyframes coseg { to { width: 100%; } }
+.co-in { position: relative; width: 100%; box-sizing: border-box; z-index: 2; height: 100%; padding: 28px 18px 14px; display: flex; flex-direction: column; }
+.co-in.coin { animation: coin .5s cubic-bezier(.2,.8,.2,1) both; } .co-in.coout { opacity: 0; transform: translateX(-16px); filter: blur(4px); transition: all .18s ease-in; }
+@keyframes coin { from { opacity: 0; transform: translateX(24px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.co-chip { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px 4px 8px; border-radius: 14px; font-size: 12px; font-weight: 600; color: var(--tone); background: color-mix(in srgb, var(--tone) 17%, transparent); transition: color .6s, background-color .6s; }
+.co-chip svg { width: 15px; height: 15px; }
+.co-body { flex: 1; min-height: 0; display: flex; align-items: center; gap: 14px; }
+.rise { animation: corise .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 90ms + 120ms); }
+@keyframes corise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.co-big { font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: -1.2px; font-variant-numeric: tabular-nums; } .co-big small { font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--t2); margin-left: 4px; }
+.co-t { font-size: 13px; line-height: 1.45; color: var(--t2); } .co-t b { color: var(--tx); font-weight: 600; }
+.co-col { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.co-ring { position: relative; width: 92px; height: 92px; flex: none; } .co-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.co-ring circle { fill: none; stroke-width: 9; stroke-linecap: round; } .co-ring .tr { stroke: rgba(255,255,255,.09); } .co-ring .ar { stroke: var(--tone); transition: stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1) .15s; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--tone) 60%, transparent)); }
+.co-ring .c { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; } .co-ring .c b { font-size: 22px; font-weight: 800; line-height: 1; } .co-ring .c small { font-size: 10.5px; color: var(--t3); margin-top: 2px; }
+.co-tasks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+.co-task { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 500; color: var(--t2); min-width: 0; white-space: nowrap; }
+.co-task .o { width: 18px; height: 18px; border-radius: 50%; border: 1.7px solid rgba(255,255,255,.28); display: grid; place-items: center; flex: none; transition: all .4s; }
+.co-task .o svg { width: 11px; height: 11px; stroke-dasharray: 20; stroke-dashoffset: 20; stroke: #07120B; }
+.co-task.y { color: var(--tx); } .co-task.y .o { background: #4ADE80; border-color: #4ADE80; } .co-task.y .o svg { animation: cotick .45s ease-out forwards; animation-delay: calc(var(--i, 0) * 120ms + 500ms); }
+.co-task.n .o { border-color: #FB7185; background: rgba(251,113,133,.2); }
+.co-task.p .o { animation: copulse 1.4s ease-in-out infinite; }
+.co-task small { color: var(--t3); font-weight: 400; font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
+@keyframes cotick { to { stroke-dashoffset: 0; } } @keyframes copulse { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--tone) 28%, transparent); } }
+.co-bar { height: 7px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden; } .co-bar i { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--tone); transition: width 1.3s cubic-bezier(.2,.8,.2,1) .2s; }
+.co-row { display: grid; gap: 4px; } .co-row .l { display: flex; justify-content: space-between; font-size: 12px; color: var(--t2); } .co-row .l b { color: var(--tx); font-weight: 600; }
+.co-chips { display: flex; gap: 8px; flex-wrap: wrap; } .co-chips span { font-size: 11.5px; padding: 4px 10px; border-radius: 12px; background: rgba(255,255,255,.07); color: var(--t2); } .co-chips b { color: var(--tx); font-weight: 600; }
+.co-draw { width: 100%; height: 70px; overflow: visible; } .co-draw path.ln { fill: none; stroke: var(--tone); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.3,.7,.2,1) .2s; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--tone) 55%, transparent)); } .co-draw path.fl { fill: color-mix(in srgb, var(--tone) 16%, transparent); opacity: 0; transition: opacity 1s ease 1s; } .cogo .co-draw path.fl { opacity: 1; } .co-draw circle { fill: var(--tone); opacity: 0; transition: opacity .3s ease 1.6s; } .cogo .co-draw circle { opacity: 1; }
+.co-cols { display: flex; align-items: flex-end; gap: 10px; height: 78px; flex: none; } .co-cols div { width: 36px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; font-size: 11px; color: var(--t3); } .co-cols i { display: block; width: 100%; height: 0; border-radius: 7px 7px 3px 3px; background: rgba(255,255,255,.22); transition: height 1.2s cubic-bezier(.2,.8,.2,1) .2s; } .co-cols div.hi i { background: var(--tone); } .co-cols b { font-size: 12.5px; color: var(--tx); font-weight: 700; }
+.co-wk { display: flex; gap: 6px; align-items: flex-end; height: 64px; flex: none; width: 128px; } .co-wk div { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; font-size: 10px; color: var(--t3); } .co-wk i { display: block; width: 100%; height: 0; border-radius: 4px; background: rgba(255,255,255,.25); transition: height 1.1s cubic-bezier(.2,.8,.2,1) .2s; } .co-wk div.hi i { background: var(--tone); animation: copulse 1.5s ease-in-out infinite; } .co-wk div.hi { color: var(--tone); font-weight: 700; }
+.co-hb { display: grid; gap: 5px; width: 100%; } .co-hb .r { display: grid; grid-template-columns: 64px 1fr 22px; gap: 8px; align-items: center; font-size: 12px; color: var(--t2); } .co-hb .r.hi { color: var(--tone); font-weight: 600; } .co-hb .r em { font-style: normal; text-align: right; color: var(--tx); font-weight: 600; font-size: 11.5px; } .co-hb .co-bar { height: 6px; } .co-hb .r.hi .co-bar i { background: var(--tone); }
+.co-scale { position: relative; height: 10px; border-radius: 5px; margin: 14px 0 6px; background: linear-gradient(90deg, #60A5FA 0 14%, #4ADE80 14% 56%, #FBBF24 56% 85%, #F87171 85%); } .co-scale i { position: absolute; top: -5px; left: 0; width: 6px; height: 20px; border-radius: 3px; background: #fff; box-shadow: 0 0 0 3px rgba(14,19,28,.9), 0 0 14px rgba(255,255,255,.6); transition: left 1.5s cubic-bezier(.2,.8,.2,1) .3s; transform: translateX(-3px); }
+.co-trk { position: relative; height: 4px; border-radius: 2px; background: rgba(255,255,255,.12); margin: 20px 6px 24px; } .co-trk u { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 2px; background: var(--tone); transition: width 1.6s cubic-bezier(.3,.7,.2,1) .2s; text-decoration: none; } .co-trk s { position: absolute; top: -4px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #0E131C; border: 2px solid rgba(255,255,255,.35); text-decoration: none; } .co-trk s span { position: absolute; top: 15px; left: 50%; transform: translateX(-50%); font-size: 9.5px; color: var(--t3); white-space: nowrap; } .co-trk s.p { border-color: var(--tone); background: var(--tone); } .co-trk em { position: absolute; top: -7px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--tone); box-shadow: 0 0 0 5px color-mix(in srgb, var(--tone) 30%, transparent), 0 0 18px var(--tone); transition: left 1.6s cubic-bezier(.3,.7,.2,1) .2s; left: 0; }
+.co-medals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; } .co-medals div { text-align: center; padding: 10px 4px 9px; border-radius: 14px; background: rgba(255,255,255,.06); } .co-medals b { display: block; font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; } .co-medals small { display: block; margin-top: 3px; font-size: 10.5px; color: var(--t2); } .co-medals div.new { box-shadow: inset 0 0 0 1.5px var(--tone); animation: coglow 2s ease-in-out infinite; } @keyframes coglow { 50% { background: color-mix(in srgb, var(--tone) 20%, transparent); } }
+.co-then { display: grid; gap: 7px; width: 100%; } .co-then .r { display: grid; grid-template-columns: 66px 1fr; align-items: baseline; gap: 6px; font-size: 12px; color: var(--t2); } .co-then .r span { display: flex; align-items: baseline; gap: 8px; } .co-then .r s { text-decoration: none; color: var(--t3); } .co-then .r b { font-size: 19px; font-weight: 800; color: var(--tx); font-variant-numeric: tabular-nums; } .co-then .r i { color: var(--tone); font-style: normal; }
+.co-heart { width: 54px; height: 54px; flex: none; color: var(--tone); filter: drop-shadow(0 0 14px color-mix(in srgb, var(--tone) 70%, transparent)); animation: cobeat 1.5s ease-in-out infinite; transform-origin: center; } @keyframes cobeat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.18); } 28% { transform: scale(1); } 42% { transform: scale(1.12); } }
+.co-fam { font-size: 19px; line-height: 1.3; font-weight: 700; min-height: 50px; } .co-fam::after { content: ""; display: inline-block; width: 2px; height: 1.05em; margin-left: 3px; vertical-align: -2px; background: var(--tone); animation: coblink .9s steps(1) infinite; } .co-fam.done::after { display: none; } @keyframes coblink { 50% { opacity: 0; } }
+.co-sp { position: absolute; right: 18px; top: 38px; width: 0; height: 0; } .co-sp i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--tone); opacity: 0; animation: cosp 1.6s ease-out infinite; animation-delay: calc(var(--i) * 180ms); } @keyframes cosp { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(.3); } }
+.co-fl { position: absolute; z-index: 1; width: 12px; height: 12px; color: var(--tone); opacity: 0; animation: cofl 5s ease-in infinite; animation-delay: calc(var(--i) * 1.1s); left: calc(8% + var(--i) * 16%); bottom: 14px; } @keyframes cofl { 0% { opacity: 0; transform: translateY(0) scale(.6); } 20% { opacity: .5; } 100% { opacity: 0; transform: translateY(-110px) scale(1.2) rotate(18deg); } }
+@media (prefers-reduced-motion: reduce) { .co-bg i, .rise, .co-in.coin, .co-heart, .co-fl, .co-sp i { animation: none !important; } .co-in.coout { transition: none; } .rise { opacity: 1; } .co-seg i.a::after { animation-duration: 0s !important; width: 100%; } }
+/*/CO*/
+
+.rfr { position: absolute; z-index: 6; top: calc(env(safe-area-inset-top, 0px) + 12px); right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 0; display: grid; place-items: center; color: #fff; background: rgba(0,0,0,.38); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); cursor: pointer; }
+.rfr svg { width: 18px; height: 18px; } .rfr.spin svg { animation: corot .8s linear infinite; } @keyframes corot { to { transform: rotate(360deg); } }
+.wo-undo { margin-left: 4px; border: 0; background: rgba(251,113,133,.16); color: #FDA4AF; padding: 4px 10px; border-radius: 10px; font: 600 12px inherit; cursor: pointer; }
+
+.co-grid { display: grid; grid-template-columns: repeat(7, 14px); gap: 5px; flex: none; } .co-grid i { width: 14px; height: 14px; border-radius: 4px; background: rgba(255,255,255,.09); opacity: 0; animation: corise .5s ease both; animation-delay: calc(var(--i, 0) * 60ms + 150ms); } .co-grid i.e { visibility: hidden; } .co-grid i.on { background: var(--tone); } .co-grid i.h { background: #fff; box-shadow: 0 0 8px var(--tone); } .co-grid i.now { outline: 1.5px solid #fff; outline-offset: 1px; }
+
+.co-hab { display: grid; gap: 14px; width: 100%; } .co-hab .r { display: grid; grid-template-columns: 82px 1fr 76px; align-items: center; gap: 8px; font-size: 12.5px; color: var(--t2); } .co-hab .dt { display: flex; gap: 3px; } .co-hab .dt i { flex: 1; height: 14px; max-width: 12px; border-radius: 3px; background: rgba(255,255,255,.1); } .co-hab .dt i.on { background: var(--tone); } .co-hab .v { text-align: right; } .co-hab .v b { color: var(--tx); font-size: 18px; } .co-hab .v small { font-size: 10.5px; color: var(--t3); }
+
+
+
 #wo-style-row input { flex: 1; min-width: 0; width: auto; text-align: left; font-size: 15px; }
 .cyb { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
 .cyb button { background: rgba(242,101,143,.18); color: var(--tx); border: 1px solid rgba(242,101,143,.45); border-radius: 12px; padding: 9px 14px; font: inherit; font-size: 13.5px; font-weight: 600; }
@@ -402,6 +495,7 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 #cy-sheet { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.6); display: flex; align-items: flex-end; } #cy-sheet[hidden] { display: none; }
 .cy-panel { width: 100%; max-width: 480px; margin: 0 auto; max-height: 88vh; overflow-y: auto; padding: 12px 12px calc(16px + var(--safe-b, 0px)); background: var(--bg); border-radius: 22px 22px 0 0; }
 #cy-close { display: block; margin: 0 0 8px auto; background: none; border: 0; color: var(--t2); font: inherit; font-size: 14px; padding: 6px 10px; }
+.cyl { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.05); font-size: 12.5px; color: var(--t2); } .cyl button { background: none; border: 1px solid rgba(255,255,255,.2); color: var(--tx); border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 12.5px; white-space: nowrap; } .cyl button.sure { border-color: #FF5C7A; color: #FF5C7A; font-weight: 600; }
 .cyr { margin-top: 12px; } .cyr > span { font-size: 12.5px; color: var(--t2); } .cyr > div { display: flex; gap: 6px; margin-top: 6px; } .cyr button { flex: 1; background: rgba(255,255,255,.06); color: var(--tx); border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 8px 4px; font: inherit; font-size: 13px; } .cyr button.on { background: rgba(242,101,143,.28); border-color: #F2658F; font-weight: 600; }
 .cyd { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; width: 100%; } .cyd button { padding: 7px 10px !important; font-size: 12.5px !important; white-space: nowrap; } .cyd input { flex: 1; min-width: 0; padding: 6px 6px !important; font-size: 12.5px !important; }
 .cyb input { background: rgba(255,255,255,.06); color: var(--tx); border: 1px solid rgba(255,255,255,.15); border-radius: 10px; padding: 7px 8px; font: inherit; font-size: 13px; color-scheme: dark; }
@@ -417,7 +511,7 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
   <section class="tab on" id="tab-today" data-title="Home">
     <div class="hero"><img class="ph" alt="" src="https://images.unsplash.com/photo-1758523420543-d047d0af29ff?w=1100&q=80&fm=jpg&auto=format&fit=crop" onerror="this.remove()">
       <div class="shade"></div>
-      <div class="hello">
+            <div class="hello">
         <div class="hi" id="hi">Good evening, Alaka 👋</div>
         <h1>Keep Dancing</h1>
       </div>
@@ -433,6 +527,7 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
         <div class="wbf" id="b3"></div>
         <div class="tick" id="tick"><div class="tk" id="tk"></div></div>
       </div>
+      <button class="rfr" id="rfr" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg></button>
       <a class="credit" href="https://unsplash.com/photos/E1zmZEYVQf4" target="_blank" rel="noopener">Photo: Vitaly Gariev / Unsplash</a>
     </div>
 
@@ -440,6 +535,11 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
       <div class="status" id="status"></div>
       <div class="card connect" id="keybox"><b>Connect your sheet</b><div class="sub">Open the app link from Claude, or paste the key here.</div><input id="keyin" placeholder="Key" autocomplete="off"><button class="btn" id="keysave">Connect</button></div>
 
+      <!--CO--><section class="card coach" id="co" role="region" aria-label="Your coach">
+  <div class="co-bg" aria-hidden="true"><i></i><i></i></div>
+  <div class="co-seg" id="co-seg" aria-hidden="true"></div>
+  <div class="co-in" id="co-in"></div>
+</section><!--/CO-->
       <div class="card actv">
         <div class="rg">
           <svg viewBox="0 0 120 120"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9A8D4"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs>
@@ -452,10 +552,32 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 
       <div id="cy-alert" role="status"></div>
       <button class="card feat" id="cy-feat" hidden><span id="cy-ft"></span></button>
-      <div id="cy-sheet" hidden><div class="cy-panel"><button id="cy-close" aria-label="Close">Close</button><div class="card" id="cy-card" hidden><div class="k"><span><i data-i="target" style="color:var(--or)"></i>Cycle</span><span id="cy-day"></span></div><div class="big" id="cy-big" style="font-size:22px"></div><div class="sub" id="cy-sub"></div><div class="note" id="cy-tip" style="margin-top:8px"></div><div class="cyb" id="cy-btns"></div><div class="cyr"><span>Flow today</span><div id="cy-flow"></div></div><div class="cyr"><span>Pain or cramps today</span><div id="cy-pain"></div></div><div class="cyr"><button id="cy-notif" style="flex:none;padding:8px 12px" hidden>Turn on phone notifications</button></div><div class="note" style="font-size:11.5px">Dates are estimates. Cycles can be irregular while breastfeeding.</div></div></div></div>
+      <div id="cy-sheet" hidden><div class="cy-panel"><button id="cy-close" aria-label="Close">Close</button><div class="card" id="cy-card" hidden><div class="k"><span><i data-i="target" style="color:var(--or)"></i>Cycle</span><span id="cy-day"></span></div><div class="big" id="cy-big" style="font-size:22px"></div><div class="sub" id="cy-sub"></div><div class="note" id="cy-tip" style="margin-top:8px"></div><div class="cyb" id="cy-btns"></div><div class="cyr"><span>Flow today</span><div id="cy-flow"></div></div><div class="cyr"><span>Pain or cramps today</span><div id="cy-pain"></div></div><div class="cyl" id="cy-last" hidden><span id="cy-lt"></span><button id="cy-del">Delete</button></div><div class="cyr"><button id="cy-notif" style="flex:none;padding:8px 12px" hidden>Turn on phone notifications</button></div><div class="note" style="font-size:11.5px">Dates are estimates. Cycles can be irregular while breastfeeding.</div></div></div></div>
       <div class="sec"><h3>Today's plan</h3><button id="view-plan">View plan <i data-i="chev"></i></button></div>
       <button class="card feat" id="feat"></button>
-
+      <!--MED--><div class="card md" id="md" hidden>
+  <div class="md-top">
+    <div class="md-cap" aria-hidden="true"><i></i></div>
+    <div class="md-tx"><b>Levogen Z</b><span id="md-sub">Daily, after food</span></div>
+    <button class="md-bell" id="md-bell" aria-label="Reminder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
+  </div>
+  <div class="md-st" id="md-st"></div>
+  <div class="md-dots" id="md-dots"></div>
+  <div class="md-row"><div><b id="md-streak">0</b><small>day streak</small></div><div><b id="md-month">0</b><small>this month</small></div><div><b id="md-pct">0%</b><small>last 30 days</small></div></div>
+  <div class="md-act"><button class="btn md-take" id="md-take">Mark as taken</button><label class="md-time">Remind at <input type="time" id="md-time" value="21:00"></label></div>
+</div><!--/MED-->
+<!--MED--><div class="card md" id="me" hidden>
+  <div class="md-top">
+    <div class="md-cap" aria-hidden="true"><i></i></div>
+    <div class="md-tx"><b>Shelcal HD</b><span id="me-sub">Daily, after food</span></div>
+    <button class="md-bell" id="me-bell" aria-label="Reminder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
+  </div>
+  <div class="md-st" id="me-st"></div>
+  <div class="md-dots" id="me-dots"></div>
+  <div class="md-row"><div><b id="me-streak">0</b><small>day streak</small></div><div><b id="me-month">0</b><small>this month</small></div><div><b id="me-pct">0%</b><small>last 30 days</small></div></div>
+  <div class="md-act"><button class="btn md-take" id="me-take">Mark as taken</button><label class="md-time">Remind at <input type="time" id="me-time" value="21:00"></label></div>
+</div><!--/MED-->
+            
       <div class="sec" id="dt-sec" hidden><h3>Done today</h3><span class="sub" id="dt-sum"></span></div>
       <div class="card list dt" id="donetoday" hidden></div>
 
@@ -486,7 +608,7 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
       <div class="card"><div class="k"><span><i data-i="scale" style="color:var(--gr)"></i>Weight</span><span>7-day average</span></div><div class="big" id="b-big">-</div><div class="sub" id="b-sub"></div><div id="c-body"></div><div class="note" id="n-body"></div></div>
       <div class="card" id="meas-card" hidden><div class="k"><span><i data-i="target" style="color:var(--pu, #A78BFA)"></i>Measurements</span><span>cm</span></div><div id="meas"></div><div class="note" id="n-meas"></div></div>
       </div>
-      <div class="pp">
+            <div class="pp">
       <div class="card"><div class="k"><span><i data-i="trophy" style="color:var(--or)"></i>Awards</span><span id="a-count"></span></div><div class="aw" id="awards"></div></div>
       </div>
     </div>
@@ -839,7 +961,7 @@ const PLAY_I = `<svg viewBox="0 0 24 24" stroke="none"><path d="${'M5 5a2 2 0 0 
 function paintIcons(root) { (root || document).querySelectorAll('i[data-i]').forEach((el) => { if (!el.firstChild) el.innerHTML = svgI(LI[el.dataset.i] || ''); }); }
 
 function render(d) {
-  lastData = d; const m = M = build(d); const q = m.q, t = m.days[m.tk] || { km: 0, kcal: 0, steps: 0, items: [] };
+  lastData = d; const m = M = build(d); setTimeout(() => { try { window.ftCoach && window.ftCoach(M); } catch (e) {} }, 0); const q = m.q, t = m.days[m.tk] || { km: 0, kcal: 0, steps: 0, items: [] };
   const st = m.streak, tgt = m.target || GOAL_KM;
   const mon = addDays(m.today, -((m.today.getDay() + 6) % 7));
   const wk = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((l, i) => { const dt = addDays(mon, i), k = ymd(dt), o = m.days[k] || {}; return { l, k, dt, v: o.km || 0, t: k === m.tk, fu: dt > m.today }; });
@@ -920,7 +1042,7 @@ function render(d) {
     return out.length ? out.join('')  : ch1(null, 'As planned'); };
   const tRuns = t.items.filter((i) => i.kind === 'run'), tEx = t.items.filter((i) => i.kind === 'str');
   const nExtra = t.items.filter((i) => (i.kind === 'run' ? vsRun(i) : vsStr(i)) === EXTRA).length;
-  $('dt-sec').hidden = $('donetoday').hidden = !t.items.length;
+  $('dt-sec').hidden = $('donetoday').hidden = true; // not shown on Home any more
   $('dt-sum').textContent = t.items.length ? `${t.items.length} logged${nExtra ? ` · ${nExtra} extra` : ''}` : '';
   $('donetoday').innerHTML = [...tRuns.map((i) => { const r = i.run || {};
       return `<div class="row">${tile(i.walk ? 'Walk' : 'Cardio')}<div><div class="t">${i.walk ? 'Walk' : 'Dance'}</div><div class="s">${Math.round(r.km || 0)} min${i.walk && r.steps ? ` · ${fmtInt(r.steps)} steps` : ''}${vsRun(i)}</div></div><div class="rv">${fmtInt(i.kcal)}<small> kcal</small></div></div>`; }),
@@ -1135,6 +1257,7 @@ $('sheet').addEventListener('touchmove', (e) => { if (sy != null) { const dy = M
 $('sheet').addEventListener('touchend', (e) => { if (sy != null) { const dy = e.changedTouches[0].clientY - sy; $('sheet').style.transform = ''; if (dy > 90) closeSheet(); } sy = null; });
 const segBtns = Array.from(document.querySelectorAll('#seg button'));
 function fitPager(i) { const p = $('pager'), el = p.children[i === undefined ? Math.round(p.scrollLeft / (p.clientWidth + 16)) : i]; if (el && el.offsetHeight) p.style.height = el.offsetHeight + 'px'; }
+window.fitPagerNow = () => fitPager();
 if (window.ResizeObserver) { const ro = new ResizeObserver(() => fitPager()); Array.from($('pager').children).forEach((c) => ro.observe(c)); }
 function goSeg(i) { $('pager').scrollTo({ left: i * ($('pager').clientWidth + 16), behavior: 'smooth' }); }
 segBtns.forEach((b, i) => b.addEventListener('click', () => goSeg(i)));
@@ -1147,7 +1270,8 @@ const LS_Q = 'al_queue';
 function qGet() { try { return JSON.parse(localStorage.getItem(LS_Q) || '[]'); } catch (e) { return []; } }
 function qSet(a) { try { localStorage.setItem(LS_Q, JSON.stringify(a)); } catch (e) {} }
 async function sendLog(x) {
-  let d; try { const res = await fetch(API + '?a=' + (x.min != null ? 'dance' : 'log') + '&k=' + encodeURIComponent(getKey()) + '&d=' + encodeURIComponent(JSON.stringify(x)) + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', redirect: 'follow' }); d = await res.json(); }
+  const act = x.__a || 'log'; if (x.__a) { x = Object.assign({}, x); delete x.__a; }
+  let d; try { const res = await fetch(API + '?a=' + (x.min != null ? 'dance' : act) + '&k=' + encodeURIComponent(getKey()) + '&d=' + encodeURIComponent(JSON.stringify(x)) + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', redirect: 'follow' }); d = await res.json(); }
   catch (err) { const e = new Error('offline'); e.net = true; throw e; }
   if (!d.ok) throw new Error(d.error || 'error'); return d;
 }
@@ -1158,8 +1282,12 @@ async function flushQueue() {
   qSet(left); flushing = false; paintQ(); return sent;
 }
 function paintQ() { const n = qGet().length; document.body.classList.toggle('has-q', n > 0); if (n) $('status').textContent = n + (n > 1 ? ' logs are' : ' log is') + ' saved on this phone, waiting to sync.'; }
-window.addEventListener('online', () => { flushQueue().then((n) => { if (n) load(); }); });
-async function load() {
+window.addEventListener('online', () => { flushQueue().then((n) => { if (n) load(true); }); });
+let lastLoad = 0;
+async function load(force, nc) {
+  if (!force && lastData && Date.now() - lastLoad < 45000) return;
+  lastLoad = Date.now(); const rb = document.getElementById('rfr'); if (rb) rb.classList.add('spin');
+  if (!lastData) { try { const last = JSON.parse(localStorage.getItem(LS_DATA) || 'null'); if (last) render(last); } catch (e) {} }
   try { await flushQueue(); } catch (e) {}
   const key = getKey();
   if (!key) { $('keybox').style.display = 'block'; $('status').textContent = 'Connect your sheet to see your figures.'; return; }
@@ -1167,10 +1295,11 @@ async function load() {
   if (!lastData) { try { const last = JSON.parse(localStorage.getItem(LS_DATA) || 'null'); if (last) render(last); } catch (e) {} }
   if (!lastData) document.body.classList.add('loading');
   try {
-    const res = await fetch(API + '?fmt=json&k=' + encodeURIComponent(key) + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', redirect: 'follow' });
+    const res = await fetch(API + '?fmt=json&k=' + encodeURIComponent(key) + (nc ? '&nc=1' : '') + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', redirect: 'follow' });
     const d = await res.json();
     if (!d.ok) throw new Error(d.error || 'error');
     render(d);
+    try { window.ftHealthSync && window.ftHealthSync(d); } catch (e) {}
     try { localStorage.setItem(LS_DATA, JSON.stringify(d)); } catch (e) {}
     $('status').textContent = ''; paintQ();
   } catch (e) {
@@ -1178,9 +1307,10 @@ async function load() {
       $('status').textContent = 'The saved key was not accepted. Open the link from Claude again.';
       try { localStorage.removeItem(LS_KEY); } catch (x) {} $('keybox').style.display = 'block';
     } else { $('status').textContent = 'Offline. Showing your last saved figures.'; paintQ(); }
-  } finally { }
+  } finally { const rb2 = document.getElementById('rfr'); if (rb2) rb2.classList.remove('spin'); }
 }
-$('keysave').onclick = () => { const v = $('keyin').value.trim(); if (v) { try { localStorage.setItem(LS_KEY, v); } catch (e) {} load(); } };
+(document.getElementById('rfr') || {}).onclick = () => load(true, true);
+$('keysave').onclick = () => { const v = $('keyin').value.trim(); if (v) { try { localStorage.setItem(LS_KEY, v); } catch (e) {} load(true); } };
 paintIcons();
 // Hero photo drifts slower than the page when scrolling
 { let ticking = false; addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false;
@@ -1192,6 +1322,15 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 load();
 
 // ---------- workout mode: tick sets, rest timer, effort, save straight to the sheet ----------
+// ---- instant UI: patch the local data first, sync to the sheet in the background
+function patchWorkout(x, remove) {
+  if (!lastData || !Array.isArray(lastData.workouts)) return; const key = String(x.date), ex = String(x.ex).toLowerCase();
+  const same = (w) => { const d = parseDate(w[0], M.today); return d && ymd(d) === key && String(w[1]).toLowerCase() === ex; };
+  const kept = lastData.workouts.filter((w) => !same(w));
+  if (!remove) { const dur = x.sec ? Math.max(1, Math.round(x.sec / 60)) : (x.hold && x.reps ? Math.max(1, Math.round(x.reps * x.hold / 60)) : '');
+    kept.push([key, x.ex, x.group || '', x.sets || '', x.sec ? '' : (x.reps || ''), x.w || '', dur, '', [x.sec ? x.sec + ' sec each set' : '', x.hold ? x.hold + ' sec hold per rep' : ''].filter(Boolean).join('. ')]); }
+  lastData = Object.assign({}, lastData, { workouts: kept }); render(lastData);
+}
 const WO = { r: null, sets: [], eff: '', ng: '', rest: 0, restT: null, restMax: 90 };
 function openWorkout(r) {
   const cardio = r[1] === 'Run', minRow = !cardio && /^\s*\d+\s*min\b/i.test(String(r[3]));
@@ -1208,23 +1347,24 @@ function openWorkout(r) {
     closeSheet(); $('scrim').classList.add('on'); $('wo').classList.add('on'); document.body.classList.add('lock'); $('wo').scrollTop = 0; return;
   }
   WO.mode = ''; $('wo-style-row').hidden = true; $('wo-add').hidden = $('wo-rgo').hidden = false; $('wo-ng').parentElement.hidden = false;
-  const tg = planTarget(r) || { v: 10, unit: 'reps', w: null }, sm = String(r[3]).match(/(\d+)\s*[x×]/i), n = sm ? +sm[1] : 3;
+  const mm = String(r[3]).match(/^\s*(\d+(?:\.\d+)?)\s*min/i), single = !!mm && !/[x×]/i.test(String(r[3]));
+  const tg = single ? { v: +mm[1], unit: 'min', w: null } : (planTarget(r) || { v: 10, unit: 'reps', w: null }), sm = String(r[3]).match(/(\d+)\s*[x×]/i), n = single ? 1 : (sm ? +sm[1] : 3);
   const done = ((M.days[M.tk] || {}).items || []).find((i) => i.kind === 'str' && String(i.name).toLowerCase() === String(r[1]).toLowerCase());
-  WO.r = r; WO.unit = tg.unit; WO.each = /each (arm|leg|side)/i.test(r[3]); WO.eff = ''; WO.ng = ''; WO.restMax = ['Core', 'Mobility'].includes(r[2]) ? 45 : 90;
+  WO.r = r; WO.single = single; WO.unit = tg.unit; WO.each = /each (arm|leg|side)/i.test(r[3]); WO.eff = ''; WO.ng = ''; WO.restMax = ['Core', 'Mobility'].includes(r[2]) ? 45 : 90;
   // Default: the plan's sets, reps and weight, all ticked. Change only what was different, then save.
   // If it is already logged today, start from what was logged instead.
-  const dv = done ? (done.sec || done.reps) : 0, dn = done ? (r[1] === 'Seated row' && done.sets >= 6 ? Math.round(done.sets / 2) : done.sets) : 0;
+  const dv = single ? 0 : (done ? (done.sec || done.reps) : 0), dn = single ? 1 : (done ? (r[1] === 'Seated row' && done.sets >= 6 ? Math.round(done.sets / 2) : done.sets) : 0);
   WO.sets = Array.from({ length: dn || n }, () => ({ v: dv || tg.v, done: true }));
   $('wo-t').textContent = nice(r[1]);
-  $('wo-sub').innerHTML = `Plan: <b>${esc(String(r[3]).replace(/\s*x\s*/i, ' × '))}</b>${r[4] ? ' · ' + esc(wt(r[4])) : ''}${done ? `<div class="wo-al">Already logged today: ${esc(done.how)}. Saving again replaces it.</div>` : ''}${r[5] ? `<div class="wo-nt">${esc(r[5])}</div>` : ''}`;
+  $('wo-sub').innerHTML = `Plan: <b>${esc(String(r[3]).replace(/\s*x\s*/i, ' × '))}</b>${r[4] ? ' · ' + esc(wt(r[4])) : ''}${done ? `<div class="wo-al">Already logged today: ${esc(done.how)}. Saving again replaces it. <button class="wo-undo" id="wo-undo">Undo this log</button></div>` : ''}${r[5] ? `<div class="wo-nt">${esc(r[5])}</div>` : ''}`;
   const w = num(r[4]); $('wo-wrow').hidden = !w; $('wo-w').value = (done && done.w) || w || '';
   $('wo-st').textContent = ''; $('wo-save').disabled = false; stopRest(); drawSets(); drawEff(); drawNg();
-  closeSheet(); $('scrim').classList.add('on'); $('wo').classList.add('on'); document.body.classList.add('lock'); $('wo').scrollTop = 0;
+  document.querySelector('.wo-tools').hidden = single; closeSheet(); $('scrim').classList.add('on'); $('wo').classList.add('on'); document.body.classList.add('lock'); $('wo').scrollTop = 0;
 }
 function closeWorkout() { stopRest(); $('wo').classList.remove('on'); $('scrim').classList.remove('on'); document.body.classList.remove('lock'); }
 function drawSets() { if (WO.mode) { const x = WO.sets[0]; $('wo-sets').innerHTML = `<div class="wo-set on"><span class="n">Minutes</span><div class="stp"><button data-i="0" data-d="-5" aria-label="5 less">−5</button><button data-i="0" data-d="-1" aria-label="1 less">−</button><b>${x.v}<small>min</small></b><button data-i="0" data-d="1" aria-label="1 more">+</button><button data-i="0" data-d="5" aria-label="5 more">+5</button></div></div>`; return; }
   const u = WO.unit === 'sec' ? 'sec' : WO.each ? 'reps each' : 'reps', st = WO.unit === 'sec' ? 5 : 1;
-  $('wo-sets').innerHTML = WO.sets.map((x, i) => `<div class="wo-set${x.done ? ' on' : ''}"><span class="n">Set ${i + 1}</span><div class="stp"><button data-i="${i}" data-d="-${st}" aria-label="Less">−</button><b>${x.v}<small>${u}</small></b><button data-i="${i}" data-d="${st}" aria-label="More">+</button></div><button class="ck" data-ck="${i}" aria-label="${x.done ? 'Done' : 'Mark set done'}">${x.done ? TICK : ''}</button></div>`).join(''); }
+  $('wo-sets').innerHTML = WO.sets.map((x, i) => `<div class="wo-set${x.done ? ' on' : ''}"><span class="n">${WO.single ? 'Time' : 'Set ' + (i + 1)}</span><div class="stp"><button data-i="${i}" data-d="-${st}" aria-label="Less">−</button><b>${x.v}<small>${u}</small></b><button data-i="${i}" data-d="${st}" aria-label="More">+</button></div><button class="ck" data-ck="${i}" aria-label="${x.done ? 'Done' : 'Mark set done'}">${x.done ? TICK : ''}</button></div>`).join(''); }
 function drawNg() { $('wo-ng').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.n === WO.ng)); }
 function drawEff() { $('wo-eff').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.e === WO.eff)); }
 function stopRest() { clearInterval(WO.restT); WO.restT = null; $('wo-rest').hidden = true; }
@@ -1242,6 +1382,9 @@ $('wo-r-').onclick = () => { WO.rest = Math.max(0, WO.rest - 15); tickRest(); };
 $('wo-r+').onclick = () => { WO.rest += 15; WO.total = Math.max(WO.total, WO.rest); tickRest(); };
 $('wo-rskip').onclick = stopRest; $('wo-rgo').onclick = startRest;
 $('wo-x').onclick = closeWorkout;
+$('wo-sub').addEventListener('click', (e) => { const bt = e.target.closest('#wo-undo'); if (!bt || !WO.r) return; const x = { __a: 'wdel', date: M.tk, ex: WO.r[1] };
+  patchWorkout(x, true); closeWorkout();
+  sendLog(x).then(() => load(true)).catch(() => { load(true); }); });
 $('wo-save').onclick = async () => {
   if (WO.mode) { const v = WO.sets[0].v; if (!(v > 0)) { $('wo-st').textContent = 'Set the minutes first.'; return; }
     const r0 = WO.r, rp = WO.ng ? (WO.eff || 'n/a') + '. Niggle: ' + WO.ng : WO.eff;
@@ -1254,20 +1397,376 @@ $('wo-save').onclick = async () => {
       else { $('wo-save').disabled = false; $('wo-st').textContent = 'Could not save: ' + (e.message || 'error') + '. Try again.'; } }
     return; }
   const done = WO.sets.filter((s) => s.done); if (!done.length) { $('wo-st').textContent = 'Tick at least one set first.'; return; }
-  const r = WO.r, vs = done.map((s) => s.v), low = Math.min(...vs), sec = WO.unit === 'sec';
-  let sets = done.length; if (r[1] === 'Seated row' && WO.each) sets *= 2; // the sheet counts each arm as a set for this one
-  const x = { date: M.tk, ex: r[1], group: r[2], sets, reps: sec ? '' : low, sec: sec ? low : '', w: $('wo-wrow').hidden ? '' : num($('wo-w').value) || '', each: WO.each, rpe: WO.ng ? (WO.eff || 'n/a') + '. Niggle: ' + WO.ng : WO.eff,
+  const r = WO.r, vs = done.map((s) => s.v), low = Math.min(...vs), sec = WO.unit === 'sec' || WO.single;
+  let sets = WO.single ? '' : done.length; if (!WO.single && r[1] === 'Seated row' && WO.each) sets *= 2; // the sheet counts each arm as a set for this one
+  const x = { date: M.tk, ex: r[1], group: r[2], sets, reps: sec ? '' : low, sec: sec ? (WO.single ? low * 60 : low) : '', w: $('wo-wrow').hidden ? '' : num($('wo-w').value) || '', each: WO.each, rpe: WO.ng ? (WO.eff || 'n/a') + '. Niggle: ' + WO.ng : WO.eff,
     hold: (String(r[5]).match(/(\d+)\s*sec hold/i) || [])[1] || '', reps_list: new Set(vs).size > 1 ? vs.join(', ') : '' };
-  $('wo-save').disabled = true; $('wo-st').textContent = 'Saving…';
-  try { await sendLog(x);
-    $('wo-st').textContent = 'Saved'; try { navigator.vibrate && navigator.vibrate(60); } catch (e) {}
-    setTimeout(() => { closeWorkout(); load(); }, 500);
-  } catch (e) {
-    if (e.net) { const q = qGet(); q.push(x); qSet(q); $('wo-st').textContent = 'No connection. Saved on this phone, it goes to the sheet when you are online.'; paintQ();
-      setTimeout(closeWorkout, 1600); }
-    else { $('wo-save').disabled = false; $('wo-st').textContent = 'Could not save: ' + (e.message || 'error') + '. Try again.'; }
-  }
+  // Instant: show it done, close the sheet, and send to the sheet in the background (the offline queue keeps it safe)
+  try { navigator.vibrate && navigator.vibrate(60); } catch (e) {}
+  const q = qGet(); q.push(x); qSet(q); patchWorkout(x, false); closeWorkout();
+  flushQueue().then((n) => { if (n) load(true); }).catch(() => {});
 };
+
+</script>
+<script>
+/*MED*/
+// Sends check-ins to the sheet. Unsent ones wait on the phone and go when online.
+(function () {
+  const KQ = 'al_hq'; let busy = false;
+  const q = () => { try { return JSON.parse(localStorage.getItem(KQ) || '[]') || []; } catch (e) { return []; } };
+  const setq = (v) => { try { localStorage.setItem(KQ, JSON.stringify(v)); } catch (e) {} };
+  window.ftPending = (a) => q().filter((x) => x.a === a).map((x) => x.d.date);
+  async function flush() {
+    if (busy) return; const key = getKey(); if (!key) return; busy = true;
+    try { let list = q(); while (list.length) { const x = list[0];
+        let r; try { r = await (await fetch(API + '?a=' + x.a + '&k=' + encodeURIComponent(key) + '&d=' + encodeURIComponent(JSON.stringify(x.d)) + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', redirect: 'follow' })).json(); } catch (e) { break; }
+        list = q().filter((y) => !(y.a === x.a && y.d.date === x.d.date && JSON.stringify(y.d) === JSON.stringify(x.d))); setq(list);
+        if (!r.ok && r.error === 'unauthorized') break; }
+    } finally { busy = false; }
+  }
+  window.ftPush = (a, d) => { setq(q().filter((x) => !(x.a === a && x.d.date === d.date)).concat([{ a, d }])); flush(); };
+  window.ftFlush = flush; window.addEventListener('online', flush);
+  window.ftHealthSync = (d) => { flush().then(() => { try { window.ftMedSync && window.ftMedSync(d.med || []); window.ftMedSync2 && window.ftMedSync2(d.med2 || []); window.ftSugarSync && window.ftSugarSync(d.sugar || []); window.ftBloodSync && window.ftBloodSync(d.blood || []); window.ftLearnSync && window.ftLearnSync(d.learn || []); } catch (e) {} }); };
+})();
+/*/MED*/
+/*MED*/
+(function () {
+  const $ = (id) => document.getElementById(id), card = $('md'); if (!card) return;
+  const K = 'al_med', KT = 'al_med_t', KN = 'al_med_n', KL = 'al_med_last';
+  let taken = {}; try { taken = JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) { taken = {}; }
+  if (Array.isArray(taken)) taken = taken.reduce((o, d) => (o[d] = '', o), {});
+  let rt = localStorage.getItem(KT) || '21:00', notify = localStorage.getItem(KN) === '1';
+  const pad = (n) => String(n).padStart(2, '0'), ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const save = () => { try { localStorage.setItem(K, JSON.stringify(taken)); } catch (e) {} };
+  const t12 = (h, m) => ((h % 12) || 12) + ':' + pad(m) + ' ' + (h < 12 ? 'am' : 'pm');
+  function paint() {
+    const now = new Date(), today = ymd(now), [rh, rm] = rt.split(':').map(Number);
+    const isTaken = today in taken, due = now.getHours() * 60 + now.getMinutes() >= rh * 60 + rm;
+    const st = $('md-st'); st.className = 'md-st ' + (isTaken ? 'ok' : due ? 'due' : '');
+    st.textContent = isTaken ? (taken[today] ? 'Taken today at ' + taken[today] : 'Taken today') : due ? 'Due since ' + t12(rh, rm) + '. Take it after food' : 'Due today at ' + t12(rh, rm);
+    const btn = $('md-take'); btn.textContent = isTaken ? 'Undo' : 'Mark as taken'; btn.classList.toggle('undo', isTaken);
+    let dots = ''; const keys = Object.keys(taken).sort(), first = keys[0];
+    for (let i = 13; i >= 0; i--) { const d = new Date(now); d.setDate(d.getDate() - i); const k = ymd(d), y = k in taken, miss = !y && i > 0 && first && k > first;
+      dots += '<i class="' + (y ? 'y ' : '') + (miss ? 'm ' : '') + (i === 0 ? 't' : '') + '">' + (y ? '✓' : d.getDate()) + '</i>'; }
+    $('md-dots').innerHTML = dots;
+    let s = 0, c = new Date(now); if (!isTaken) c.setDate(c.getDate() - 1); while (ymd(c) in taken) { s++; c.setDate(c.getDate() - 1); }
+    $('md-streak').textContent = s;
+    const ym = today.slice(0, 7); $('md-month').textContent = keys.filter((k) => k.startsWith(ym)).length + '/' + now.getDate();
+    let n = 0, win = 0; for (let i = 0; i < 30; i++) { const d = new Date(now); d.setDate(d.getDate() - i); const k = ymd(d); if (first && k < first) break; win++; if (k in taken) n++; }
+    $('md-pct').textContent = win ? Math.round(100 * n / win) + '%' : '0%';
+    $('md-bell').classList.toggle('on', notify); $('md-time').value = rt;
+    card.hidden = false;
+  }
+  function remind() {
+    if (!notify || !('Notification' in window) || Notification.permission !== 'granted') return;
+    const now = new Date(), today = ymd(now), [rh, rm] = rt.split(':').map(Number);
+    if (today in taken || now.getHours() * 60 + now.getMinutes() < rh * 60 + rm || localStorage.getItem(KL) === today) return;
+    try { localStorage.setItem(KL, today); } catch (e) {}
+    const o = { body: 'Time for your Levogen Z, after food.', icon: 'icon-192.png', tag: 'levogenz' };
+    if (navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then((r) => r.showNotification('Levogen Z', o)).catch(() => { try { new Notification('Levogen Z', o); } catch (e) {} });
+    else try { new Notification('Levogen Z', o); } catch (e) {}
+  }
+  $('md-take').addEventListener('click', () => {
+    const now = new Date(), today = ymd(now);
+    if (today in taken) delete taken[today]; else taken[today] = t12(now.getHours(), now.getMinutes());
+    save(); paint(); window.ftPush && window.ftPush('med', { date: today, taken: today in taken, time: taken[today] || '' });
+  });
+  $('md-time').addEventListener('change', (e) => { if (e.target.value) { rt = e.target.value; try { localStorage.setItem(KT, rt); localStorage.removeItem(KL); } catch (x) {} paint(); remind(); } });
+  $('md-bell').addEventListener('click', async () => {
+    if (!notify) {
+      if (!('Notification' in window)) { $('md-st').textContent = 'This browser cannot show notifications'; return; }
+      let p = Notification.permission; if (p === 'default') p = await Notification.requestPermission();
+      if (p !== 'granted') { $('md-st').textContent = 'Allow notifications for this app in phone settings'; return; }
+      notify = true;
+    } else notify = false;
+    try { localStorage.setItem(KN, notify ? '1' : '0'); } catch (e) {} paint(); remind();
+  });
+  window.ftMedSync = (rows) => { const pend = window.ftPending ? window.ftPending('med') : []; let ch = false;
+    rows.forEach((r) => { const k = r[0]; if (pend.indexOf(k) >= 0 || !/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+      if (r[3] === 'Yes') { if (!(k in taken)) { taken[k] = r[4] || ''; ch = true; } else if (r[4] && taken[k] !== r[4]) { taken[k] = r[4]; ch = true; } }
+      else if (r[3] === 'No' && k in taken) { delete taken[k]; ch = true; } });
+    if (ch) { save(); paint(); } };
+  paint(); remind();
+  setInterval(() => { paint(); remind(); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { paint(); remind(); } });
+})();
+/*/MED*/
+/*MED*/
+(function () {
+  const $ = (id) => document.getElementById(id), card = $('me'); if (!card) return;
+  const K = 'al_med2', KT = 'al_med2_t', KN = 'al_med2_n', KL = 'al_med2_last';
+  let taken = {}; try { taken = JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) { taken = {}; }
+  if (Array.isArray(taken)) taken = taken.reduce((o, d) => (o[d] = '', o), {});
+  let rt = localStorage.getItem(KT) || '21:00', notify = localStorage.getItem(KN) === '1';
+  const pad = (n) => String(n).padStart(2, '0'), ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const save = () => { try { localStorage.setItem(K, JSON.stringify(taken)); } catch (e) {} };
+  const t12 = (h, m) => ((h % 12) || 12) + ':' + pad(m) + ' ' + (h < 12 ? 'am' : 'pm');
+  function paint() {
+    const now = new Date(), today = ymd(now), [rh, rm] = rt.split(':').map(Number);
+    const isTaken = today in taken, due = now.getHours() * 60 + now.getMinutes() >= rh * 60 + rm;
+    const st = $('me-st'); st.className = 'md-st ' + (isTaken ? 'ok' : due ? 'due' : '');
+    st.textContent = isTaken ? (taken[today] ? 'Taken today at ' + taken[today] : 'Taken today') : due ? 'Due since ' + t12(rh, rm) + '. Take it after food' : 'Due today at ' + t12(rh, rm);
+    const btn = $('me-take'); btn.textContent = isTaken ? 'Undo' : 'Mark as taken'; btn.classList.toggle('undo', isTaken);
+    let dots = ''; const keys = Object.keys(taken).sort(), first = keys[0];
+    for (let i = 13; i >= 0; i--) { const d = new Date(now); d.setDate(d.getDate() - i); const k = ymd(d), y = k in taken, miss = !y && i > 0 && first && k > first;
+      dots += '<i class="' + (y ? 'y ' : '') + (miss ? 'm ' : '') + (i === 0 ? 't' : '') + '">' + (y ? '✓' : d.getDate()) + '</i>'; }
+    $('me-dots').innerHTML = dots;
+    let s = 0, c = new Date(now); if (!isTaken) c.setDate(c.getDate() - 1); while (ymd(c) in taken) { s++; c.setDate(c.getDate() - 1); }
+    $('me-streak').textContent = s;
+    const ym = today.slice(0, 7); $('me-month').textContent = keys.filter((k) => k.startsWith(ym)).length + '/' + now.getDate();
+    let n = 0, win = 0; for (let i = 0; i < 30; i++) { const d = new Date(now); d.setDate(d.getDate() - i); const k = ymd(d); if (first && k < first) break; win++; if (k in taken) n++; }
+    $('me-pct').textContent = win ? Math.round(100 * n / win) + '%' : '0%';
+    $('me-bell').classList.toggle('on', notify); $('me-time').value = rt;
+    card.hidden = false;
+  }
+  function remind() {
+    if (!notify || !('Notification' in window) || Notification.permission !== 'granted') return;
+    const now = new Date(), today = ymd(now), [rh, rm] = rt.split(':').map(Number);
+    if (today in taken || now.getHours() * 60 + now.getMinutes() < rh * 60 + rm || localStorage.getItem(KL) === today) return;
+    try { localStorage.setItem(KL, today); } catch (e) {}
+    const o = { body: 'Time for your Shelcal HD, after food.', icon: 'icon-192.png', tag: 'shelcalhd' };
+    if (navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then((r) => r.showNotification('Shelcal HD', o)).catch(() => { try { new Notification('Shelcal HD', o); } catch (e) {} });
+    else try { new Notification('Shelcal HD', o); } catch (e) {}
+  }
+  $('me-take').addEventListener('click', () => {
+    const now = new Date(), today = ymd(now);
+    if (today in taken) delete taken[today]; else taken[today] = t12(now.getHours(), now.getMinutes());
+    save(); paint(); window.ftPush && window.ftPush('med2', { date: today, taken: today in taken, time: taken[today] || '' });
+  });
+  $('me-time').addEventListener('change', (e) => { if (e.target.value) { rt = e.target.value; try { localStorage.setItem(KT, rt); localStorage.removeItem(KL); } catch (x) {} paint(); remind(); } });
+  $('me-bell').addEventListener('click', async () => {
+    if (!notify) {
+      if (!('Notification' in window)) { $('me-st').textContent = 'This browser cannot show notifications'; return; }
+      let p = Notification.permission; if (p === 'default') p = await Notification.requestPermission();
+      if (p !== 'granted') { $('me-st').textContent = 'Allow notifications for this app in phone settings'; return; }
+      notify = true;
+    } else notify = false;
+    try { localStorage.setItem(KN, notify ? '1' : '0'); } catch (e) {} paint(); remind();
+  });
+  window.ftMedSync2 = (rows) => { const pend = window.ftPending ? window.ftPending('med2') : []; let ch = false;
+    rows.forEach((r) => { const k = r[0]; if (pend.indexOf(k) >= 0 || !/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+      if (r[3] === 'Yes') { if (!(k in taken)) { taken[k] = r[4] || ''; ch = true; } else if (r[4] && taken[k] !== r[4]) { taken[k] = r[4]; ch = true; } }
+      else if (r[3] === 'No' && k in taken) { delete taken[k]; ch = true; } });
+    if (ch) { save(); paint(); } };
+  paint(); remind();
+  setInterval(() => { paint(); remind(); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { paint(); remind(); } });
+})();
+/*/MED*/
+
+
+
+
+/*CO*/
+(function () {
+  const card = document.getElementById('co'); if (!card) return;
+  const $in = document.getElementById('co-in'), $seg = document.getElementById('co-seg');
+  const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, DUR = RM ? 9000 : 6800;
+  const GOAL = 70.5, TONES = { win: '#4ADE80', focus: '#F2658F', watch: '#FBBF24', info: '#60A5FA', gold: '#FBBF24', love: '#F472B6' };
+  const IC = {
+    flame: '<path d="M12 3c.4 3-1.3 4.7-2.8 6.2C7.8 10.6 6.5 12 6.5 14.5a5.5 5.5 0 0 0 11 0c0-1.8-.7-3.2-1.5-4.3.1 1.4-.4 2.4-1.5 2.9.6-3.5-.6-7.7-1.5-10.1Z"/>',
+    trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8 20h8M10 17h4"/>',
+    target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',
+    trend: '<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>',
+    scale: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9a4 4 0 0 1 8 0M12 9l2-2"/>',
+    eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    route: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
+    heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    bolt: '<path d="M13 3 5 13h6l-1 8 8-10h-6z"/>',
+    cal: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+    check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', star: '<path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>'
+  };
+  const svg = (k) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + IC[k] + '</svg>';
+  const ls = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null') || {}; } catch (e) { return {}; } };
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const f1 = (v, d) => (Math.round(v * Math.pow(10, d || 1)) / Math.pow(10, d || 1)).toFixed(d == null ? 1 : d);
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], DAYN = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const wdi = (d) => (d.getDay() + 6) % 7;
+  const nn = (v, dec, pre, suf) => '<span data-n="' + v + '" data-dec="' + (dec || 0) + '" data-pre="' + (pre || '') + '" data-suf="' + (suf || '') + '">' + (pre || '') + '0' + (suf || '') + '</span>';
+  const ring = (frac, big, small) => { const C = 2 * Math.PI * 39; return '<div class="co-ring rise" style="--i:0"><svg viewBox="0 0 92 92"><circle class="tr" cx="46" cy="46" r="39"/><circle class="ar" cx="46" cy="46" r="39" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '" data-off="' + (C * (1 - Math.max(0.02, Math.min(1, frac)))).toFixed(1) + '"/></svg><div class="c"><b>' + big + '</b><small>' + small + '</small></div></div>'; };
+  const slide = (tone, icon, label, body, extra) => ({ tone, icon, label, html: '<div class="co-chip">' + svg(icon) + esc(label) + '</div><div class="co-body">' + body + '</div>' + (extra || '') });
+
+  /* ---------- slides ---------- */
+  function sTasks(m) {
+    const tk = m.tk, day = m.days[tk] || { items: [], km: 0, runKm: 0 }, med = ls('al_med'), sg = ls('al_sg'), lr = ls('al_lr'), hr = new Date().getHours();
+    const planned = (m.planToday || []).filter((r) => r[1] && r[1] !== 'Run'), str = day.items.filter((i) => i.kind === 'str');
+    const T = [];
+    T.push({ n: 'Run', s: day.km > 0 ? 'y' : '', sub: day.km > 0 ? f1(day.km, 1) + ' km' : (m.target ? f1(m.target, 1) + ' km' : '') });
+    if (planned.length) { const dn = planned.filter((r) => str.some((i) => String(i.name).toLowerCase() === String(r[1]).toLowerCase())).length; T.push({ n: 'Workout', s: dn >= planned.length ? 'y' : '', sub: dn + '/' + planned.length }); }
+    else if (str.length) T.push({ n: 'Workout', s: 'y', sub: str.length + '' });
+    T.push({ n: 'No sugar', s: sg[tk] && sg[tk].s === 'y' ? 'y' : sg[tk] && sg[tk].s === 'n' ? 'n' : '', sub: '' });
+    T.push({ n: 'Lipicard', s: med[tk] ? 'y' : '', sub: med[tk] ? med[tk] : '9 pm' });
+    T.push({ n: 'Radiology', s: lr[tk] && lr[tk].m ? 'y' : '', sub: '' });
+    const dn = T.filter((t) => t.s === 'y').length, all = dn === T.length, left = T.filter((t) => t.s === '').map((t) => t.n);
+    const late = hr >= 18;
+    const body = ring(dn / T.length, dn + '/' + T.length, 'today') + '<div class="co-col"><div class="co-tasks">' + T.map((t, i) => '<div class="co-task rise ' + (t.s || (late ? 'p' : '')) + '" style="--i:' + (i + 1) + '"><span class="o">' + (t.s === 'y' ? '<svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' : '') + '</span>' + t.n + (t.sub ? ' <small>' + esc(t.sub) + '</small>' : '') + '</div>').join('') + '</div><div class="co-t rise" style="--i:7">' + (all ? '<b>Full day.</b> Everything done. That is how streaks are built.' : left.length === T.length ? 'A clean slate. <b>Start with the run.</b>' : 'Left: <b>' + esc(left.join(', ')) + '</b>') + '</div></div>';
+    const sl = slide(all ? 'win' : 'focus', all ? 'star' : 'cal', all ? 'All done today' : 'Today', body, all ? '<div class="co-fl" style="--i:0">' + svg('star') + '</div><div class="co-fl" style="--i:1">' + svg('star') + '</div><div class="co-fl" style="--i:2">' + svg('star') + '</div><div class="co-fl" style="--i:3">' + svg('star') + '</div>' : '');
+    return sl;
+  }
+  function pathOf(vals, W, H, pad) { const lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), r = hi - lo || 1; const P = vals.map((v, i) => [pad + (W - 2 * pad) * (vals.length === 1 ? 1 : i / (vals.length - 1)), pad + (H - 2 * pad) * (1 - (v - lo) / r)]); return { d: P.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' '), last: P[P.length - 1], P }; }
+  function drawSvg(vals) { const W = 150, H = 64, p = pathOf(vals, W, H, 5); return '<svg class="co-draw" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><path class="fl" d="' + p.d + ' L' + (W - 5) + ' ' + H + ' L5 ' + H + 'Z"/><path class="ln" pathLength="1" d="' + p.d + '" data-off="0"/><circle cx="' + p.last[0].toFixed(1) + '" cy="' + p.last[1].toFixed(1) + '" r="3.6"/></svg>'; }
+  function sWins(m) { const lost = START_KG - m.kg; if (!(lost > 0.05) || !m.kg) return null;
+    const w = m.ws.slice(-30).map((p) => p[2] || p[1]); const body = '<div class="co-col"><div class="co-big rise" style="--i:0">' + nn(lost, 2, '−', '') + '<small>kg</small></div><div class="co-t rise" style="--i:1">' + START_KG.toFixed(1) + ' → <b>' + f1(m.kg, 2) + ' kg</b> since 21 Nov</div><div class="co-chips rise" style="--i:2"><span><b>' + (m.streak || 0) + '</b> day streak</span><span><b>' + f1(m.totalKm || 0, 0) + '</b> km moved</span></div></div>' + (w.length > 2 ? '<div style="width:34%" class="rise" data-i2>' + drawSvg(w) + '</div>' : '');
+    return slide('win', 'trend', 'What you have done', body); }
+  function sGoal(m) { if (!m.kg) return null; const rem = m.kg - GOAL; if (rem <= 0) return slide('win', 'target', 'Goal', '<div class="co-t">Target weight reached. Hold it steady.</div>');
+    const frac = (START_KG - m.kg) / (START_KG - GOAL), now = m.today.getTime(); const pts = m.ws.filter((p) => now - p[0].getTime() <= 28 * 864e5);
+    let line = 'Food and sugar decide the next kilo.';
+    if (pts.length >= 5 && (pts[pts.length - 1][0] - pts[0][0]) / 864e5 >= 10) { const xs = pts.map((p) => (p[0].getTime() - pts[0][0].getTime()) / 864e5), ys = pts.map((p) => p[1]), n = xs.length, mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n; let sxy = 0, sxx = 0; xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) * (x - mx); }); const slope = sxx ? sxy / sxx : 0;
+      if (slope < -0.004) { const days = Math.min(500, Math.round(rem / -slope)), d = new Date(now + days * 864e5); line = 'At this pace you reach <b>' + GOAL + ' kg around ' + d.getDate() + ' ' + MON[d.getMonth()] + '</b>.'; } else line = 'Weight has been steady lately. <b>Food and sugar decide the next kilo.</b>'; }
+    const body = ring(frac, Math.round(frac * 100) + '%', 'of the way') + '<div class="co-col"><div class="co-big rise" style="--i:1">' + nn(rem, 2, '', '') + '<small>kg to go</small></div><div class="co-t rise" style="--i:2">' + line + '</div></div>';
+    return slide('focus', 'target', 'Goal ' + GOAL + ' kg', body); }
+  function sWeek(m) { const t = new Date(m.today), wi = wdi(t), ws = new Date(t); ws.setDate(t.getDate() - wi); const sum = (a, n) => { let s = 0, dd = 0; for (let i = 0; i < n; i++) { const d = new Date(a); d.setDate(a.getDate() + i); const o = m.days[ymd(d)]; if (o && o.km > 0) { s += o.km; dd++; } } return [s, dd]; };
+    const lw = new Date(ws); lw.setDate(ws.getDate() - 7); const A = sum(lw, 7), B = sum(ws, 7); if (A[0] <= 0) return null; const same = sum(lw, wi + 1), mx = Math.max(A[0], B[0], 1);
+    const ahead = B[0] >= same[0], pct = same[0] ? Math.round((B[0] / same[0] - 1) * 100) : 0, left = 6 - wi;
+    const body = '<div class="co-cols rise" style="--i:0"><div><b>' + f1(A[0], 1) + '</b><i data-h="' + Math.max(6, A[0] / mx * 70) + '"></i>Last</div><div class="hi"><b>' + f1(B[0], 1) + '</b><i data-h="' + Math.max(6, B[0] / mx * 70) + '"></i>This</div></div><div class="co-col"><div class="co-big rise" style="--i:1">' + nn(Math.abs(pct), 0, ahead ? '+' : '−', '%') + '</div><div class="co-t rise" style="--i:2">' + (ahead ? 'Ahead of the same point last week. <b>Keep the rhythm.</b>' : 'Behind the same point last week by <b>' + f1(same[0] - B[0], 1) + ' km</b>. ' + (left > 0 ? left + (left > 1 ? ' days' : ' day') + ' left to close it.' : 'Next week is a fresh start.')) + '</div><div class="co-chips rise" style="--i:3"><span><b>' + B[1] + '</b> active days vs <b>' + A[1] + '</b></span></div></div>';
+    return slide(ahead ? 'win' : 'watch', 'cal', 'This week vs last', body); }
+  function sMile(m) { const S = [7, 14, 21, 30, 50, 75, 100, 150, 200, 365], K = [25, 50, 100, 150, 250, 400, 500, 750, 1000], st = m.streak || 0, km = m.totalKm || 0, ns = S.find((x) => x > st), nk = K.find((x) => x > km); if (!ns && !nk) return null;
+    const row = (l, v, nxt, unit, i) => '<div class="co-row rise" style="--i:' + i + '"><div class="l"><span>' + l + '</span><b>' + f1(nxt - v, unit === 'km' ? 1 : 0) + ' ' + unit + ' to ' + nxt + (unit === 'km' ? ' km' : '-day streak') + '</b></div><div class="co-bar"><i data-w="' + Math.round(100 * v / nxt) + '"></i></div></div>';
+    const body = '<div class="co-col" style="gap:12px">' + (ns ? row('Streak ' + st + ' days', st, ns, 'days', 0) : '') + (nk ? row('Distance ' + f1(km, 0) + ' km', km, nk, 'km', 1) : '') + '<div class="co-t rise" style="--i:2">Small gaps. <b>Close one today.</b></div></div>';
+    return slide('info', 'flame', 'Next milestone', body); }
+  const pc = (v) => { const mn = Math.floor(v), s = Math.round((v - mn) * 60); return mn + ':' + String(s === 60 ? 0 : s).padStart(2, '0'); };
+  function sBest(m) { if (!(m.longest > 0)) return null; const day = m.days[m.tk] || { items: [] }, newL = day.items.some((i) => i.kind === 'run' && !i.walk && i.run && i.run.km >= m.longest - 0.001 && m.longest > 0);
+    const T = [['Longest run', nn(m.longest, 1, '', '<em style="font-size:11px;font-style:normal"> km</em>'), newL], m.fastest > 0 ? ['Fastest pace', '<span>' + pc(m.fastest) + '</span>', false] : null, m.bestWeek > 0 ? ['Best week', nn(m.bestWeek, 1, '', '<em style="font-size:11px;font-style:normal"> km</em>'), false] : null].filter(Boolean);
+    return slide('gold', 'trophy', newL ? 'New record today' : 'Personal bests', '<div class="co-medals">' + T.map((t, i) => '<div class="rise ' + (t[2] ? 'new' : '') + '" style="--i:' + i + '"><b>' + t[1] + '</b><small>' + t[0] + '</small></div>').join('') + '</div>'); }
+  const LM = [['Bengaluru', 380, 'Blr'], ['Hyderabad', 950, 'Hyd'], ['Nagpur', 1450, 'Ngp'], ['Delhi', 2540, 'Delhi'], ['Manali', 3075, 'Manali'], ['Leh, Ladakh', 3550, 'Leh']], EARTH = 40075;
+  function sRoute(m) { const km = m.totalKm || 0; if (km <= 0) return null; const MAXD = 3550, pos = Math.max(1.5, Math.min(100, km / MAXD * 100)), nxt = LM.find((l) => l[1] > km), last = LM.filter((l) => l[1] <= km).pop();
+    const t = new Date(m.today), rec = []; let k14 = 0; for (let i = 0; i < 14; i++) { const d = new Date(t); d.setDate(t.getDate() - i); const o = m.days[ymd(d)]; if (o) k14 += o.km; } const perDay = k14 / 14;
+    const eta = nxt && perDay > 0.3 ? Math.ceil((nxt[1] - km) / perDay) : 0, etaL = perDay > 0.3 ? Math.ceil((MAXD - km) / perDay) : 0;
+    const ep = km / EARTH * 100, epT = ep < 0.1 ? ep.toFixed(2) : ep.toFixed(1);
+    const body = '<div class="co-col" style="gap:0"><div class="co-t rise" style="--i:0"><b>' + f1(km, 0) + ' km</b> of 3,550 on the road to <b>Leh</b>' + (last ? ', past <b>' + last[0] + '</b>' : '') + '.</div><div class="co-trk rise" style="--i:1"><u data-w="' + pos + '"></u>' + LM.map((l) => '<s class="' + (l[1] <= km ? 'p' : '') + '" style="left:' + (l[1] / MAXD * 100) + '%"><span>' + l[2] + '</span></s>').join('') + '<em data-left="' + pos + '"></em></div><div class="co-t rise" style="--i:2">' + (nxt ? 'Next stop <b>' + nxt[0] + '</b>, ' + f1(nxt[1] - km, 0) + ' km' + (eta ? ' (about <b>' + eta + ' days</b> at your pace)' : '') + '.' : 'You reached Leh.') + (etaL && nxt && nxt[0] !== 'Leh, Ladakh' ? ' Leh in about ' + Math.round(etaL / 30.4) + ' months.' : '') + '</div><div class="co-t rise" style="--i:3;font-size:11.5px;color:var(--t3)">Pookad to Leh, about 3,550 km by road. Around the Earth: <b style="color:var(--t2)">' + epT + '%</b> of 40,075 km.</div></div>';
+    return slide('info', 'route', 'Pookad to Leh', body); }
+  function sTrend(m) { const w = m.ws.filter((p) => m.today - p[0] <= 30 * 864e5).map((p) => p[2] || p[1]); if (w.length < 3) return null; const runs30 = Object.keys(m.days).filter((k) => { const d = new Date(k + 'T00:00:00'); return m.today - d <= 30 * 864e5 && m.days[k].km > 0; }), km30 = runs30.reduce((a, k) => a + m.days[k].km, 0);
+    const body = '<div class="co-col"><div class="co-t rise" style="--i:0">Weight, last 30 days</div><div class="rise" style="--i:1">' + drawSvg(w) + '</div></div><div class="co-col" style="flex:none;width:36%"><div class="co-big rise" style="--i:2;font-size:30px">' + nn(runs30.length, 0, '', '') + '<small>active days</small></div><div class="co-t rise" style="--i:3"><b>' + f1(km30, 0) + ' km</b> covered</div></div>';
+    return slide('win', 'trend', 'Trend', body); }
+  function sBmi(m) { if (!m.bmi) return null; const lim = typeof BMI_KG === 'number' ? BMI_KG : 73.96, over = m.kg - lim, pos = Math.max(2, Math.min(98, (m.bmi - 17) / (32 - 17) * 100));
+    const body = '<div class="co-col"><div class="co-big rise" style="--i:0">' + nn(m.bmi, 1, '', '') + '<small>BMI</small></div><div class="co-scale rise" style="--i:1"><i data-left="' + pos + '"></i></div><div class="co-t rise" style="--i:2">' + (over > 0 ? '<b>' + f1(over, 1) + ' kg</b> to normal BMI (under ' + f1(lim, 1) + ' kg).' : '<b>Normal range.</b> Hold it here.') + '</div></div>';
+    return slide('info', 'scale', 'Body mass index', body); }
+  function sWeekday(m) { const keys = Object.keys(m.days).sort(); if (!keys.length) return null; const first = new Date(keys[0] + 'T00:00:00'), y = new Date(m.today); y.setDate(y.getDate() - 1); if ((y - first) / 864e5 < 20) return null;
+    const c = [0, 0, 0, 0, 0, 0, 0], o = [0, 0, 0, 0, 0, 0, 0]; for (let d = new Date(first); d <= y; d.setDate(d.getDate() + 1)) { const w = wdi(d); o[w]++; const x = m.days[ymd(d)]; if (x && x.km > 0) c[w]++; }
+    const r = c.map((v, i) => (o[i] ? v / o[i] : 1)), lo = Math.min.apply(null, r), hi = Math.max.apply(null, r); if (lo >= 0.8 || hi - lo < 0.25) return null; const w = r.indexOf(lo);
+    const body = '<div class="co-wk rise" style="--i:0">' + r.map((v, i) => '<div class="' + (i === w ? 'hi' : '') + '"><i data-h="' + Math.max(8, v * 100) + '"></i>' + 'MTWTFSS'[i] + '</div>').join('') + '</div><div class="co-col"><div class="co-big rise" style="--i:1;font-size:28px">' + c[w] + ' of ' + o[w] + '</div><div class="co-t rise" style="--i:2"><b>' + DAYN[w] + 's</b> are your weak day. Plan the <b>run before noon</b> that day.</div></div>';
+    return slide('watch', 'eye', 'Pattern to fix', body); }
+  function sStuck(m) { const out = []; Object.keys(m.lifts || {}).forEach((k) => { const s = m.lifts[k].s; if (s.length < 2) return; const l = s[s.length - 1]; let n = 1; for (let i = s.length - 2; i >= 0 && s[i].v === l.v && (s[i].w || 0) === (l.w || 0); i--) n++; if (n >= 2) out.push({ name: k, v: l.v, u: l.unit, n }); }); if (!out.length) return null; out.sort((a, b) => b.n - a.n);
+    const body = '<div class="co-col">' + out.slice(0, 3).map((o, i) => '<div class="co-row rise" style="--i:' + i + '"><div class="l"><span><b>' + esc(o.name) + '</b> ' + o.v + ' ' + o.u + '</span><b>same ' + o.n + ' sessions</b></div><div class="co-bar"><i data-w="' + Math.min(100, o.n * 33) + '"></i></div></div>').join('') + '<div class="co-t rise" style="--i:3">Add <b>one rep</b> or a slower tempo next time.</div></div>';
+    return slide('watch', 'bolt', 'Not growing yet', body); }
+  function sBalance(m) { const t = new Date(m.today), wi = wdi(t); if (wi < 2) return null; const G = ['Chest', 'Back', 'Shoulders', 'Arms', 'Core', 'Legs'], c = {}; G.forEach((g) => (c[g] = 0)); let tot = 0; for (let i = 0; i <= wi; i++) { const d = new Date(t); d.setDate(t.getDate() - i); const o = m.days[ymd(d)]; if (o) o.items.forEach((it) => { if (it.kind === 'str' && c[it.group] != null) { c[it.group] += it.sets || 1; tot += it.sets || 1; } }); } if (!tot) return null;
+    const mx = Math.max.apply(null, G.map((g) => c[g]), 1), lo = G.reduce((a, g) => (c[g] < c[a] ? g : a), G[0]);
+    const body = '<div class="co-hb">' + G.map((g, i) => '<div class="r rise ' + (g === lo ? 'hi' : '') + '" style="--i:' + i * 0.5 + '"><span>' + g + '</span><div class="co-bar"><i data-w="' + Math.max(c[g] ? 6 : 0, c[g] / mx * 100) + '"></i></div><em>' + c[g] + '</em></div>').join('') + '</div>';
+    return slide('watch', 'target', lo + ' needs work this week', body); }
+  function sRest(m) { const t = new Date(m.today), y = new Date(t); y.setDate(t.getDate() - 1); const a = (m.days[ymd(t)] || { km: 0 }).km, b = (m.days[ymd(y)] || { km: 0 }).km; if (a + b < 14) return null;
+    return slide('info', 'heart', 'Recovery', '<div class="co-big rise" style="--i:0">' + nn(a + b, 1, '', '') + '<small>km in two days</small></div><div class="co-col"><div class="co-t rise" style="--i:1">Heavy block. <b>Keep the next session easy</b>: a walk, stretching or mobility.</div></div>'); }
+  function sThen(m) { const days = Math.round((m.today - START) / 864e5); if (days < 3 || !m.kg) return null; const first = m.runs.filter((r) => !r.walk).sort((a, b) => a.dt - b.dt)[0], b0 = START_KG / Math.pow(HEIGHT_CM / 100, 2);
+    const R = [['Weight', START_KG, m.kg, 1, ' kg'], m.bmi ? ['BMI', b0, m.bmi, 1, ''] : null, first ? ['Longest run', first.km, m.longest, 1, ' km'] : null, ['Streak', 0, m.streak || 0, 0, ' d']].filter(Boolean);
+    const lim = typeof BMI_KG === 'number' ? BMI_KG : 73.96, over = m.kg - lim;
+    const body = '<div class="co-col" style="gap:8px"><div class="co-then">' + R.map((r, i) => '<div class="r rise" style="--i:' + i + '"><span>' + r[0] + '</span><span><s>' + f1(r[1], r[3]) + '</s><i>→</i><b>' + nn(r[2], r[3], '', r[4]) + '</b></span></div>').join('') + '</div>' + (m.bmi ? '<div class="co-t rise" style="--i:5;font-size:12px">' + (over > 0 ? '<b>' + f1(over, 1) + ' kg</b> more to a normal BMI.' : '<b>Normal BMI.</b> Hold it here.') + '</div>' : '') + '</div>';
+    return slide('win', 'trend', days + ' days ago vs now', body); }
+  function sFamily(m) { const st = m.streak || 0;
+    const body = '<svg class="co-heart rise" style="--i:0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-7.5-10.5A4.5 4.5 0 0 1 12 7.6a4.5 4.5 0 0 1 7.5 2.9C19.500 16.400 12 21 12 21z"/></svg><div class="co-col"><div class="co-fam" data-type="For Abhijith and Kaushik."></div><div class="co-t rise" style="--i:3;font-family:\'Noto Sans Malayalam\',\'Manjari\',system-ui,sans-serif">അവര്‍ക്കുവേണ്ടി ഒരോ ചുവടും.' + (st ? ' <b>' + st + '</b> ദിവസം തുടര്‍ച്ചയായി.' : '') + '</div></div>';
+    return slide('love', 'heart', 'Why you do this', body, '<div class="co-fl" style="--i:0">' + svg('heart') + '</div><div class="co-fl" style="--i:2">' + svg('heart') + '</div><div class="co-fl" style="--i:4">' + svg('heart') + '</div>'); }
+
+  const dayKeys = (m, n) => { const o = []; for (let i = 0; i < n; i++) { const d = new Date(m.today); d.setDate(d.getDate() - i); o.push(ymd(d)); } return o; };
+  function sOne(m) {
+    const tk = m.tk, day = m.days[tk] || { items: [], km: 0 }, a = ls('al_med'), b = ls('al_med2'), hr = new Date().getHours();
+    const planned = (m.planToday || []).filter((r) => r[1] && r[1] !== 'Run'), str = day.items.filter((i) => i.kind === 'str');
+    const pend = planned.filter((r) => !str.some((i) => String(i.name).toLowerCase() === String(r[1]).toLowerCase()));
+    const left = (day.km > 0 ? 0 : 1) + pend.length + (a[tk] ? 0 : 1) + (b[tk] ? 0 : 1), total = 1 + planned.length + 2;
+    let title, why, icon = 'bolt', tone = 'focus'; const st = m.streak || 0;
+    const pr = (m.planToday || []).find((r) => r[1] === 'Run'), mm = (String(pr ? pr[3] : '').match(/\d+/) || [20])[0];
+    if (!(day.km > 0)) { title = 'Dance ' + mm + ' min'; why = hr < 12 ? 'Put the music on early. <b>Morning dance</b> sets the whole day.' : hr >= 18 ? 'Even 10 minutes counts.' + (st ? ' <b>' + st + '-day streak</b> is alive.' : '') : 'Pick a song you love and <b>just start</b>.'; }
+    else if (pend.length) { const r = pend[0]; title = r[1]; why = 'Target <b>' + esc(String(r[3]).replace(/\s*x\s*/i, ' × ')) + '</b>' + (r[4] ? ', ' + esc(r[4]) : '') + '. ' + (pend.length > 1 ? (pend.length - 1) + ' more after this.' : 'The last one for today.'); icon = 'target'; }
+    else if (!a[tk]) { title = 'Take Levogen Z'; why = 'Then mark it taken so the record stays clean.'; icon = 'cal'; tone = 'info'; }
+    else if (!b[tk]) { title = 'Take Shelcal HD'; why = 'Then mark it taken so the record stays clean.'; icon = 'cal'; tone = 'info'; }
+    else { title = 'Everything is done'; why = 'Drink water, sleep <b>7+ hours</b>. Recovery is where the gains land.'; icon = 'star'; tone = 'win'; }
+    const body = ring((total - left) / total, left ? left + '' : '✓', left ? 'left today' : 'all done') + '<div class="co-col"><div class="co-big rise" style="--i:1;font-size:' + (title.length > 14 ? 24 : 30) + 'px;letter-spacing:-.6px">' + esc(title) + '</div><div class="co-t rise" style="--i:2">' + why + '</div></div>';
+    return slide(tone, icon, 'One thing for today', body); }
+  function sAdh(m) { const ks = dayKeys(m, 7), a = ls('al_med'), b = ls('al_med2'); const strD = ks.filter((k) => (m.days[k] || { items: [] }).items.some((i) => i.kind === 'str')).length;
+    const R = [['Dance', ks.filter((k) => (m.days[k] || { km: 0 }).km > 0).length, 7], ['Strength', Math.min(strD, 3), 3], ['Levogen Z', ks.filter((k) => a[k]).length, 7], ['Shelcal HD', ks.filter((k) => b[k]).length, 7]];
+    const done = R.reduce((x, r) => x + r[1], 0), tot = R.reduce((x, r) => x + r[2], 0), pct = Math.round(100 * done / tot); if (!done) return null;
+    const lo = R.slice().sort((x, y) => x[1] / x[2] - y[1] / y[2])[0];
+    const body = ring(pct / 100, pct + '%', 'last 7 days') + '<div class="co-col" style="gap:5px">' + R.map((r, i) => '<div class="co-hb"><div class="r rise" style="--i:' + i * 0.4 + ';grid-template-columns:74px 1fr 28px"><span>' + r[0] + '</span><div class="co-bar"><i data-w="' + Math.round(100 * r[1] / r[2]) + '"></i></div><em>' + r[1] + '/' + r[2] + '</em></div></div>').join('') + '<div class="co-t rise" style="--i:4;font-size:12px">Weakest: <b>' + lo[0] + '</b>.</div></div>';
+    return slide(pct >= 75 ? 'win' : 'watch', 'check', 'Plan adherence', body); }
+  function sLoad(m) { const k7 = dayKeys(m, 14).map((k) => (m.days[k] || { km: 0 }).km), a = k7.slice(0, 7).reduce((x, y) => x + y, 0), b = k7.slice(7).reduce((x, y) => x + y, 0); if (b < 10 || a <= b * 1.1) return null; const pc = Math.round((a / b - 1) * 100);
+    const body = '<div class="co-cols rise" style="--i:0"><div><b>' + f1(b, 0) + '</b><i data-h="' + Math.max(6, b / a * 70) + '"></i>Before</div><div class="hi"><b>' + f1(a, 0) + '</b><i data-h="70"></i>Last 7</div></div><div class="co-col"><div class="co-big rise" style="--i:1">' + nn(pc, 0, '+', '%') + '</div><div class="co-t rise" style="--i:2">Mileage jumped more than the safe <b>10%</b>. Keep the next runs <b>easy</b> and sleep well. Shins and knees adapt slower than lungs.</div></div>';
+    return slide('watch', 'bolt', 'Load check', body); }
+  function sWRate(m) { const now = m.today.getTime(), pts = m.ws.filter((p) => now - p[0].getTime() <= 21 * 864e5); if (pts.length < 4 || (pts[pts.length - 1][0] - pts[0][0]) / 864e5 < 7) return null;
+    const xs = pts.map((p) => (p[0].getTime() - pts[0][0].getTime()) / 864e5), ys = pts.map((p) => p[1]), n = xs.length, mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n; let sxy = 0, sxx = 0; xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) * (x - mx); }); const wk = (sxx ? sxy / sxx : 0) * 7, loss = -wk;
+    let msg, tone; if (loss > 0.75) { msg = 'Too fast. Eat a little more protein and carbs so muscle stays.'; tone = 'watch'; } else if (loss >= 0.25) { msg = 'Right in the safe zone of <b>0.25 to 0.5 kg</b> a week. Do not change a thing.'; tone = 'win'; } else if (loss > 0.05) { msg = 'Slow but moving. Check portions and sugar, the run is already enough.'; tone = 'focus'; } else { msg = 'Flat for 3 weeks. <b>Food</b> decides this, not more running.'; tone = 'watch'; }
+    const body = '<div class="co-big rise" style="--i:0">' + nn(Math.abs(wk), 2, wk <= 0 ? '−' : '+', '<small>kg/week</small>') + '</div><div class="co-col"><div class="co-t rise" style="--i:1">Weight trend over 3 weeks.</div><div class="co-t rise" style="--i:2">' + msg + '</div></div>';
+    return slide(tone, 'scale', 'Weight pace', body); }
+  function sGrid(m) { const ks = dayKeys(m, 28).reverse(), runD = ks.filter((k) => (m.days[k] || { km: 0 }).km > 0).length; if (!runD) return null; const first = new Date(ks[0] + 'T00:00:00'), pad = wdi(first);
+    let cells = ''; for (let i = 0; i < pad; i++) cells += '<i class="e"></i>'; ks.forEach((k, i) => { const km = (m.days[k] || { km: 0 }).km; cells += '<i class="' + (km > 0 ? (km >= 30 ? 'h' : 'on') : '') + (k === m.tk ? ' now' : '') + '" style="--i:' + (i * 0.35).toFixed(2) + '"></i>'; });
+    const body = '<div class="co-grid">' + cells + '</div><div class="co-col"><div class="co-big rise" style="--i:1;font-size:32px">' + nn(runD, 0, '', '<small>of 28 days</small>') + '</div><div class="co-t rise" style="--i:2">Days you moved. <b>Gaps show where the week breaks</b>, fix those first.</div></div>';
+    return slide('info', 'cal', 'Consistency', body); }
+  function sPaceT(m) { const dayN = (a, b) => m.runs.filter((r) => !r.walk && r.pace > 0 && r.km >= 2 && (m.today - r.dt) / 864e5 >= a && (m.today - r.dt) / 864e5 < b), avg = (l) => l.reduce((x, r) => x + r.pace, 0) / l.length, A = dayN(0, 7), B = dayN(7, 14); if (A.length < 2 || B.length < 2) return null;
+    const a = avg(A), b = avg(B), d = Math.round((a - b) * 60), faster = d < 0;
+    const body = '<div class="co-cols rise" style="--i:0"><div><b>' + pc(b) + '</b><i data-h="40"></i>Before</div><div class="hi"><b>' + pc(a) + '</b><i data-h="' + (faster ? 56 : 30) + '"></i>Last 7</div></div><div class="co-col"><div class="co-big rise" style="--i:1;font-size:32px">' + nn(Math.abs(d), 0, faster ? '−' : '+', '<small>sec/km</small>') + '</div><div class="co-t rise" style="--i:2">' + (faster ? 'Faster at the same effort. <b>Fitness is building.</b>' : 'Slower this week. Tired legs or heat. <b>Keep it easy</b>, not harder.') + '</div></div>';
+    return slide(faster ? 'win' : 'info', 'trend', 'Pace trend', body); }
+  function sStrWin(m) { const out = []; Object.keys(m.lifts || {}).forEach((k) => { const s = m.lifts[k].s; if (s.length < 2) return; const a = s[s.length - 1], b = s[s.length - 2]; if ((a.v > b.v && (a.w || 0) >= (b.w || 0)) || ((a.w || 0) > (b.w || 0) && a.v >= b.v)) out.push({ n: k, a, b }); }); if (!out.length) return null;
+    const body = '<div class="co-col">' + out.slice(0, 3).map((o, i) => '<div class="co-then"><div class="r rise" style="--i:' + i + '"><span style="color:var(--tx);font-weight:600">' + esc(o.n) + '</span><span><s>' + o.b.v + (o.b.w ? ' @' + o.b.w : '') + '</s><i>→</i><b>' + o.a.v + ' ' + o.a.unit + (o.a.w ? ' @' + o.a.w : '') + '</b></span></div></div>').join('') + '<div class="co-t rise" style="--i:3">Stronger than last session. <b>This is how the V-taper is built.</b></div></div>';
+    return slide('win', 'bolt', 'Strength wins', body); }
+  function sTomo(m) { const key = ymd(addDays(m.today, 1)), w = (m.week || []).find((x) => x[0] === key), rows = w ? w[1] : []; if (!rows.length) return null;
+    const run = rows.find((r) => r[1] === 'Run'), rest = rows.filter((r) => r[1] !== 'Run');
+    const body = '<div class="co-col" style="gap:7px"><div class="co-t rise" style="--i:0">' + (run ? 'Run <b>' + esc(run[3]) + '</b>' : 'No run planned') + '</div>' + rest.slice(0, 4).map((r, i) => '<div class="co-row rise" style="--i:' + (i + 1) + '"><div class="l"><span>' + esc(r[1]) + '</span><b>' + esc(String(r[3]).replace(/\s*x\s*/i, ' × ')) + (r[4] ? ' · ' + esc(r[4]) : '') + '</b></div></div>').join('') + (rest.length > 4 ? '<div class="co-t" style="font-size:11.5px">+ ' + (rest.length - 4) + ' more</div>' : '') + '</div>';
+    return slide('info', 'cal', 'Tomorrow', body); }
+  function sReview(m) { if (wdi(m.today) !== 6) return null; const ks = dayKeys(m, 7), med = ls('al_med'), sg = ls('al_sg'), lr = ls('al_lr'), km = ks.reduce((a, k) => a + (m.days[k] || { km: 0 }).km, 0), rd = ks.filter((k) => (m.days[k] || { km: 0 }).km > 0).length, sd = ks.filter((k) => (m.days[k] || { items: [] }).items.some((i) => i.kind === 'str')).length;
+    const sc = (rd / 7 + Math.min(sd, 3) / 3 + ks.filter((k) => sg[k] && sg[k].s === 'y').length / 7 + ks.filter((k) => med[k]).length / 7 + ks.filter((k) => lr[k] && lr[k].m).length / 7) / 5, pct = Math.round(sc * 100), g = pct >= 85 ? 'A' : pct >= 70 ? 'B' : pct >= 50 ? 'C' : 'D', goal = Math.max(5, Math.round(km * 1.08));
+    const body = '<div class="co-big rise" style="--i:0;font-size:64px;color:var(--tone)">' + g + '</div><div class="co-col"><div class="co-t rise" style="--i:1"><b>' + f1(km, 0) + ' km</b> · ' + rd + ' run days · ' + sd + ' strength days</div><div class="co-t rise" style="--i:2">Week score <b>' + pct + '%</b>.</div><div class="co-t rise" style="--i:3">Next week goal: <b>' + goal + ' km</b> and <b>3 strength days</b>.</div></div>';
+    return slide(pct >= 70 ? 'win' : 'focus', 'trophy', 'Week review', body); }
+  const TIPS = ['Dance should feel like joy first, exercise second.', 'Sleep is the cheapest recovery. Protect 7 hours while feeding Kaushik.', 'Protein with every meal keeps muscle while the weight comes down slowly.', 'Ten minutes of dance still counts. Do the short version, not nothing.', 'Strong core and glutes protect your back, especially when lifting Kaushik.', 'Drink water before you feel thirsty, and more on dance days.', 'Add reps before weight. Two clean extra reps beat one sloppy set.', 'Slow and steady wins. About half a kilo a month is a good pace now.', 'Stretch hips and calves after dancing, not before.', 'Warm up for 5 minutes. Warm muscles perform, cold ones get hurt.', 'Log it the same day. What gets measured gets improved.', 'Take your Levogen Z and Shelcal HD at the same time daily.', 'A rest day is part of the plan. You adapt while you rest.', 'Roll your shoulders back and breathe. Tension wastes energy.'];
+  function sTip(m) { const t = TIPS[Math.floor(Date.now() / 864e5) % TIPS.length]; return slide('gold', 'star', "Coach's note", '<div class="co-col"><div class="co-big rise" style="--i:0;font-size:21px;line-height:1.3;letter-spacing:-.2px">' + esc(t) + '</div></div>'); }
+
+  function streakOf(keys, set) { let cur = 0, best = 0, run = 0, total = 0; const all = Object.keys(set).filter((k) => keys(set[k])).sort(); const have = {}; all.forEach((k) => (have[k] = 1)); total = all.length;
+    if (all.length) { let prev = null; all.forEach((k) => { const d = new Date(k + 'T00:00:00'); run = prev && Math.round((d - prev) / 864e5) === 1 ? run + 1 : 1; if (run > best) best = run; prev = d; }); }
+    return { have, best, total }; }
+  function sHab(m) { const tk = m.tk, ks = dayKeys(m, 14).reverse();
+    const defs = [['Levogen Z', ls('al_med'), (v) => !!v], ['Shelcal HD', ls('al_med2'), (v) => !!v]];
+    const R = defs.map((d) => { const r = streakOf(d[2], d[1]); let cur = 0; const t = new Date(m.today); if (!r.have[tk]) t.setDate(t.getDate() - 1); while (r.have[ymd(t)]) { cur++; t.setDate(t.getDate() - 1); } return { n: d[0], cur, best: Math.max(r.best, cur), have: r.have, total: r.total }; });
+    if (!R.some((r) => r.total)) return null;
+    const body = '<div class="co-hab">' + R.map((r, i) => '<div class="r rise" style="--i:' + i + '"><span class="n">' + r.n + '</span><span class="dt">' + ks.map((k) => '<i class="' + (r.have[k] ? 'on' : '') + '"></i>').join('') + '</span><span class="v"><b>' + nn(r.cur, 0, '', '') + '</b><small> d · best ' + r.best + '</small></span></div>').join('') + '</div>';
+    return slide('info', 'flame', 'Habit streaks', body); }
+  function sCmp(m) { if (!m.kg) return null; const ws = m.ws, firstW = ws.length ? ws[0][0] : null, firstKey = Object.keys(m.days).sort()[0], now = m.today;
+    const kmEnd = (d) => { const first = firstKey ? new Date(firstKey + 'T00:00:00') : null; const st = new Date(d); st.setDate(d.getDate() - 6); if (!first || first > st) return null; let s = 0; for (let i = 0; i < 7; i++) { const x = new Date(d); x.setDate(d.getDate() - i); s += (m.days[ymd(x)] || { km: 0 }).km; } return s; };
+    const wAt = (d) => { let v = null; ws.forEach((p) => { if (p[0] <= d) v = p[1]; }); return v; };
+    const P = [['Start', START, START_KG, null], ['1 week', 7], ['1 month', 30], ['6 months', 182], ['1 year', 365]], rows = [];
+    P.forEach((p) => { if (p[0] === 'Start') { rows.push([p[0], START_KG, null]); return; } const d = new Date(now); d.setDate(now.getDate() - p[1]); if (d < START) return; const w = firstW && firstW <= d ? wAt(d) : null; if (w == null) return; rows.push([p[0], w, kmEnd(d)]); });
+    if (rows.length < 2) return null; const km0 = kmEnd(now);
+    const body = '<div class="co-then" style="gap:8px">' + rows.map((r, i) => { const dl = m.kg - r[1]; return '<div class="r rise" style="--i:' + i + ';grid-template-columns:62px 1fr"><span>' + r[0] + '</span><span style="justify-content:space-between;width:100%"><span style="color:var(--t3)">' + f1(r[1], 1) + ' → <b style="color:var(--tx)">' + f1(m.kg, 1) + '</b> kg</span><b style="color:' + (dl <= 0 ? '#4ADE80' : '#FBBF24') + '">' + (dl <= 0 ? '−' : '+') + f1(Math.abs(dl), 1) + '</b>' + '<span style="color:var(--t3);min-width:76px;text-align:right">' + (r[2] == null ? '' : f1(r[2], 0) + ' → <b style="color:var(--tx)">' + f1(km0, 0) + '</b> min') + '</span></span></div>'; }).join('') + '<div class="co-t" style="font-size:11px;color:var(--t3)">Weight, and dance minutes in the 7 days ending then, vs now.</div></div>';
+    return slide('win', 'trend', 'Me, then vs now', body); }
+
+  /* ---------- player ---------- */
+  const ORDER = [sFamily, sOne, sAdh, sHab, sCmp, sGrid, sStrWin, sTip];
+  let m = null, list = [], idx = 0, timer = null, t0 = 0, rem = DUR, vis = true, started = false;
+  function order() { return ORDER; }
+  function plan() { list = order().filter((fn) => { try { return !!fn(m); } catch (e) { return false; } }); $seg.innerHTML = list.map(() => '<i></i>').join(''); }
+  function animate(root) {
+    root.querySelectorAll('[data-n]').forEach((el) => { const to = +el.dataset.n, dec = +el.dataset.dec || 0, pre = el.dataset.pre || '', suf = el.dataset.suf || ''; if (RM) { el.innerHTML = pre + to.toFixed(dec) + suf; return; } const s = performance.now(); (function f(t) { const p = Math.min(1, (t - s) / 1100), e = 1 - Math.pow(1 - p, 3); el.innerHTML = pre + (to * e).toFixed(dec) + suf; if (p < 1) requestAnimationFrame(f); })(s); });
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      root.querySelectorAll('[data-w]').forEach((e) => { e.style.width = e.dataset.w + '%'; }); root.querySelectorAll('[data-h]').forEach((e) => { e.style.height = e.dataset.h + '%'; }); root.querySelectorAll('[data-off]').forEach((e) => { e.style.strokeDashoffset = e.dataset.off; });
+      root.querySelectorAll('[data-left]').forEach((e) => { e.style.left = e.dataset.left + '%'; }); root.classList.add('cogo'); }));
+    root.querySelectorAll('[data-type]').forEach((el) => { const txt = el.dataset.type; if (RM) { el.textContent = txt; el.classList.add('done'); return; } let i = 0; const go = () => { el.textContent = txt.slice(0, ++i); if (i < txt.length) setTimeout(go, 55); else el.classList.add('done'); }; setTimeout(go, 350); });
+  }
+  function show(i, dir) {
+    if (!list.length) return; idx = (i + list.length) % list.length; let s = null, tries = 0; while (!s && tries++ < list.length) { try { s = list[idx](m); } catch (e) { s = null; } if (!s) idx = (idx + (dir || 1) + list.length) % list.length; } if (!s) return;
+    card.style.setProperty('--tone', TONES[s.tone] || '#F2658F'); card.style.setProperty('--dur', DUR + 'ms');
+    const apply = () => { $in.classList.remove('coout', 'coin', 'cogo'); $in.innerHTML = s.html; void $in.offsetWidth; $in.classList.add('coin'); animate($in); };
+    if (started && !RM) { $in.classList.add('coout'); setTimeout(apply, 170); } else apply(); started = true;
+    const segs = $seg.children; for (let k = 0; k < segs.length; k++) { segs[k].className = k < idx ? 'd' : ''; segs[k].style.animation = ''; } if (segs[idx]) { void segs[idx].offsetWidth; segs[idx].className = 'a'; }
+    schedule(DUR);
+  }
+  function schedule(ms) { clearTimeout(timer); rem = ms; t0 = performance.now(); timer = setTimeout(tick, ms); }
+  function tick() { if (document.hidden || !vis || card.classList.contains('hold')) { timer = setTimeout(tick, 800); return; } show(idx + 1, 1); }
+  let hold = null, held = false;
+  card.addEventListener('pointerdown', () => { held = false; hold = setTimeout(() => { held = true; card.classList.add('hold'); clearTimeout(timer); rem = Math.max(800, rem - (performance.now() - t0)); }, 280); });
+  const endp = (e, cancel) => { clearTimeout(hold); if (held) { card.classList.remove('hold'); schedule(rem); held = false; return; } if (cancel) return; const r = card.getBoundingClientRect(); show(idx + ((e.clientX - r.left) < r.width * 0.3 ? -1 : 1), (e.clientX - r.left) < r.width * 0.3 ? -1 : 1); };
+  card.addEventListener('pointerup', (e) => endp(e, false)); card.addEventListener('pointercancel', (e) => endp(e, true)); card.addEventListener('pointerleave', () => { if (held) endp({}, true); });
+  card.addEventListener('contextmenu', (e) => e.preventDefault());
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { vis = es[0].isIntersecting; }, { threshold: 0.4 }).observe(card);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && m) { const cur = idx; plan(); show(Math.min(cur, list.length - 1)); } });
+  window.ftCoach = (mm) => { m = mm; if (!list.length) { plan(); show(0); } else { const cur = idx; plan(); idx = Math.min(cur, list.length - 1); const segs = $seg.children; for (let k = 0; k < segs.length; k++) segs[k].className = k < idx ? 'd' : k === idx ? 'a' : ''; } };
+})();
+/*/CO*/
+
+
 
 </script>
 <script>
@@ -1305,6 +1804,8 @@ $('wo-save').onclick = async () => {
     card.style.setProperty('--cyc', col); document.getElementById('cy-feat').style.setProperty('--cyc', col);
     const soon = cyc && !inPeriod && cyc.toNext >= 0 && cyc.toNext <= 3;
     if (soon) { const msg = cyc.toNext === 0 ? 'Period expected today' : 'Period expected in ' + cyc.toNext + (cyc.toNext > 1 ? ' days' : ' day'); $c('cy-sub').textContent = msg + '. Take it easy and keep warm.'; cyAlert(msg); }
+    const lastEl = document.getElementById('cy-last'); lastEl.hidden = !rows.length;
+    if (rows.length) { const lr = rows[rows.length - 1]; document.getElementById('cy-lt').textContent = 'Last entry: started ' + fmt(pd(lr[0])) + (lr[1] ? ', ended ' + fmt(pd(lr[1])) : ''); const db = document.getElementById('cy-del'); db.textContent = 'Delete'; db.classList.remove('sure'); }
     const ft = document.getElementById('cy-feat'), ff = document.getElementById('cy-feat'); ff.hidden = false; ft.innerHTML = '<span><b>Cycle: ' + $c('cy-big').textContent + '</b><small>' + ($c('cy-day').textContent ? $c('cy-day').textContent + '. ' : '') + $c('cy-sub').textContent + '</small></span>';
     btns.innerHTML = (inPeriod ? '<button data-k="end">Period ended today</button>' : '') + (canStart ? '<div class="cyd"><button data-k="start">Day 1 today</button><input type="date" id="cy-date" max="' + todayK + '" aria-label="Pick the first day of the period"><button data-k="startdate">Save</button></div>' : '');
   }
@@ -1336,6 +1837,16 @@ $('wo-save').onclick = async () => {
   };
   const nb = document.getElementById('cy-notif');
   if ('Notification' in window && Notification.permission === 'default') { nb.hidden = false; nb.onclick = () => Notification.requestPermission().then(() => { nb.hidden = true; if (window.__cyLast) { window.__cyShown = 0; paint(window.__cyLast); } }); }
+  document.getElementById('cy-del').addEventListener('click', async (e) => {
+    const b = e.currentTarget;
+    if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'Tap again to delete'; setTimeout(() => { if (b.classList.contains('sure')) { b.classList.remove('sure'); b.textContent = 'Delete'; } }, 4000); return; }
+    b.disabled = true;
+    try {
+      const r = await fetch(API + '?a=cycledel&k=' + encodeURIComponent(getKey()) + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', redirect: 'follow' });
+      const j = await r.json(); if (!j.ok) throw new Error(j.error || 'error'); await load();
+    } catch (err) { document.getElementById('cy-tip').textContent = 'Could not delete. Check your connection and try again.'; }
+    b.disabled = false;
+  });
   const LV = ['None', 'Mild', 'Moderate'];
   function chips(d) {
     const todayK = ymd(new Date()), row = (d.cycleDays || []).filter((r) => r[0] === todayK).pop() || [todayK, '', '', ''];
