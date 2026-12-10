@@ -1229,6 +1229,7 @@ async function load() {
     const d = await res.json();
     if (!d.ok) throw new Error(d.error || 'error');
     render(d);
+    try { window.ftHealthSync && window.ftHealthSync(d); } catch (e) {}
     try { localStorage.setItem(LS_DATA, JSON.stringify(d)); } catch (e) {}
     $('status').textContent = ''; paintQ();
   } catch (e) {
@@ -1306,6 +1307,26 @@ $('wo-save').onclick = async () => {
 </script>
 <script>
 /*MED*/
+// Sends check-ins to the sheet. Unsent ones wait on the phone and go when online.
+(function () {
+  const KQ = 'ft_hq'; let busy = false;
+  const q = () => { try { return JSON.parse(localStorage.getItem(KQ) || '[]') || []; } catch (e) { return []; } };
+  const setq = (v) => { try { localStorage.setItem(KQ, JSON.stringify(v)); } catch (e) {} };
+  window.ftPending = (a) => q().filter((x) => x.a === a).map((x) => x.d.date);
+  async function flush() {
+    if (busy) return; const key = getKey(); if (!key) return; busy = true;
+    try { let list = q(); while (list.length) { const x = list[0];
+        let r; try { r = await (await fetch(API + '?a=' + x.a + '&k=' + encodeURIComponent(key) + '&d=' + encodeURIComponent(JSON.stringify(x.d)) + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', redirect: 'follow' })).json(); } catch (e) { break; }
+        list = q().filter((y) => !(y.a === x.a && y.d.date === x.d.date && JSON.stringify(y.d) === JSON.stringify(x.d))); setq(list);
+        if (!r.ok && r.error === 'unauthorized') break; }
+    } finally { busy = false; }
+  }
+  window.ftPush = (a, d) => { setq(q().filter((x) => !(x.a === a && x.d.date === d.date)).concat([{ a, d }])); flush(); };
+  window.ftFlush = flush; window.addEventListener('online', flush);
+  window.ftHealthSync = (d) => { flush().then(() => { try { window.ftMedSync && window.ftMedSync(d.med || []); window.ftSugarSync && window.ftSugarSync(d.sugar || []); } catch (e) {} }); };
+})();
+/*/MED*/
+/*MED*/
 (function () {
   const $ = (id) => document.getElementById(id), card = $('md'); if (!card) return;
   const K = 'ft_med', KT = 'ft_med_t', KN = 'ft_med_n', KL = 'ft_med_last';
@@ -1345,7 +1366,7 @@ $('wo-save').onclick = async () => {
   $('md-take').addEventListener('click', () => {
     const now = new Date(), today = ymd(now);
     if (today in taken) delete taken[today]; else taken[today] = t12(now.getHours(), now.getMinutes());
-    save(); paint();
+    save(); paint(); window.ftPush && window.ftPush('med', { date: today, taken: today in taken, time: taken[today] || '' });
   });
   $('md-time').addEventListener('change', (e) => { if (e.target.value) { rt = e.target.value; try { localStorage.setItem(KT, rt); localStorage.removeItem(KL); } catch (x) {} paint(); remind(); } });
   $('md-bell').addEventListener('click', async () => {
@@ -1357,6 +1378,11 @@ $('wo-save').onclick = async () => {
     } else notify = false;
     try { localStorage.setItem(KN, notify ? '1' : '0'); } catch (e) {} paint(); remind();
   });
+  window.ftMedSync = (rows) => { const pend = window.ftPending ? window.ftPending('med') : []; let ch = false;
+    rows.forEach((r) => { const k = r[0]; if (pend.indexOf(k) >= 0 || !/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+      if (r[3] === 'Yes') { if (!(k in taken)) { taken[k] = r[4] || ''; ch = true; } else if (r[4] && taken[k] !== r[4]) { taken[k] = r[4]; ch = true; } }
+      else if (r[3] === 'No' && k in taken) { delete taken[k]; ch = true; } });
+    if (ch) { save(); paint(); } };
   paint(); remind();
   setInterval(() => { paint(); remind(); }, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { paint(); remind(); } });
@@ -1393,14 +1419,21 @@ $('wo-save').onclick = async () => {
     $('sg-act').innerHTML = st ? '<button class="sg-un" id="sg-undo">Undo today</button>' : '<button class="sg-ok" id="sg-yes">No sugar today</button><button class="sg-no" id="sg-had">I had sugar</button>';
     $('sg-slip').hidden = true;
   }
-  const set = (k, v, note) => { if (v) log[k] = { s: v, n: note || '' }; else delete log[k]; save(); paint(); };
+  const push = (k) => window.ftPush && window.ftPush('sugar', { date: k, s: mk(k) || '', note: (log[k] || {}).n || '', cr: cr[k] || 0 });
+  const set = (k, v, note) => { if (v) log[k] = { s: v, n: note || '' }; else delete log[k]; save(); paint(); push(k); };
   $('sg-act').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const t = ymd(new Date());
     if (b.id === 'sg-yes') { set(t, 'y'); try { navigator.vibrate && navigator.vibrate(40); } catch (x) {} }
     else if (b.id === 'sg-had') { $('sg-slip').hidden = false; $('sg-note').focus(); }
     else if (b.id === 'sg-undo') set(t, null); });
   $('sg-save').addEventListener('click', () => set(ymd(new Date()), 'n', $('sg-note').value.trim()));
   $('sg-dots').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k, m = mk(k); set(k, m === 'y' ? 'n' : m === 'n' ? null : 'y', (log[k] || {}).n); });
-  $('sg-crave').addEventListener('click', () => { const t = ymd(new Date()); cr[t] = (cr[t] || 0) + 1; save(); paint(); try { navigator.vibrate && navigator.vibrate(30); } catch (x) {} });
+  $('sg-crave').addEventListener('click', () => { const t = ymd(new Date()); cr[t] = (cr[t] || 0) + 1; save(); paint(); push(t); try { navigator.vibrate && navigator.vibrate(30); } catch (x) {} });
+  window.ftSugarSync = (rows) => { const pend = window.ftPending ? window.ftPending('sugar') : []; let ch = false;
+    rows.forEach((r) => { const k = r[0]; if (pend.indexOf(k) >= 0 || !/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+      const s = r[1], n = r[2] || '', c = +r[3] || 0;
+      if (s && (mk(k) !== s || (log[k] || {}).n !== n)) { log[k] = { s, n }; ch = true; }
+      if (c !== (cr[k] || 0)) { if (c) cr[k] = c; else delete cr[k]; ch = true; } });
+    if (ch) { save(); paint(); } };
   paint();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) paint(); });
 })();
