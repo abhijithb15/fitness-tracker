@@ -765,7 +765,7 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
   <!-- HISTORY -->
   <section class="tab" id="tab-history" data-title="History">
     <div class="pad"><header><div><div class="date" data-date></div><h2>History</h2></div></header>
-    <div class="chips" id="chips"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="run">Runs &amp; walks</button><button aria-pressed="false" data-f="str">Strength</button></div>
+    <div class="chips" id="chips"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="run">Runs &amp; walks</button><button aria-pressed="false" data-f="str">Strength</button><!--LR--><button aria-pressed="false" data-f="study">Radiology study</button><!--/LR--></div>
     <div id="log"></div>
     <h2 class="day">By week</h2><div class="list" id="tb-weeks"></div>
     <h2 class="day">By month</h2><div class="list" id="tb-months"></div>
@@ -1319,6 +1319,12 @@ function render(d) {
 
 function renderHistory() {
   const m = M; if (!m) return;
+  if (filter === 'study') { let L = {}; try { L = JSON.parse(localStorage.getItem('ft_lr') || '{}') || {}; } catch (e) {}
+    const ks = Object.keys(L).filter((k) => L[k] && L[k].m).sort().reverse(), MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    $('log').innerHTML = ks.length ? `<div class="card act"><div class="who"><div class="av">R</div><div><b>Radiology study</b><span>${ks.length} ${ks.length > 1 ? 'days' : 'day'} studied</span></div></div><div class="ex">${ks.map((k) => { const d = new Date(k + 'T00:00:00'), t = (L[k].t || '').trim();
+      return `<div class="row"><div><div class="t">${esc(t || 'Studied (no topic noted)')}</div><div class="s">${d.toLocaleDateString('en-GB', { weekday: 'long' })}, ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}</div></div></div>`; }).join('')}</div></div>`
+      : '<div class="card empty" style="margin-top:10px">No study days yet. Add what you studied on the Home screen and tap Studied today.</div>';
+    return; }
   const keys = Object.keys(m.days).filter((k) => m.days[k].items.length).sort().reverse();
   const when = (dt, k) => k === m.tk ? 'Today' : (m.today - dt === 864e5 ? 'Yesterday' : dayLabel(dt));
   const html = keys.map((k) => { const o = m.days[k], dt = parseDate(k, m.today), DAY = dt.toLocaleDateString('en-GB', { weekday: 'long' });
