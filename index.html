@@ -1371,12 +1371,12 @@ function renderHistory() {
   const m = M; if (!m) return;
   ['h-weeks', 'tb-weeks', 'h-months', 'tb-months'].forEach((id) => { const e = $(id); if (e) e.style.display = filter === 'study' ? 'none' : ''; });
   if (filter === 'study') { let L = {}; try { L = JSON.parse(localStorage.getItem('ft_lr') || '{}') || {}; } catch (e) {}
-    const ks = Object.keys(L).filter((k) => L[k] && L[k].m).sort().reverse(), MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const ks = Object.keys(L).filter((k) => L[k] && L[k].m && m.today - parseDate(k, m.today) < 7 * 864e5).sort().reverse(), MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     $('log').innerHTML = ks.length ? `<div class="card act"><div class="who"><div class="av">R</div><div><b>Radiology study</b><span>${ks.length} ${ks.length > 1 ? 'days' : 'day'} studied</span></div></div><div class="sl">${ks.map((k) => { const d = new Date(k + 'T00:00:00'), t = (L[k].t || '').trim();
       return `<div class="sr"><div class="sd"><b>${d.getDate()} ${MON[d.getMonth()]}</b><span>${d.toLocaleDateString('en-GB', { weekday: 'short' })}</span></div><div class="st${t ? '' : ' none'}">${esc(t || 'No topic noted')}</div></div>`; }).join('')}</div></div>`
-      : '<div class="card empty" style="margin-top:10px">No study days yet. Add what you studied on the Home screen and tap Studied today.</div>';
+      : '<div class="card empty" style="margin-top:10px">No study days in the last 7 days. Add what you studied on the Home screen and tap Studied today.</div>';
     return; }
-  const keys = Object.keys(m.days).filter((k) => m.days[k].items.length).sort().reverse();
+  const inWk = (k) => m.today - parseDate(k, m.today) < 7 * 864e5, keys = Object.keys(m.days).filter((k) => m.days[k].items.length && inWk(k)).sort().reverse();
   const when = (dt, k) => k === m.tk ? 'Today' : (m.today - dt === 864e5 ? 'Yesterday' : dayLabel(dt));
   const html = keys.map((k) => { const o = m.days[k], dt = parseDate(k, m.today), DAY = dt.toLocaleDateString('en-GB', { weekday: 'long' });
     const items = o.items.filter((i) => filter === 'all' || i.kind === filter); if (!items.length) return '';
@@ -1391,7 +1391,7 @@ function renderHistory() {
       <h3>${DAY} ${kinds.length > 1 ? 'Workout' : kinds[0]}</h3>
       <div class="stats"><div><label>Distance</label><b>${km.toFixed(2)}<small>km</small></b></div><div><label>Time</label><b>${mn >= 60 ? Math.floor(mn / 60) + '<small>h</small> ' + Math.round(mn % 60) : Math.round(mn)}<small>m</small></b></div><div><label>Calories</label><b>${fmtInt(kc)}<small>kcal</small></b></div></div>
       <div class="ex">${rows}</div></div>`; }).join('');
-  $('log').innerHTML = html || '<div class="card empty" style="margin-top:10px">Nothing logged yet. Send Claude your first run.</div>';
+  $('log').innerHTML = (html || '<div class="card empty" style="margin-top:10px">Nothing logged in the last 7 days. Send Claude your next run.</div>') + '<div class="foot" style="margin-top:10px">Showing the last 7 days. Everything stays saved in your sheet.</div>';
 }
 // Body changes roll by one period at a time
 let tickT = null, tickI = 0;
