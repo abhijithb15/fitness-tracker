@@ -554,6 +554,53 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 .ms-st { font-size: 12px; color: var(--gr); min-height: 16px; margin-top: 6px; }
 /*/PR*/
 
+/*BN*/
+.bn-ov { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: flex-end; justify-content: center; padding: 14px 14px calc(16px + var(--safe-b)); background: rgba(5,8,14,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .25s; }
+.bn-ov.on { opacity: 1; pointer-events: auto; }
+.bn-card { width: 100%; max-width: 440px; border-radius: 26px; overflow: hidden; position: relative; transform: translateY(40px) scale(.97); transition: transform .35s cubic-bezier(.2,.9,.3,1.1); box-shadow: 0 20px 60px rgba(0,0,0,.55); background: #121826; }
+.bn-ov.on .bn-card { transform: none; }
+.bn-card svg.bn-sc { display: block; width: 100%; height: auto; }
+.bn-tx { padding: 14px 18px 16px; }
+.bn-tx .e { font-size: 12px; font-weight: 600; color: var(--t2); letter-spacing: .02em; }
+.bn-tx h3 { margin: 2px 0 4px; font-size: 24px; font-weight: 700; line-height: 1.15; }
+.bn-tx p { margin: 0; font-size: 13.5px; color: var(--t2); line-height: 1.45; }
+.bn-btns { display: flex; gap: 10px; margin-top: 12px; }
+.bn-btns a, .bn-btns button { flex: 1; text-align: center; text-decoration: none; border: 0; border-radius: 14px; padding: 11px 10px; font: 600 14px var(--txt); color: #fff; background: rgba(255,255,255,.1); }
+.bn-btns a { background: var(--or-g); color: #1b1203; }
+.bn-bar { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: rgba(255,255,255,.18); }
+.bn-bar i { display: block; height: 100%; width: 0; background: #fff; }
+.bn-card.crv { text-align: center; padding: 26px 20px 20px; color: #fff; }
+.bn-card.crv .ic { width: 92px; height: 92px; margin: 0 auto 8px; animation: bnPop .7s cubic-bezier(.2,1.6,.4,1) both; }
+.bn-card.crv h3 { margin: 4px 0; font-size: 26px; font-weight: 700; }
+.bn-card.crv p { color: rgba(255,255,255,.88); font-size: 14px; margin: 0; }
+.bn-card.crv .cnt { display: inline-block; margin-top: 12px; padding: 6px 14px; border-radius: 99px; background: rgba(0,0,0,.25); font-size: 12.5px; font-weight: 600; }
+.bn-cf { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.bn-cf i { position: absolute; top: -12px; width: 8px; height: 14px; border-radius: 2px; animation: bnFall linear infinite; opacity: .95; }
+@keyframes bnFall { to { transform: translateY(330px) rotate(540deg); } }
+@keyframes bnPop { from { transform: scale(.2) rotate(-18deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes bnRise { from { transform: translateY(46px); } to { transform: translateY(0); } }
+@keyframes bnDrift { from { transform: translateX(-60px); } to { transform: translateX(420px); } }
+@keyframes bnSnow { from { transform: translateY(-10px); } to { transform: translateY(210px); } }
+@keyframes bnTw { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes bnWave { 0%, 100% { transform: skewY(-6deg); } 50% { transform: skewY(6deg); } }
+@keyframes bnBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes bnShoot { from { transform: translate(0,0); opacity: 1; } to { transform: translate(-150px,70px); opacity: 0; } }
+.bn-sun { animation: bnRise 5s ease-out both; }
+.bn-drift { animation: bnDrift 9s linear infinite; }
+.bn-snow { animation: bnSnow 4s linear infinite; }
+.bn-tw { animation: bnTw 2.4s ease-in-out infinite; }
+.bn-wave { transform-box: fill-box; transform-origin: left center; animation: bnWave 1.6s ease-in-out infinite; }
+.bn-bob { animation: bnBob 2.2s ease-in-out infinite; }
+.bn-shoot { animation: bnShoot 2.6s ease-in infinite; }
+@media (prefers-reduced-motion: reduce) { .bn-sun, .bn-drift, .bn-snow, .bn-tw, .bn-wave, .bn-bob, .bn-shoot, .bn-cf i, .bn-card.crv .ic { animation: none !important; } }
+#bn-st .row { display: flex; align-items: center; gap: 10px; padding: 10px 2px; border-top: 1px solid var(--sep); }
+#bn-st .row:first-of-type { border-top: 0; }
+#bn-st .row b { font-size: 14px; font-weight: 600; flex: 1; }
+#bn-st .row span { font-size: 12px; color: var(--t3); }
+#bn-st .row button { border: 0; border-radius: 10px; padding: 7px 12px; font: 600 12px var(--txt); background: var(--s3); color: var(--tx); }
+#bn-st .row.lock b { color: var(--t2); }
+/*/BN*/
+
 /*QT*/
 .qt { position: absolute; z-index: 2; right: 18px; width: 47%; top: calc(var(--safe-t) + 126px); padding: 6px 2px 6px 16px; pointer-events: none; }
 .qt::before { content: ""; position: absolute; inset: -26px -26px -26px -34px; z-index: -1; background: radial-gradient(closest-side, rgba(14,10,8,.62), rgba(14,10,8,.34) 58%, rgba(14,10,8,0)); filter: blur(4px); }
@@ -1110,7 +1157,7 @@ const PLAY_I = `<svg viewBox="0 0 24 24" stroke="none"><path d="${'M5 5a2 2 0 0 
 function paintIcons(root) { (root || document).querySelectorAll('i[data-i]').forEach((el) => { if (!el.firstChild) el.innerHTML = svgI(LI[el.dataset.i] || ''); }); }
 
 function render(d) {
-  lastData = d; const m = M = build(d); setTimeout(() => { try { window.ftCoach && window.ftCoach(M); window.ftPR && window.ftPR(M); } catch (e) {} }, 0); const q = m.q, t = m.days[m.tk] || { km: 0, kcal: 0, steps: 0, items: [] };
+  lastData = d; const m = M = build(d); setTimeout(() => { try { window.ftCoach && window.ftCoach(M); window.ftPR && window.ftPR(M); window.ftBN && window.ftBN(M); } catch (e) {} }, 0); const q = m.q, t = m.days[m.tk] || { km: 0, kcal: 0, steps: 0, items: [] };
   const st = m.streak, tgt = m.target || GOAL_KM;
   const mon = addDays(m.today, -((m.today.getDay() + 6) % 7));
   const wk = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((l, i) => { const dt = addDays(mon, i), k = ymd(dt), o = m.days[k] || {}; return { l, k, dt, v: o.km || 0, t: k === m.tk, fu: dt > m.today }; });
@@ -1983,6 +2030,63 @@ $('wo-save').onclick = async () => {
   };
 })();
 /*/PR*/
+
+/*BN*/
+(function () {
+  const $ = (id) => document.getElementById(id); if (!$('pr-list')) return;
+  const pad = (n) => String(n).padStart(2, '0'), ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const ST = [['Bengaluru', 380, 'Garden City of India. Your first big stop.'], ['Hyderabad', 950, 'City of Pearls. Charminar and biryani country.'], ['Nagpur', 1450, 'Orange City, home of the Zero Mile marker at the heart of India.'], ['Delhi', 2540, 'The capital. You are past the halfway mark of the road.'], ['Manali', 3075, 'Gateway to the Himalaya. Snow, pines and the Rohtang climb ahead.'], ['Leh, Ladakh', 3550, 'The roof of India at 3,500 m. You made it.']];
+  const U = (id, a, b) => '<defs><linearGradient id="g' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient></defs><rect width="360" height="200" fill="url(#g' + id + ')"/>';
+  const stars = (n, c) => { let s = ''; for (let i = 0; i < n; i++) s += '<circle class="bn-tw" style="animation-delay:' + ((i * 0.37) % 2.4).toFixed(2) + 's" cx="' + ((i * 83 + 17) % 350 + 5) + '" cy="' + ((i * 47 + 9) % 90 + 5) + '" r="' + (i % 3 ? 1 : 1.5) + '" fill="' + (c || '#fff') + '"/>'; return s; };
+  const tree = (x, y, s, c) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><rect x="-2" y="0" width="4" height="14" fill="#3a2a1a"/><circle cx="0" cy="-4" r="13" fill="' + c + '"/><circle cx="-8" cy="3" r="9" fill="' + c + '"/><circle cx="8" cy="3" r="9" fill="' + c + '"/></g>';
+  const pine = (x, y, s, c) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><polygon points="0,-34 -13,-8 13,-8" fill="' + c + '"/><polygon points="0,-22 -16,6 16,6" fill="' + c + '"/><rect x="-2" y="6" width="4" height="7" fill="#3a2a1a"/></g>';
+  const SC = [
+    () => U(1, '#1d1b45', '#ff9d5c') + stars(12) + '<g class="bn-sun"><circle cx="250" cy="128" r="30" fill="#ffd27a"/></g><g fill="#2a2058"><rect x="10" y="120" width="26" height="80"/><rect x="40" y="100" width="20" height="100"/><rect x="64" y="128" width="30" height="72"/><rect x="100" y="92" width="24" height="108"/><rect x="128" y="118" width="22" height="82"/><rect x="156" y="104" width="30" height="96"/><rect x="190" y="130" width="24" height="70"/><rect x="278" y="112" width="26" height="88"/><rect x="308" y="96" width="22" height="104"/><rect x="334" y="124" width="26" height="76"/></g><g fill="#3a2d6e"><rect x="214" y="128" width="64" height="72"/><path d="M222 128 a24 24 0 0 1 48 0z"/><rect x="244" y="96" width="4" height="12"/></g><rect y="176" width="360" height="24" fill="#16341f"/>' + tree(40, 170, 1, '#2f8a4a') + tree(320, 172, 1.1, '#3a9a55') + '<g class="bn-drift" fill="#2a2058"><path d="M0 40q6-8 12 0q6-8 12 0" fill="none" stroke="#2a2058" stroke-width="2"/></g>',
+    () => U(2, '#2c1450', '#ffb347') + stars(16, '#ffe9b0') + '<circle cx="70" cy="46" r="16" fill="#fff1c9"/><circle cx="76" cy="42" r="14" fill="#35185a"/><g fill="#3a1f66"><rect x="100" y="110" width="160" height="90"/><path d="M160 200 v-46 a20 20 0 0 1 40 0 v46z" fill="#ffb347"/><rect x="96" y="60" width="14" height="56"/><rect x="250" y="60" width="14" height="56"/><rect x="118" y="76" width="12" height="40"/><rect x="230" y="76" width="12" height="40"/></g><g fill="#4a2a80"><path d="M96 60 a7 7 0 0 1 14 0z"/><path d="M250 60 a7 7 0 0 1 14 0z"/><path d="M118 76 a6 6 0 0 1 12 0z"/><path d="M230 76 a6 6 0 0 1 12 0z"/></g><g fill="#ffd27a"><circle class="bn-tw" cx="103" cy="52" r="2.5"/><circle class="bn-tw" cx="257" cy="52" r="2.5"/><circle class="bn-tw" cx="124" cy="68" r="2"/><circle class="bn-tw" cx="236" cy="68" r="2"/></g><g fill="#ffd27a" class="bn-tw"><rect x="130" y="126" width="8" height="12"/><rect x="222" y="126" width="8" height="12"/><rect x="130" y="150" width="8" height="12"/><rect x="222" y="150" width="8" height="12"/></g><rect y="186" width="360" height="14" fill="#200c3a"/>',
+    () => U(3, '#ffe3a1', '#ff9f43') + '<circle cx="300" cy="46" r="24" fill="#fff6d8" class="bn-bob"/>' + '<rect y="150" width="360" height="50" fill="#6aa84f"/><rect y="170" width="360" height="30" fill="#4f8a3a"/>' + [60, 120, 240, 300].map((x, i) => tree(x, 140 + (i % 2) * 8, 1.15, '#3f8f3a') + '<g class="bn-bob" style="animation-delay:' + (i * .4) + 's"><circle cx="' + (x - 6) + '" cy="' + (134 + (i % 2) * 8) + '" r="5" fill="#ff8a00"/><circle cx="' + (x + 7) + '" cy="' + (140 + (i % 2) * 8) + '" r="5" fill="#ff9d1c"/><circle cx="' + x + '" cy="' + (124 + (i % 2) * 8) + '" r="5" fill="#ff8a00"/></g>').join('') + '<g><rect x="162" y="108" width="36" height="66" rx="6" fill="#f4efe6"/><rect x="162" y="108" width="36" height="14" rx="6" fill="#d9d2c3"/><text x="180" y="152" font-size="22" font-weight="700" text-anchor="middle" fill="#c0392b" font-family="sans-serif">0</text><text x="180" y="166" font-size="6" text-anchor="middle" fill="#555" font-family="sans-serif">ZERO MILE</text></g>',
+    () => U(4, '#26356a', '#f7a35c') + stars(8) + '<circle cx="290" cy="60" r="22" fill="#ffd9a0" class="bn-bob"/><rect y="160" width="360" height="40" fill="#2f7a3f"/><rect x="100" y="166" width="160" height="6" fill="#bfa57a"/><g fill="#c9a27a"><rect x="130" y="70" width="100" height="92"/><path d="M158 162 v-44 a22 22 0 0 1 44 0 v44z" fill="#f7a35c"/><rect x="124" y="62" width="112" height="10"/><rect x="136" y="46" width="88" height="14"/></g><g><rect x="177" y="20" width="2.5" height="28" fill="#ddd"/><g class="bn-wave"><rect x="179" y="20" width="26" height="5" fill="#ff9933"/><rect x="179" y="25" width="26" height="5" fill="#fff"/><rect x="179" y="30" width="26" height="5" fill="#138808"/></g></g>' + tree(70, 160, 1, '#2f8a4a') + tree(300, 162, 1, '#2f8a4a'),
+    () => U(5, '#0f2a4a', '#9fd0ee') + '<g class="bn-drift" opacity=".75"><ellipse cx="40" cy="38" rx="30" ry="9" fill="#fff"/><ellipse cx="62" cy="34" rx="20" ry="8" fill="#fff"/></g><polygon points="0,170 70,62 130,150 190,50 260,150 310,80 360,150 360,200 0,200" fill="#6d8fb3"/><polygon points="70,62 54,92 70,86 82,96" fill="#fff"/><polygon points="190,50 168,92 188,84 204,98" fill="#fff"/><polygon points="310,80 296,104 312,98 322,108" fill="#fff"/><rect y="168" width="360" height="32" fill="#e8f1f8"/>' + [30, 90, 150, 220, 290, 335].map((x, i) => pine(x, 168 + (i % 2) * 6, 1 + (i % 3) * .12, '#1f5a3a')).join('') + Array.from({ length: 26 }, (_, i) => '<circle class="bn-snow" style="animation-delay:' + ((i * 0.31) % 4).toFixed(2) + 's;animation-duration:' + (3 + (i % 4) * .6) + 's" cx="' + ((i * 37 + 11) % 350 + 5) + '" cy="0" r="' + (1.4 + (i % 3) * .5) + '" fill="#fff"/>').join(''),
+    () => U(6, '#070b24', '#3a4f94') + stars(26) + '<g class="bn-shoot"><line x1="300" y1="20" x2="270" y2="34" stroke="#fff" stroke-width="2"/></g><polygon points="0,170 60,96 120,150 200,70 270,140 330,92 360,130 360,200 0,200" fill="#7a5c4a"/><polygon points="200,70 180,98 198,92 214,104" fill="#e8e8f2"/><polygon points="60,96 46,118 60,112 72,122" fill="#e8e8f2"/><rect y="168" width="360" height="32" fill="#4e3a30"/><g><rect x="150" y="124" width="60" height="44" fill="#f4efe6"/><path d="M146 124 a34 28 0 0 1 68 0z" fill="#fffaf0"/><rect x="178" y="92" width="4" height="16" fill="#e5b73b"/><polygon points="180,84 175,94 185,94" fill="#e5b73b"/><rect x="170" y="146" width="20" height="22" fill="#a0522d"/></g><path d="M20 120 Q 90 100 150 118" stroke="#ddd" fill="none"/><path d="M210 118 Q 280 100 345 122" stroke="#ddd" fill="none"/>' + [0, 1, 2, 3, 4].map((i) => '<g class="bn-wave" style="animation-delay:' + (i * .2) + 's"><rect x="' + (26 + i * 24) + '" y="' + (112 + (i % 2) * 2) + '" width="14" height="12" fill="' + ['#2f6bff', '#fff', '#e53935', '#43a047', '#fdd835'][i] + '"/></g>').join('')
+  ];
+  let ov, timer;
+  const mkOv = () => { if (ov) return ov; ov = document.createElement('div'); ov.className = 'bn-ov'; ov.addEventListener('click', (e) => { if (e.target === ov || e.target.closest('[data-x]')) close(); }); document.body.appendChild(ov); return ov; };
+  function close() { clearTimeout(timer); if (ov) { ov.classList.remove('on'); setTimeout(() => { if (ov && !ov.classList.contains('on')) ov.innerHTML = ''; }, 300); } }
+  const show = (html, ms) => { mkOv(); clearTimeout(timer); ov.innerHTML = html; requestAnimationFrame(() => ov.classList.add('on')); if (ms) { const b = ov.querySelector('.bn-bar i'); if (b) { b.style.transition = 'width ' + ms + 'ms linear'; requestAnimationFrame(() => requestAnimationFrame(() => { b.style.width = '100%'; })); } timer = setTimeout(close, ms); } };
+  // station banner
+  function station(i, preview) { const s = ST[i]; if (!s) return;
+    const q = encodeURIComponent(s[0].replace(', Ladakh', '') + ' city short travel video');
+    show('<div class="bn-card"><svg class="bn-sc" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">' + SC[i]() + '</svg><div class="bn-tx"><div class="e">' + (preview ? 'Route station ' + (i + 1) + ' of ' + ST.length : 'Station reached') + ' · ' + s[1].toLocaleString('en-IN') + ' km</div><h3>' + s[0] + '</h3><p>' + s[2] + '</p><div class="bn-btns"><a href="https://www.youtube.com/results?search_query=' + q + '" target="_blank" rel="noopener">Watch real video</a><button data-x>Close</button></div></div></div>'); }
+  // craving banner
+  const IC = {
+    shield: '<svg class="ic" viewBox="0 0 96 96"><path d="M48 8l34 12v26c0 22-15 36-34 42C29 82 14 68 14 46V20z" fill="#fff" fill-opacity=".95"/><path d="M32 48l11 11 22-24" fill="none" stroke="#16a34a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    flame: '<svg class="ic" viewBox="0 0 96 96"><path d="M50 6c4 18 26 26 26 50a28 28 0 0 1-56 0c0-12 6-20 12-26 0 8 4 12 8 12 0-14 4-24 10-36z" fill="#fff"/><path d="M48 52c3 8 12 12 12 22a12 12 0 0 1-24 0c0-6 4-10 7-14 1 4 3 6 5 6 0-4 0-8 0-14z" fill="#f97316"/></svg>',
+    peak: '<svg class="ic" viewBox="0 0 96 96"><path d="M4 84L36 28l16 26 12-18 28 48z" fill="#fff"/><path d="M36 28l-8 14 8-4 6 6z" fill="#bae6fd"/><rect x="62" y="6" width="4" height="30" fill="#fff"/><path d="M66 8l22 8-22 8z" fill="#fbbf24"/></svg>',
+    trophy: '<svg class="ic" viewBox="0 0 96 96"><path d="M28 10h40v26a20 20 0 0 1-40 0z" fill="#fff"/><path d="M28 16H12c0 16 6 24 18 26M68 16h16c0 16-6 24-18 26" fill="none" stroke="#fff" stroke-width="6"/><rect x="42" y="56" width="12" height="16" fill="#fff"/><rect x="28" y="72" width="40" height="10" rx="4" fill="#fff"/><path d="M48 20l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#f59e0b"/></svg>',
+    bolt: '<svg class="ic" viewBox="0 0 96 96"><path d="M56 4L18 54h24l-6 38 42-52H54z" fill="#fff"/></svg>',
+    heart: '<svg class="ic" viewBox="0 0 96 96"><path d="M48 86C20 66 8 50 8 33 8 20 18 12 30 12c8 0 14 4 18 10 4-6 10-10 18-10 12 0 22 8 22 21 0 17-12 33-40 53z" fill="#fff"/><path d="M34 46l10 10 20-22" fill="none" stroke="#e11d48" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+  const CV = [
+    ['linear-gradient(135deg,#16a34a,#065f46)', 'shield', 'Craving beaten', 'One for you, zero for sugar.'],
+    ['linear-gradient(135deg,#f97316,#be123c)', 'flame', 'Stronger than sugar', 'The craving passed. You did not give in.'],
+    ['linear-gradient(135deg,#2563eb,#0e7490)', 'peak', 'Another summit', 'Every craving you outlast makes the next one smaller.'],
+    ['linear-gradient(135deg,#d97706,#92400e)', 'trophy', 'Willpower +1', 'This is what discipline looks like.'],
+    ['linear-gradient(135deg,#7c3aed,#be185d)', 'bolt', 'Still undefeated', 'You felt it and chose better.'],
+    ['linear-gradient(135deg,#e11d48,#9d174d)', 'heart', 'Your body thanks you', 'Steady energy beats a sugar spike.']
+  ];
+  let cvI = Math.floor(Math.random() * CV.length);
+  function craving() { const c = CV[cvI++ % CV.length]; let n = 0; try { const o = JSON.parse(localStorage.getItem('ft_sg_cr') || '{}'); n = o[ymd(new Date())] || 0; } catch (e) {}
+    const cols = ['#fde047', '#fff', '#fb7185', '#38bdf8', '#a3e635', '#f0abfc']; let cf = ''; for (let i = 0; i < 26; i++) cf += '<i style="left:' + ((i * 41 + 7) % 100) + '%;background:' + cols[i % cols.length] + ';animation-duration:' + (2.2 + (i % 5) * .35).toFixed(2) + 's;animation-delay:' + ((i % 7) * .15).toFixed(2) + 's"></i>';
+    show('<div class="bn-card crv" style="background:' + c[0] + '"><div class="bn-bar"><i></i></div><div class="bn-cf">' + cf + '</div>' + IC[c[1]] + '<h3>' + c[2] + '</h3><p>' + c[3] + '</p>' + (n ? '<div class="cnt">Cravings beaten today: ' + n + '</div>' : '') + '</div>', 3800); }
+  const cb = $('sg-crave'); if (cb) cb.addEventListener('click', craving);
+  // stations card (preview any station) and reach detection
+  const card = document.createElement('div'); card.className = 'card'; card.id = 'bn-st'; const pl = $('pr-list'); (pl.closest('.card') || pl).insertAdjacentElement('afterend', card);
+  function paintCard(km) { card.innerHTML = '<div class="k"><span><i data-i="route" style="color:var(--bl)"></i>Route stations</span><span>' + Math.round(km).toLocaleString('en-IN') + ' km</span></div>' + ST.map((s, i) => '<div class="row ' + (s[1] <= km ? '' : 'lock') + '"><b>' + s[0] + '</b><span>' + (s[1] <= km ? 'Reached' : (s[1] - Math.round(km)).toLocaleString('en-IN') + ' km to go') + '</span><button data-i="' + i + '">Play</button></div>').join(''); }
+  card.addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (b) station(+b.dataset.i, true); });
+  const K = 'ft_stn';
+  window.ftBN = (m) => { try { const km = m.totalKm || 0; paintCard(km); let idx = -1; ST.forEach((s, i) => { if (s[1] <= km) idx = i; }); const sv = localStorage.getItem(K);
+    if (sv === null) { localStorage.setItem(K, String(idx)); return; } if (idx > +sv) { localStorage.setItem(K, String(idx)); station(idx, false); } } catch (e) {} };
+})();
+/*/BN*/
 
 /*BL*/
 (function () {
