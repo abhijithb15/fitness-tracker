@@ -457,6 +457,9 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 .lr-hist { margin-top: 12px; display: grid; gap: 6px; } .lr-hist div { display: grid; grid-template-columns: 54px 1fr; gap: 8px; font-size: 12px; color: var(--t2); line-height: 1.4; } .lr-hist b { color: #7DD3FC; font-weight: 600; } .lr-hist:empty { display: none; }
 .lr-act .lr-un { flex: 1; background: rgba(255,255,255,.08); color: var(--t2); }
 .lr-dots button { padding: 0; }
+#log .sl { margin-top: 10px; } #log .sr { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: start; padding: 12px 0; border-top: 1px solid var(--sep); }
+#log .sd b { display: block; font-size: 15px; font-weight: 600; color: #7DD3FC; line-height: 1.25; } #log .sd span { display: block; font-size: 12px; color: var(--t3); margin-top: 2px; }
+#log .st { font-size: 15px; line-height: 1.4; color: var(--tx); overflow-wrap: anywhere; } #log .st.none { color: var(--t3); }
 /*/LR*/
 
 /*CMP*/
@@ -814,8 +817,8 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
     <div class="pad"><header><div><div class="date" data-date></div><h2>History</h2></div></header>
     <div class="chips" id="chips"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="run">Runs &amp; walks</button><button aria-pressed="false" data-f="str">Strength</button><!--LR--><button aria-pressed="false" data-f="study">Radiology study</button><!--/LR--></div>
     <div id="log"></div>
-    <h2 class="day">By week</h2><div class="list" id="tb-weeks"></div>
-    <h2 class="day">By month</h2><div class="list" id="tb-months"></div>
+    <h2 class="day" id="h-weeks">By week</h2><div class="list" id="tb-weeks"></div>
+    <h2 class="day" id="h-months">By month</h2><div class="list" id="tb-months"></div>
     <div class="foot" id="updated"></div>
     </div>
   </section>
@@ -1366,10 +1369,11 @@ function render(d) {
 
 function renderHistory() {
   const m = M; if (!m) return;
+  ['h-weeks', 'tb-weeks', 'h-months', 'tb-months'].forEach((id) => { const e = $(id); if (e) e.style.display = filter === 'study' ? 'none' : ''; });
   if (filter === 'study') { let L = {}; try { L = JSON.parse(localStorage.getItem('ft_lr') || '{}') || {}; } catch (e) {}
     const ks = Object.keys(L).filter((k) => L[k] && L[k].m).sort().reverse(), MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    $('log').innerHTML = ks.length ? `<div class="card act"><div class="who"><div class="av">R</div><div><b>Radiology study</b><span>${ks.length} ${ks.length > 1 ? 'days' : 'day'} studied</span></div></div><div class="ex">${ks.map((k) => { const d = new Date(k + 'T00:00:00'), t = (L[k].t || '').trim();
-      return `<div class="row"><div><div class="t">${esc(t || 'Studied (no topic noted)')}</div><div class="s">${d.toLocaleDateString('en-GB', { weekday: 'long' })}, ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}</div></div></div>`; }).join('')}</div></div>`
+    $('log').innerHTML = ks.length ? `<div class="card act"><div class="who"><div class="av">R</div><div><b>Radiology study</b><span>${ks.length} ${ks.length > 1 ? 'days' : 'day'} studied</span></div></div><div class="sl">${ks.map((k) => { const d = new Date(k + 'T00:00:00'), t = (L[k].t || '').trim();
+      return `<div class="sr"><div class="sd"><b>${d.getDate()} ${MON[d.getMonth()]}</b><span>${d.toLocaleDateString('en-GB', { weekday: 'short' })}</span></div><div class="st${t ? '' : ' none'}">${esc(t || 'No topic noted')}</div></div>`; }).join('')}</div></div>`
       : '<div class="card empty" style="margin-top:10px">No study days yet. Add what you studied on the Home screen and tap Studied today.</div>';
     return; }
   const keys = Object.keys(m.days).filter((k) => m.days[k].items.length).sort().reverse();
@@ -1627,7 +1631,7 @@ $('wo-save').onclick = async () => {
     const now = new Date(), today = ymd(now), [rh, rm] = rt.split(':').map(Number);
     const isTaken = today in taken, due = now.getHours() * 60 + now.getMinutes() >= rh * 60 + rm;
     const st = $('md-st'); st.className = 'md-st ' + (isTaken ? 'ok' : due ? 'due' : '');
-    st.textContent = isTaken ? (taken[today] ? 'Taken today at ' + taken[today] : 'Taken today') : due ? 'Due since ' + t12(rh, rm) + '. Take it after food' : 'Due today at ' + t12(rh, rm);
+    st.textContent = isTaken ? (taken[today] && !/^\d{4}-/.test(taken[today]) ? 'Taken today at ' + taken[today] : 'Taken today') : due ? 'Due since ' + t12(rh, rm) + '. Take it after food' : 'Due today at ' + t12(rh, rm);
     const btn = $('md-take'); btn.textContent = isTaken ? 'Undo' : 'Mark as taken'; btn.classList.toggle('undo', isTaken);
     let dots = ''; const keys = Object.keys(taken).sort(), first = keys[0];
     for (let i = 13; i >= 0; i--) { const d = new Date(now); d.setDate(d.getDate() - i); const k = ymd(d), y = k in taken, miss = !y && i > 0 && first && k > first;
@@ -1667,7 +1671,7 @@ $('wo-save').onclick = async () => {
   });
   window.ftMedSync = (rows) => { const pend = window.ftPending ? window.ftPending('med') : []; let ch = false;
     rows.forEach((r) => { const k = r[0]; if (pend.indexOf(k) >= 0 || !/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
-      if (r[3] === 'Yes') { if (!(k in taken)) { taken[k] = r[4] || ''; ch = true; } else if (r[4] && taken[k] !== r[4]) { taken[k] = r[4]; ch = true; } }
+      if (r[3] === 'Yes') { if (!(k in taken)) { taken[k] = /^\d{4}-/.test(r[4] || '') ? '' : (r[4] || ''); ch = true; } else if (r[4] && !/^\d{4}-/.test(r[4]) && taken[k] !== r[4]) { taken[k] = r[4]; ch = true; } }
       else if (r[3] === 'No' && k in taken) { delete taken[k]; ch = true; } });
     if (ch) { save(); paint(); } };
   paint(); remind();
@@ -1752,8 +1756,6 @@ $('wo-save').onclick = async () => {
     
     $('lr-act').innerHTML = dn ? '<button class="lr-un" id="lr-undo">Undo today</button>' : '<button class="lr-go" id="lr-yes">Studied today</button>';
     if (!keepInput) { $('lr-in').value = dn ? (log[k].t || '') : ''; $('lr-save').hidden = true; }
-    const rec = Object.keys(log).filter((x) => done(x) && log[x].t).sort().reverse().slice(0, 5);
-    $('lr-hist').innerHTML = rec.map((x) => { const d = new Date(x + 'T00:00:00'); return '<div><b>' + d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + '</b><span>' + esc(log[x].t) + '</span></div>'; }).join('');
   }
   function setNote() { const k = ymd(new Date()), t = $('lr-in').value.trim(); if (!t && !done(k)) return; log[k] = { m: (log[k] && log[k].m) || 20, t }; save(); push(k); $('lr-save').hidden = true; paint(true); }
   $('lr-act').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const k = ymd(new Date());
