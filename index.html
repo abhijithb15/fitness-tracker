@@ -1108,9 +1108,10 @@ function prevSession(m, name, k) { const L = m.lifts[name]; if (!L) return null;
 function chg(now, prev) {
   if (!prev) return '<span class="chg nw">First time</span>';
   const out = []; const dv = (now.v || 0) - (prev.v || 0), dw = Math.round(((now.w || 0) - (prev.w || 0)) * 100) / 100;
-  if (now.v && dv) out.push([dv > 0, (dv > 0 ? '+' : '−') + Math.abs(dv) + (now.unit === 'sec' ? ' sec' : Math.abs(dv) === 1 ? ' rep' : ' reps')]);
-  if (now.w != null && dw) out.push([dw > 0, (dw > 0 ? '+' : '−') + Math.abs(dw) + ' kg']);
-  return out.map(([u, t]) => `<span class="chg ${u ? 'up' : 'dip'}">${t}</span>`).join('');
+  if (now.w != null && dw > 0) out.push([true, '+' + Math.abs(dw) + ' kg']);
+  if (now.v && dv) out.push([dv > 0 ? true : (dw > 0 ? null : false), (dv > 0 ? '+' : '−') + Math.abs(dv) + (now.unit === 'sec' ? ' sec' : Math.abs(dv) === 1 ? ' rep' : ' reps')]);
+  if (now.w != null && dw < 0) out.push([false, '−' + Math.abs(dw) + ' kg']);
+  return out.map(([u, t]) => `<span class="chg ${u === null ? 'nw' : u ? 'up' : 'dip'}">${t}</span>`).join('');
 }
 function planTarget(r) { // "3 x 20", "3 x 60 sec", "3 x 10 each arm" + weight
   const m = String(r[3]).match(/(\d+)\s*[x×]\s*(\d+)\s*(sec)?/i); if (!m) return null;
@@ -1240,7 +1241,8 @@ function render(d) {
     const tg = planTarget(p), sm = String(p[3]).match(/(\d+)\s*[x×]/i), ps = sm ? +sm[1] : 0; if (!tg) return ch1(null, 'Done');
     const out = [], ds = (i.sets || 0) - ps, dv = (i.sec || i.reps || 0) - tg.v, u = tg.unit === 'sec' ? ' sec' : ' rep';
     if (ps && i.sets && ds) out.push(ch1(ds > 0, `${ds > 0 ? '+' : '−'}${Math.abs(ds)} set${Math.abs(ds) > 1 ? 's' : ''}`));
-    if ((i.sec || i.reps) && dv) out.push(ch1(dv > 0, `${dv > 0 ? '+' : '−'}${Math.abs(dv)}${u}${u === ' rep' && Math.abs(dv) > 1 ? 's' : ''}`));
+    const dw = tg.w != null && i.w ? Math.round((i.w - tg.w) * 100) / 100 : 0; if (dw) out.push(ch1(dw > 0, `${dw > 0 ? '+' : '−'}${Math.abs(dw)} kg`));
+    if ((i.sec || i.reps) && dv) out.push(ch1(dv > 0 ? true : (dw > 0 ? null : false), `${dv > 0 ? '+' : '−'}${Math.abs(dv)}${u}${u === ' rep' && Math.abs(dv) > 1 ? 's' : ''}`));
     return out.length ? out.join('')  : ch1(null, 'As planned'); };
   const tRuns = t.items.filter((i) => i.kind === 'run'), tEx = t.items.filter((i) => i.kind === 'str');
   const nExtra = t.items.filter((i) => (i.kind === 'run' ? vsRun(i) : vsStr(i)) === EXTRA).length;
@@ -1307,10 +1309,10 @@ function render(d) {
     const cls = L.s.length < 2 ? 'flat' : dv > 0 || dw > 0 || (ds > 0 && dv >= 0) ? 'up' : dv < 0 || dw < 0 ? 'dip' : 'flat'; if (cls === 'up') up++;
     const u = l.unit === 'sec' ? ' sec' : '', setsTxt = l.unit === 'sec' ? `${l.sets || 3} × ${l.v} sec` : `${l.sets} × ${l.v}${l.w ? ' · ' + l.w + ' kg' : ''}`;
     const was = L.s.length > 1 && (dv || ds || dw) ? ` · was ${f.sets && ds ? f.sets + ' × ' : ''}${f.v}${u}${dw && f.w ? ' · ' + f.w + ' kg' : ''}` : '';
-    const lab = L.s.length < 2 ? 'New' : dv ? (dv > 0 ? '+' : '') + dv + (u ? 's' : '') : dw ? (dw > 0 ? '+' : '') + dw + 'kg' : ds ? (ds > 0 ? '+' : '') + ds + ' set' + (Math.abs(ds) > 1 ? 's' : '') : 'Same';
+    const lab = L.s.length < 2 ? 'New' : dw > 0 ? '+' + dw + 'kg' : dv ? (dv > 0 ? '+' : '') + dv + (u ? 's' : '') : dw ? dw + 'kg' : ds ? (ds > 0 ? '+' : '') + ds + ' set' + (Math.abs(ds) > 1 ? 's' : '') : 'Same';
     const nx = (m.week || []).find(([k, rows]) => k > m.tk && rows.some((r) => r[1] === L.name)), nr = nx && nx[1].find((r) => r[1] === L.name), nt = nr && planTarget(nr);
     const nextTxt = nt && nt.v > l.v ? `<span class="nx">→ ${nt.v}${u} ${DOW[parseDate(nx[0], m.today).getDay()]}</span>` : '';
-    return `<div class="lift"><div><div class="t">${esc(nice(L.name))}</div><div class="s">${esc(setsTxt)}${was}${best > l.v ? ` · best ${best}${u}` : ''}${nextTxt}</div></div>${spark(L.s.map((s) => s.v), cls === 'up' ? 'var(--up)' : cls === 'dip' ? 'var(--dip)' : 'var(--t2)')}<div class="d ${cls}">${lab}</div></div>`; }).join('')
+    return `<div class="lift"><div><div class="t">${esc(nice(L.name))}</div><div class="s">${esc(setsTxt)}${was}${best > l.v ? ` · best ${best}${u}` : ''}${nextTxt}</div></div>${spark(L.s.map((s) => (s.w ? s.v * s.w : s.v)), cls === 'up' ? 'var(--up)' : cls === 'dip' ? 'var(--dip)' : 'var(--t2)')}<div class="d ${cls}">${lab}</div></div>`; }).join('')
     : '<div class="empty">Log a workout to see your strength progress.</div>';
   const nOld = lifts.filter((L) => L.s.length > 1).length; $('st-big').innerHTML = lifts.length ? `${up}<small>of ${nOld} improved</small>` : '-';
   $('st-sub').textContent = 'Since your first session of each exercise';
