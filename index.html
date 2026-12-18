@@ -1078,6 +1078,13 @@ function awards(m) {
   const L = (n) => m.lifts[n] ? Math.max(...m.lifts[n].s.map((s) => s.v)) : 0;
   const lost = START_KG - (m.avg7 || START_KG), toNormal = Math.max(0, (m.avg7 || m.kg) - BMI_KG);
   const P = (v, goal) => Math.max(0, Math.min(1, v / goal));
+  const items = Object.values(m.days).flatMap((o) => o.items.filter((i) => i.kind === 'str'));
+  const WD = Object.values(m.days).filter((o) => o.items.some((i) => i.kind === 'str')).length;
+  const TR = items.reduce((a, i) => a + (i.sec ? 0 : (i.sets || 1) * (i.reps || 0)), 0);
+  const MW = items.reduce((a, i) => Math.max(a, i.w || 0), 0), NX = new Set(items.map((i) => i.name)).size;
+  const HD = items.filter((i) => i.eff === 'Hard').length;
+  const BR = Math.max(0, ...items.filter((i) => i.w && !i.sec).map((i) => i.reps || 0));
+  const B14 = items.some((i) => !i.sec && (i.reps || 0) >= 14 && (i.sets || 0) >= 3 && i.w);
   const runIc = ICON.Cardio, A = [
     ['run1', 'First run', 'Logged', m.runs.some((r) => !r.walk) || m.totalKm > 0, 1, runIc, '#FF9F0A'],
     ['5k', '5 km run', m.longest >= 5 ? 'Done' : `${m.longest.toFixed(1)} of 5`, m.longest >= 5, P(m.longest, 5), runIc, '#FF9F0A'],
@@ -1096,7 +1103,32 @@ function awards(m) {
     ['kg1', 'First kg down', lost >= 1 ? 'Done' : `${Math.max(0, lost).toFixed(1)} of 1`, lost >= 1, P(lost, 1), ICON['Full body'], '#2FB765'],
     ['bmi', 'Normal BMI', m.bmi && m.bmi < 25 ? 'Reached' : `${toNormal.toFixed(1)} kg to go`, m.bmi > 0 && m.bmi < 25, P(lost, lost + toNormal || 1), ICON['Full body'], '#4FD682'],
     ['sub7', 'Under 7:00 pace', m.fastest && m.fastest < 7 ? 'Done' : `Best ${m.fastest ? fmtPace(m.fastest) : '-'}`, m.fastest > 0 && m.fastest < 7, m.fastest ? P(7, m.fastest) : 0, ICON.Cardio, '#FF3B5C'],
-    ['5wd', '5 workouts in a week', num(m.q['This week workout sessions']) >= 5 ? 'Done' : `${num(m.q['This week workout sessions'])} this week`, num(m.q['This week workout sessions']) >= 5, P(num(m.q['This week workout sessions']), 5), ICON.Arms, '#2FB765']
+    ['5wd', '5 workouts in a week', num(m.q['This week workout sessions']) >= 5 ? 'Done' : `${num(m.q['This week workout sessions'])} this week`, num(m.q['This week workout sessions']) >= 5, P(num(m.q['This week workout sessions']), 5), ICON.Arms, '#2FB765'],
+    ['k7', '7.5 km run', m.longest >= 7.5 ? 'Done' : `${m.longest.toFixed(1)} of 7.5`, m.longest >= 7.5, P(m.longest, 7.5), runIc, '#FF6A1A'],
+    ['k10', '10 km run', m.longest >= 10 ? 'Done' : `${m.longest.toFixed(1)} of 10`, m.longest >= 10, P(m.longest, 10), runIc, '#FF3B5C'],
+    ['km250', '250 km total', m.totalKm >= 250 ? 'Done' : `${m.totalKm.toFixed(0)} of 250`, m.totalKm >= 250, P(m.totalKm, 250), runIc, '#2F8BFF'],
+    ['km500', '500 km total', m.totalKm >= 500 ? 'Done' : `${m.totalKm.toFixed(0)} of 500`, m.totalKm >= 500, P(m.totalKm, 500), runIc, '#6E62F5'],
+    ['wk35', '35 km week', m.bestWeek >= 35 ? 'Done' : `Best ${m.bestWeek.toFixed(1)}`, m.bestWeek >= 35, P(m.bestWeek, 35), CAL.replace(/<\/?svg[^>]*>/g, ''), '#FF9F0A'],
+    ['sub6', 'Under 6:30 pace', m.fastest && m.fastest < 6.5 ? 'Done' : `Best ${m.fastest ? fmtPace(m.fastest) : '-'}`, m.fastest > 0 && m.fastest < 6.5, m.fastest ? P(6.5, m.fastest) : 0, ICON.Cardio, '#FF6A1A'],
+    ['st45', '45-day streak', m.best >= 45 ? 'Done' : `${m.best} of 45`, m.best >= 45, P(m.best, 45), FLAME.replace(/<\/?svg[^>]*>/g, ''), '#FF3B5C'],
+    ['st60', '60-day streak', m.best >= 60 ? 'Done' : `${m.best} of 60`, m.best >= 60, P(m.best, 60), FLAME.replace(/<\/?svg[^>]*>/g, ''), '#B055E8'],
+    ['st100', '100-day streak', m.best >= 100 ? 'Done' : `${m.best} of 100`, m.best >= 100, P(m.best, 100), FLAME.replace(/<\/?svg[^>]*>/g, ''), '#FFB224'],
+    ['st21', '21-day streak', m.best >= 21 ? 'Done' : `${m.best} of 21`, m.best >= 21, P(m.best, 21), FLAME.replace(/<\/?svg[^>]*>/g, ''), '#FF9F0A'],
+    ['steps15', '15,000 steps', m.maxSteps >= 15000 ? 'In one day' : `Best ${fmtInt(m.maxSteps)}`, m.maxSteps >= 15000, P(m.maxSteps, 15000), ICON.Walk, '#2F8BFF'],
+    ['push30', '30 pushups', L('Pushups') >= 30 ? 'In one set' : `Best ${L('Pushups')}`, L('Pushups') >= 30, P(L('Pushups'), 30), ICON.Chest, '#FF6A1A'],
+    ['pull8', '8 pull-ups', L('Pull-ups') >= 8 ? 'In one set' : `Best ${L('Pull-ups')}`, L('Pull-ups') >= 8, P(L('Pull-ups'), 8), ICON.Back, '#B055E8'],
+    ['plank120', '2 min plank', L('Plank') >= 120 ? 'Done' : `Best ${L('Plank')} sec`, L('Plank') >= 120, P(L('Plank'), 120), ICON.Core, '#FF3B5C'],
+    ['kg3', '3 kg down', lost >= 3 ? 'Done' : `${Math.max(0, lost).toFixed(1)} of 3`, lost >= 3, P(lost, 3), ICON['Full body'], '#2FB765'],
+    ['kg5', '5 kg down', lost >= 5 ? 'Done' : `${Math.max(0, lost).toFixed(1)} of 5`, lost >= 5, P(lost, 5), ICON['Full body'], '#1FB5A3'],
+    ['wo10', '10 workout days', WD >= 10 ? 'Done' : `${WD} of 10`, WD >= 10, P(WD, 10), ICON.Arms, '#2F8BFF'],
+    ['wo30', '30 workout days', WD >= 30 ? 'Done' : `${WD} of 30`, WD >= 30, P(WD, 30), ICON.Arms, '#6E62F5'],
+    ['reps1k', '1,000 reps', TR >= 1000 ? 'Done' : `${fmtInt(TR)} of 1,000`, TR >= 1000, P(TR, 1000), ICON.Chest, '#FF9F0A'],
+    ['reps5k', '5,000 reps', TR >= 5000 ? 'Done' : `${fmtInt(TR)} of 5,000`, TR >= 5000, P(TR, 5000), ICON.Chest, '#FF3B5C'],
+    ['hv10', '10 kg dumbbell', MW >= 10 ? 'Done' : `Heaviest ${MW} kg`, MW >= 10, P(MW, 10), ICON.Arms, '#B055E8'],
+    ['hv75', '7.5 kg per hand', MW >= 7.5 ? 'Done' : `Heaviest ${MW} kg`, MW >= 7.5, P(MW, 7.5), ICON.Shoulders, '#2FB765'],
+    ['x14', 'First 3 x 14', B14 ? 'Done' : 'Build a lift to 14 reps', !!B14, B14 ? 1 : P(BR, 14), ICON.Legs, '#FFB224'],
+    ['var15', '15 different exercises', NX >= 15 ? 'Done' : `${NX} of 15`, NX >= 15, P(NX, 15), ICON['Full body'], '#4FD682'],
+    ['hard5', '5 Hard sessions done', HD >= 5 ? 'Done' : `${HD} of 5`, HD >= 5, P(HD, 5), ICON.Core, '#FF3B5C']
   ];
   return A.map(([id, t, s, done, p, ic, c]) => ({ id, t, s, done, p, ic, c }));
 }
