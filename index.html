@@ -671,6 +671,27 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 .bl-s { margin-top: 10px; } .bl-s .dl { font-size: 12px; white-space: normal; }
 /*/BL2*/
 /*/BL*/
+/*WT*/
+.wt { position: relative; overflow: hidden; padding: 0 !important; background: #123A7A; border: 1px solid rgba(147,197,253,.25); color: #fff; min-height: 196px; }
+.wt-w { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.wt-w path { transition: d .7s cubic-bezier(.2,.8,.2,1); }
+.wt-in { position: relative; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 14px; min-height: 196px; box-sizing: border-box; }
+.wt-top { display: flex; gap: 12px; align-items: flex-start; }
+.wt-h { flex: 1; min-width: 0; }
+.wt-l { display: flex; align-items: center; gap: 6px; font-size: 15px; color: rgba(255,255,255,.92); } .wt-l svg { width: 18px; height: 18px; flex: none; }
+.wt-n { display: block; font-size: 34px; font-weight: 800; line-height: 1.15; margin-top: 6px; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.wt-sub { display: block; font-size: 13px; color: rgba(255,255,255,.88); margin-top: 2px; }
+.wt-wk { display: flex; gap: 6px; height: 86px; flex: none; }
+.wt-wk div { width: 18px; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; color: rgba(255,255,255,.85); }
+.wt-wk div.t { color: #fff; font-weight: 700; }
+.wt-wk span { position: relative; flex: 1; width: 12px; border-radius: 7px; background: rgba(255,255,255,.22); overflow: hidden; }
+.wt-wk span i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 7px; background: #fff; opacity: .55; }
+.wt-wk div.t span i { opacity: 1; }
+.wt-act { display: flex; gap: 12px; margin-top: auto; }
+.wt-un { width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,.7); display: grid; place-items: center; color: #fff; } .wt-un svg { width: 20px; height: 20px; } .wt-un[hidden] { visibility: hidden; display: grid; }
+.wt-add { flex: 1; height: 44px; border-radius: 22px; background: #fff; color: #123A7A; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 6px; } .wt-add svg { width: 20px; height: 20px; }
+.wt-add:active, .wt-un:active { transform: scale(.97); }
+/*/WT*/
 
 </style>
 </head>
@@ -727,6 +748,23 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 
       <div class="sec"><h3>Today's plan</h3><button id="view-plan">View plan <i data-i="chev"></i></button></div>
       <button class="card feat" id="feat"></button>
+      <!--WT--><div class="card wt" id="wt">
+  <svg class="wt-w" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path id="wt-p1" fill="#1C55AE"/><path id="wt-p2" fill="#2566CC"/></svg>
+  <div class="wt-in">
+    <div class="wt-top">
+      <div class="wt-h" role="status" aria-live="polite">
+        <span class="wt-l"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 2.6C10 2.6 4.6 8.2 4.6 12.2C4.6 15.2 7 17.4 10 17.4C13 17.4 15.4 15.2 15.4 12.2C15.4 8.2 10 2.6 10 2.6Z"/></svg>Water today</span>
+        <b class="wt-n" id="wt-n">0 of 12</b>
+        <span class="wt-sub" id="wt-sub">cups of 250 ml · 3 L goal</span>
+      </div>
+      <div class="wt-wk" id="wt-wk"></div>
+    </div>
+    <div class="wt-act">
+      <button class="wt-un" id="wt-undo" aria-label="Undo a cup" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+      <button class="wt-add" id="wt-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Cup</button>
+    </div>
+  </div>
+</div><!--/WT-->
       <!--MED--><div class="card md" id="md" hidden>
   <div class="md-top">
     <div class="md-cap" aria-hidden="true"><i></i></div>
@@ -1653,7 +1691,7 @@ $('wo-save').onclick = async () => {
   }
   window.ftPush = (a, d) => { setq(q().filter((x) => !(x.a === a && x.d.date === d.date)).concat([{ a, d }])); flush(); };
   window.ftFlush = flush; window.addEventListener('online', flush);
-  window.ftHealthSync = (d) => { flush().then(() => { try { window.ftMedSync && window.ftMedSync(d.med || []); window.ftSugarSync && window.ftSugarSync(d.sugar || []); window.ftBloodSync && window.ftBloodSync(d.blood || []); window.ftLearnSync && window.ftLearnSync(d.learn || []); } catch (e) {} }); };
+  window.ftHealthSync = (d) => { flush().then(() => { try { window.ftMedSync && window.ftMedSync(d.med || []); window.ftSugarSync && window.ftSugarSync(d.sugar || []); window.ftBloodSync && window.ftBloodSync(d.blood || []); window.ftLearnSync && window.ftLearnSync(d.learn || []); window.ftWaterSync && window.ftWaterSync(d.water || []); } catch (e) {} }); };
 })();
 /*/MED*/
 /*MED*/
@@ -1768,6 +1806,49 @@ $('wo-save').onclick = async () => {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) paint(); });
 })();
 /*/SG*/
+/*WT*/
+// Water: cups of 250 ml a day, goal 12 (3 L). Kept on the phone; each day is sent to the sheet ('water' action) and retried until the sheet accepts it.
+(function () {
+  const $ = (id) => document.getElementById(id); if (!$('wt')) return;
+  const GOAL = 12, ML = 250, K = 'ft_wt', KU = 'ft_wt_unsent';
+  const rd = (k, f) => { try { return JSON.parse(localStorage.getItem(k) || '') || f; } catch (e) { return f; } };
+  let log = rd(K, {}), unsent = rd(KU, {});
+  const pad = (n) => String(n).padStart(2, '0'), ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const save = () => { try { localStorage.setItem(K, JSON.stringify(log)); localStorage.setItem(KU, JSON.stringify(unsent)); } catch (e) {} };
+  const wave = (y, shift) => { const L = 260, a = 7; let x = -L + shift, p = 'M' + x + ' ' + y;
+    for (let k = 0; x < 400; k++, x += L / 2) p += ' Q' + (x + L / 4) + ' ' + (y + (k % 2 ? a : -a)) + ' ' + (x + L / 2) + ' ' + y;
+    return p + ' L' + x + ' 200 L' + (-L) + ' 200 Z'; };
+  function paint() {
+    const now = new Date(), t = ymd(now), n = log[t] || 0;
+    const top = 100, base = 192, y = base - Math.min(1, n / GOAL) * (base - top);
+    $('wt-p1').setAttribute('d', wave(y, 0)); $('wt-p2').setAttribute('d', wave(Math.min(195, y + 16), 87));
+    $('wt-n').textContent = n > GOAL ? n + ' cups' : n + ' of ' + GOAL;
+    const left = GOAL - n;
+    $('wt-sub').textContent = n === 0 ? 'cups of 250 ml · 3 L goal' : left > 0 ? (left === 1 ? '1 cup' : left + ' cups') + ' to go · ' + +(n * ML / 1000).toFixed(2) + ' L' : 'Goal met · ' + +(n * ML / 1000).toFixed(2) + ' L';
+    $('wt-undo').hidden = n === 0;
+    let h = ''; for (let i = 6; i >= 0; i--) { const d = new Date(now); d.setDate(d.getDate() - i); const k = ymd(d), v = i === 0 ? n : (log[k] || 0);
+      h += '<div class="' + (i === 0 ? 't' : '') + '" aria-label="' + d.toLocaleDateString('en-IN', { weekday: 'long' }) + ', ' + v + (v === 1 ? ' cup' : ' cups') + '"><span>' + (v > 0 ? '<i style="height:' + Math.max(12, Math.min(100, Math.round(100 * v / GOAL))) + '%"></i>' : '') + '</span>' + 'SMTWTFS'[d.getDay()] + '</div>'; }
+    $('wt-wk').innerHTML = h;
+  }
+  let busy = false;
+  async function flush() {
+    if (busy || typeof getKey !== 'function' || !getKey()) return; busy = true;
+    try { for (const k of Object.keys(unsent).sort()) { const cups = log[k] || 0;
+        let r; try { r = await (await fetch(API + '?a=water&k=' + encodeURIComponent(getKey()) + '&d=' + encodeURIComponent(JSON.stringify({ date: k, cups, ml: cups * ML, goal: GOAL })) + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', redirect: 'follow' })).json(); } catch (e) { break; }
+        if (r && r.ok) { if ((log[k] || 0) === cups) delete unsent[k]; save(); } else break; }
+    } finally { busy = false; }
+  }
+  const change = (dv) => { const t = ymd(new Date()); log[t] = Math.max(0, Math.min(40, (log[t] || 0) + dv)); if (!log[t]) delete log[t];
+    const cut = new Date(); cut.setDate(cut.getDate() - 120); const ck = ymd(cut); Object.keys(log).forEach((k) => { if (k < ck) delete log[k]; });
+    unsent[t] = 1; save(); paint(); clearTimeout(change.tm); change.tm = setTimeout(flush, 1500); try { navigator.vibrate && navigator.vibrate(25); } catch (e) {} };
+  $('wt-add').addEventListener('click', () => change(1));
+  $('wt-undo').addEventListener('click', () => change(-1));
+  window.ftWaterSync = (rows) => { let ch = false; (rows || []).forEach((r) => { const k = r[0], c = +r[1] || 0; if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || unsent[k]) return; if ((log[k] || 0) !== c) { if (c) log[k] = c; else delete log[k]; ch = true; } }); if (ch) { save(); paint(); } };
+  window.addEventListener('online', flush);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { paint(); flush(); } });
+  paint(); setTimeout(flush, 3000);
+})();
+/*/WT*/
 
 /*LR*/
 (function () {
