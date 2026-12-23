@@ -727,6 +727,26 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 .wt-add:active, .wt-un:active { transform: scale(.97); }
 /*/WT*/
 
+/*PGWS*/
+.pgc .k { margin-bottom: 4px; }
+.pgc .pg-big { font-size: 30px; font-weight: 800; letter-spacing: -.5px; line-height: 1.1; } .pgc .pg-big small { font-size: 14px; font-weight: 600; color: var(--t2); margin: 0 4px 0 2px; }
+.pgc .pg-sub { color: var(--t2); font-size: 13px; margin-top: 2px; }
+.pgc svg.pg-ch { display: block; width: 100%; height: auto; margin-top: 10px; overflow: visible; }
+.pgc svg.pg-ch text { font-family: inherit; fill: var(--t2); font-size: 10px; }
+.pgc svg.pg-ch .hit { cursor: pointer; }
+.pg-st { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; } .pg-st div { background: var(--s2); border-radius: 12px; padding: 9px 10px; min-width: 0; } .pg-st b { display: block; font-size: 16px; font-weight: 700; } .pg-st span { font-size: 11px; color: var(--t2); }
+.pg-st.s4 { grid-template-columns: repeat(2, 1fr); }
+.pg-ins { margin-top: 12px; font-size: 13px; line-height: 1.45; color: var(--t2); } .pg-ins b { color: var(--tx); }
+.pg-chips { display: flex; gap: 6px; overflow-x: auto; margin: 8px -2px 10px; padding: 0 2px; scrollbar-width: none; } .pg-chips::-webkit-scrollbar { display: none; }
+.pg-chips button { flex: none; padding: 7px 11px; border-radius: 16px; background: var(--s2); color: var(--t2); font-size: 12px; font-weight: 600; line-height: 1.25; text-align: center; }
+.pg-chips button[aria-pressed=true] { background: var(--tx); color: #fff; } .pg-chips button i { display: block; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .5; margin: 2px auto 0; } .pg-chips button.no i { opacity: 0; }
+.pg-gl { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 10px; } .pg-gl svg { width: 22px; height: 26px; fill: none; stroke: #6FB1F0; stroke-width: 1.8; stroke-linejoin: round; } .pg-gl svg.on { fill: #6FB1F0; } .pg-gl em { font-style: normal; font-size: 12px; font-weight: 700; color: #2E86DE; align-self: center; margin-left: 2px; }
+.pg-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--sep); } .pg-row:first-of-type { border-top: 0; }
+.pg-row .t { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; } .pg-row .t span { display: block; font-size: 12px; font-weight: 400; color: var(--t2); margin-top: 1px; }
+.pg-del { flex: none; padding: 7px 12px; border-radius: 16px; border: 1px solid rgba(211,51,51,.4); color: #D33; font-size: 12px; font-weight: 600; background: transparent; } .pg-del:active { transform: scale(.96); }
+.pg-empty { font-size: 13px; color: var(--t2); padding: 6px 0 2px; }
+/*/PGWS*/
+
 
 /* ===== Strava-style skin: light, flat cards, one orange accent ===== */
 html, body { background: var(--bg); }
@@ -943,7 +963,7 @@ nav.tabs button[aria-selected=true] i { filter: none; }
         <div class="wk2" id="week"></div>
       </div>
 
-    <div class="seg" id="seg" role="tablist"><button aria-selected="true">Journey</button><button>Strength</button><button>Running</button><button>Body</button><!--BL--><button>Blood</button><!--/BL--><button>Awards</button></div>
+    <div class="seg" id="seg" role="tablist"><button aria-selected="true">Journey</button><button>Strength</button><button>Running</button><button>Body</button><!--BL--><button>Blood</button><!--/BL--><button>Water</button><button>Sleep</button><button>Awards</button></div>
     <div class="pager" id="pager">
       <div class="pp">
       <div class="card"><div class="k"><span><i data-i="target" style="color:var(--or)"></i>Your journey</span><span id="j-day"></span></div><div class="big" id="j-big">-</div><div class="sub">lost since 21 Nov</div><div id="c-journey"></div><div class="note" id="n-journey"></div></div>
@@ -971,6 +991,8 @@ nav.tabs button[aria-selected=true] i { filter: none; }
       <div class="card bl" id="bl-chart"></div>
       <p class="bl-foot">Values come from your lab reports and the ranges printed on them. For tracking only; your physician interprets them.</p>
       </div><!--/BL-->
+      <div class="pp" id="wt-pp"><div class="card pgc" id="wt-pg"></div><div class="card pgc" id="wt-en"></div></div>
+      <div class="pp" id="sl-pp"><div class="card pgc" id="sl-pg"></div><div class="card pgc" id="sl-en"></div></div>
       <div class="pp">
       <div class="card"><div class="k"><span><i data-i="trophy" style="color:var(--or)"></i>Awards</span><span id="a-count"></span></div><div class="aw" id="awards"></div></div>
       <!--PR--><div class="card"><div class="k"><span><i data-i="trophy" style="color:var(--or)"></i>Personal records</span><span>Best so far</span></div><div id="pr-list"></div></div><!--/PR-->
@@ -1965,7 +1987,7 @@ $('wo-save').onclick = async () => {
     }
     let h = ''; for (let i = 6; i >= 0; i--) { const d = new Date(now); d.setDate(d.getDate() - i); const k = ymd(d), e = log[k], v = e ? e.h : 0;
       h += '<div class="' + (i === 0 ? 't' : '') + '" aria-label="' + d.toLocaleDateString('en-IN', { weekday: 'long' }) + ', ' + (v ? hmTxt(v)[0] + ' h ' + hmTxt(v)[1] + ' min' : 'no entry') + '"><span>' + (v > 0 ? '<i class="' + (v >= GOAL ? 'ok' : '') + '" style="height:' + Math.max(12, Math.min(100, Math.round(100 * v / 9))) + '%"></i>' : '') + '</span>' + 'SMTWTFS'[d.getDay()] + '</div>'; }
-    $('sl-wk').innerHTML = h;
+    $('sl-wk').innerHTML = h; pg();
   }
   const snap = (k) => hist.push({ at: Date.now(), k: k || null, prev: k && log[k] ? JSON.parse(JSON.stringify(log[k])) : null, cur: cur });
   function undo() {
@@ -1974,6 +1996,48 @@ $('wo-save').onclick = async () => {
     if (a.k) { if (a.prev) log[a.k] = a.prev; else delete log[a.k]; unsent[a.k] = a.prev ? 1 : 'del'; }
     save(); paint(); clearTimeout(put.tm); put.tm = setTimeout(flush, 800); try { navigator.vibrate && navigator.vibrate(25); } catch (x) {}
   }
+
+  // Progress > Sleep: bedtime-to-wake chart for 14 nights, averages, entries of a chosen day (delete any entry)
+  let sel = null;
+  const SH = (d) => d.toLocaleDateString('en-IN', { weekday: 'short' }) + ' ' + d.getDate();
+  const mn = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; }, AX = 1080, off = (hhmm) => Math.max(0, Math.min(AX, (mn(hhmm) - 1080 + 1440) % 1440));
+  const clk = (o) => { const m = Math.round((o + 1080) % 1440), h = Math.floor(m / 60), mi = m % 60, a = h >= 12 ? 'pm' : 'am'; return (h % 12 || 12) + ':' + pad(mi) + ' ' + a; };
+  const dur = (h) => { const [a, b] = hmTxt(h); return a + 'h ' + pad(b) + 'm'; };
+  function pg() {
+    const box = $('sl-pg'), en = $('sl-en'); if (!box || !en) return;
+    const now = new Date(), t = ymd(now), days = []; if (!sel) sel = t;
+    for (let i = 13; i >= 0; i--) { const d = new Date(now); d.setDate(d.getDate() - i); const k = ymd(d); days.push({ k, d, e: log[k] || null }); }
+    const rec = days.slice(7).filter((x) => x.e), n7 = rec.length, avgH = n7 ? rec.reduce((a, x) => a + x.e.h, 0) / n7 : 0;
+    const bo = rec.map((x) => off(x.e.b)), wo = rec.map((x) => off(x.e.w)), mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+    const debt = rec.reduce((a, x) => a + Math.max(0, GOAL - x.e.h), 0), spread = n7 > 1 ? Math.max(...bo) - Math.min(...bo) : 0, met = days.filter((x) => x.e && x.e.h >= GOAL).length;
+    const W = 320, LW = 52, RH = 20, TH = days.length * RH, H = TH + 20, X = (o) => LW + (W - LW) * o / AX;
+    let svg = '<svg class="pg-ch" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Bedtime and wake time for the last 14 nights">';
+    [[240, '10 pm'], [480, '2 am'], [720, '6 am'], [960, '10 am']].forEach(([o, l]) => { svg += '<line x1="' + X(o) + '" x2="' + X(o) + '" y1="0" y2="' + TH + '" stroke="#000" stroke-opacity=".08"/><text x="' + X(o) + '" y="' + (H - 4) + '" text-anchor="middle">' + l + '</text>'; });
+    days.slice().reverse().forEach((x, r) => { const y = r * RH, on = x.k === sel;
+      svg += '<g class="hit" data-k="' + x.k + '"><rect x="0" y="' + y + '" width="' + W + '" height="' + RH + '" fill="' + (on ? 'rgba(91,75,196,.08)' : 'transparent') + '"/><text x="0" y="' + (y + 14) + '" style="' + (on ? 'font-weight:800;fill:#242428' : '') + '">' + (x.k === t ? 'Today' : SH(x.d)) + '</text>';
+      if (x.e) { const a = X(off(x.e.b)), b = X(off(x.e.w)), w = Math.max(6, b - a); svg += '<rect x="' + a + '" y="' + (y + 3) + '" width="' + w + '" height="' + (RH - 6) + '" rx="6" fill="#5B4BC4" opacity="' + (x.e.h >= GOAL ? 1 : .55) + '"/>' + (w > 44 ? '<text x="' + (a + w / 2) + '" y="' + (y + 14) + '" text-anchor="middle" style="fill:#fff;font-weight:700">' + dur(x.e.h) + '</text>' : ''); }
+      svg += '</g>'; });
+    svg += '</svg>';
+    const ins = !n7 ? 'Log a few nights to see your average and bedtime pattern.' : (spread > 60 ? 'Your bedtime moved by <b>' + dur(spread / 60) + '</b> this week. A steadier bedtime is the easiest way to sleep better. ' : 'Your bedtime stayed within <b>' + dur(spread / 60) + '</b> this week, which is steady. ') + (debt > 0.25 ? 'You are <b>' + dur(debt) + '</b> short of 7 h over these nights.' : 'No sleep debt over these nights.');
+    box.innerHTML = '<div class="k"><span><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#5B4BC4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> Sleep</span><span>14 nights</span></div>' +
+      '<div class="pg-big">' + (n7 ? big(avgH) : '-') + '</div><div class="pg-sub">Average of the last 7 nights · goal 7 h</div>' + svg +
+      '<div class="pg-st s4"><div><b>' + (n7 ? clk(mean(bo)) : '-') + '</b><span>Average bedtime</span></div><div><b>' + (n7 ? clk(mean(wo)) : '-') + '</b><span>Average wake-up</span></div><div><b>' + met + ' / 14</b><span>Nights at 7 h or more</span></div><div><b>' + (n7 ? dur(debt) : '-') + '</b><span>Short of 7 h, 7 nights</span></div></div>' +
+      '<div class="pg-ins">' + ins + ' Bars run from bedtime to wake-up; dark bars reached 7 h. Tap a row to see that day.</div>';
+    const e = log[sel], sd = new Date(sel + 'T00:00:00'); let chips = '';
+    days.slice(7).forEach((x) => { chips += '<button data-k="' + x.k + '" aria-pressed="' + (x.k === sel) + '" class="' + (x.e ? '' : 'no') + '">' + (x.k === t ? 'Today' : SH(x.d)) + '<i></i></button>'; });
+    let rows = '';
+    if (e) rows += '<div class="pg-row"><div class="t">' + dur(e.h) + '<span>' + t12(stamp(e.bd, e.b)) + ' to ' + t12(stamp(e.k, e.w)) + '</span></div><button class="pg-del" data-a="del" aria-label="Delete this sleep entry">Delete</button></div>';
+    if (cur && sel === t) rows += '<div class="pg-row"><div class="t">Sleeping now<span>Since ' + t12(new Date(cur)) + '</span></div><button class="pg-del" data-a="cur" aria-label="Cancel this sleep">Cancel</button></div>';
+    en.innerHTML = '<div class="k"><span>' + (sel === t ? 'Today' : sd.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' })) + '</span><span>Woke up this day</span></div><div class="pg-chips">' + chips + '</div>' + (rows || '<div class="pg-empty">No sleep logged for this day.</div>');
+    const sc = en.querySelector('.pg-chips'), pr = sc && sc.querySelector('[aria-pressed=true]'); if (pr) sc.scrollLeft = pr.offsetLeft - sc.clientWidth / 2 + pr.offsetWidth / 2;
+  }
+  document.addEventListener('click', (ev) => {
+    const c = ev.target.closest('#sl-pg .hit, #sl-en .pg-chips button'); if (c) { sel = c.dataset.k; pg(); return; }
+    const b = ev.target.closest('#sl-en .pg-del'); if (!b) return; const k = sel || ymd(new Date());
+    if (b.dataset.a === 'cur') { cur = null; hist = hist.filter((a) => a.k); }
+    else { delete log[k]; unsent[k] = 'del'; hist = hist.filter((a) => a.k !== k); }
+    save(); paint(); clearTimeout(put.tm); put.tm = setTimeout(flush, 800); try { navigator.vibrate && navigator.vibrate(25); } catch (x) {}
+  });
   let busy = false;
   async function flush() {
     if (busy || typeof getKey !== 'function' || !getKey()) return; busy = true;
@@ -1983,7 +2047,7 @@ $('wo-save').onclick = async () => {
     } finally { busy = false; }
   }
   function put(bed, wake, add) {
-    const h = (wake - bed) / 3600000; if (!(h > 0.1 && h < 24)) return false;
+    const h = (wake - bed) / 3600000; if (!(h >= 0.05 && h < 24)) return false;
     const k = ymd(wake); let e = { k, bd: ymd(bed), b: hm(bed), w: hm(wake), h: Math.round(h * 100) / 100 };
     const o = log[k]; snap(k);
     if (add && o) { const ob = stamp(o.bd, o.b); const nb = ob < bed ? ob : bed; e = { k, bd: ymd(nb), b: hm(nb), w: hm(wake), h: Math.round((o.h + h) * 100) / 100 }; }
@@ -1996,7 +2060,7 @@ $('wo-save').onclick = async () => {
     if (!cur) { snap(null); cur = new Date().toISOString(); save(); paint(); try { navigator.vibrate && navigator.vibrate(25); } catch (e) {} return; }
     const bed = new Date(cur), now = new Date();
     if ((now - bed) / 3600000 > 14) { openForm(bed, now); return; }   // forgot to press: confirm the wake time by hand
-    const c0 = cur; cur = null; if (put(bed, now, true)) { hist[hist.length - 1].cur = c0; save(); paint(); } else { snap(null); hist[hist.length - 1].cur = c0; save(); paint(); $('sl-sub').textContent = 'Under 6 min, not saved'; }
+    const c0 = cur; cur = null; if (put(bed, now, true)) { hist[hist.length - 1].cur = c0; save(); paint(); } else { snap(null); hist[hist.length - 1].cur = c0; save(); paint(); $('sl-sub').textContent = 'Under 3 min, not saved'; }
   });
   $('sl-man').addEventListener('click', () => { const w = new Date(); w.setMinutes(0, 0, 0); w.setHours(6); const b = new Date(w); b.setDate(b.getDate() - 1); b.setHours(23); if (new Date() < w) w.setDate(w.getDate() - 1), b.setDate(b.getDate() - 1); openForm(b, w); });
   $('sl-undo').addEventListener('click', undo);
@@ -2038,8 +2102,48 @@ $('wo-save').onclick = async () => {
     $('wt-undo').hidden = n === 0;
     let h = ''; for (let i = 6; i >= 0; i--) { const d = new Date(now); d.setDate(d.getDate() - i); const k = ymd(d), v = i === 0 ? n : (log[k] || 0);
       h += '<div class="' + (i === 0 ? 't' : '') + '" aria-label="' + d.toLocaleDateString('en-IN', { weekday: 'long' }) + ', ' + L(v) + '"><span>' + (v > 0 ? '<i style="height:' + Math.max(12, Math.min(100, Math.round(100 * v / GOAL))) + '%"></i>' : '') + '</span>' + 'SMTWTFS'[d.getDay()] + '</div>'; }
-    $('wt-wk').innerHTML = h;
+    $('wt-wk').innerHTML = h; pg();
   }
+
+  // Progress > Water: 14-day chart, goal days, entries of a chosen day (delete any entry)
+  let sel = null;
+  const DAYN = (d) => d.toLocaleDateString('en-IN', { weekday: 'short' }), SH = (d) => DAYN(d) + ' ' + d.getDate();
+  const GL = (on) => '<svg viewBox="0 0 24 28" class="' + (on ? 'on' : '') + '" aria-hidden="true"><path d="M5 3h14l-1.6 20.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8z"/></svg>';
+  function pg() {
+    const box = $('wt-pg'), en = $('wt-en'); if (!box || !en) return;
+    const now = new Date(), t = ymd(now), days = []; if (!sel) sel = t;
+    for (let i = 13; i >= 0; i--) { const d = new Date(now); d.setDate(d.getDate() - i); const k = ymd(d); days.push({ k, d, v: log[k] || 0 }); }
+    const avg = (a) => a.reduce((x, y) => x + y.v, 0) / a.length, a7 = avg(days.slice(7)), p7 = avg(days.slice(0, 7));
+    const met = days.filter((x) => x.v >= GOAL).length, best = Math.max(...days.map((x) => x.v));
+    let st = 0, i = days[13].v >= GOAL ? 13 : 12; for (; i >= 0 && days[i].v >= GOAL; i--) st++;
+    const W = 320, H = 132, pb = 20, bw = 16, gap = (W - 14 * bw) / 13, mx = Math.max(GOAL * 1.2, best), Y = (v) => (H - pb) - (H - pb - 8) * v / mx;
+    let svg = '<svg class="pg-ch" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Water over the last 14 days">';
+    svg += '<line x1="0" x2="' + W + '" y1="' + Y(GOAL) + '" y2="' + Y(GOAL) + '" stroke="#2E86DE" stroke-opacity=".55" stroke-dasharray="4 4"/><text x="' + W + '" y="' + (Y(GOAL) - 4) + '" text-anchor="end">Goal 3 L</text>';
+    days.forEach((x, n) => { const bx = n * (bw + gap), y = Y(x.v), h = Math.max(x.v ? 3 : 0, (H - pb) - y);
+      svg += '<g class="hit" data-k="' + x.k + '"><rect x="' + (bx - 2) + '" y="0" width="' + (bw + 4) + '" height="' + H + '" fill="transparent"/>' + (x.v ? '<rect x="' + bx + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="5" fill="' + (x.v >= GOAL ? '#2E86DE' : '#A5CFF7') + '"/>' : '<rect x="' + bx + '" y="' + (H - pb - 3) + '" width="' + bw + '" height="3" rx="1.5" fill="#000" opacity=".08"/>') +
+        '<text x="' + (bx + bw / 2) + '" y="' + (H - 5) + '" text-anchor="middle" style="' + (x.k === sel ? 'font-weight:800;fill:#242428' : '') + '">' + 'SMTWTFS'[x.d.getDay()] + '</text>' + (x.k === sel ? '<rect x="' + bx + '" y="' + (H - 2) + '" width="' + bw + '" height="2" rx="1" fill="#242428"/>' : '') + '</g>'; });
+    svg += '</svg>';
+    const dl = p7 > 0 ? a7 - p7 : null, dtxt = dl === null ? '' : Math.abs(dl) < 0.25 ? 'Same as the week before.' : (dl > 0 ? 'Up ' : 'Down ') + L(Math.abs(dl)) + ' a day on the week before.';
+    const tip = a7 >= GOAL ? 'Goal reached on average. Keep it steady.' : 'About ' + L(GOAL - a7) + ' a day short of 3 L. A 500 ml bottle after each meal closes most of it.';
+    box.innerHTML = '<div class="k"><span><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#2E86DE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.3 6 10.5a6 6 0 0 1-12 0C6 9.300 12 3 12 3z"/></svg> Water</span><span>14 days</span></div>' +
+      '<div class="pg-big">' + L(a7).replace(' L', '') + '<small>L a day</small></div><div class="pg-sub">Average of the last 7 days</div>' + svg +
+      '<div class="pg-st"><div><b>' + met + '<small style="font-size:11px;font-weight:600;color:var(--t2)"> / 14</small></b><span>Goal days</span></div><div><b>' + st + '</b><span>Goal streak</span></div><div><b>' + L(best) + '</b><span>Best day</span></div></div>' +
+      '<div class="pg-ins"><b>' + (dtxt || 'Keep logging to see the trend.') + '</b> ' + tip + ' Tap a bar to see that day.</div>';
+    // entries of the chosen day
+    const n = log[sel] || 0, h = (hist[sel] || []).slice(), sum = h.reduce((x, y) => x + y, 0), rem = n - sum, sd = new Date(sel + 'T00:00:00');
+    let chips = ''; days.slice(7).forEach((x) => { chips += '<button data-k="' + x.k + '" aria-pressed="' + (x.k === sel) + '" class="' + (x.v ? '' : 'no') + '">' + (x.k === t ? 'Today' : SH(x.d)) + '<i></i></button>'; });
+    let gl = ''; for (let g = 0; g < Math.min(GOAL, Math.max(n, 0) + 0, GOAL); g++) gl += GL(true); for (let g = Math.min(n, GOAL); g < GOAL; g++) gl += GL(false); if (n > GOAL) gl += '<em>+' + L(n - GOAL) + '</em>';
+    let rows = ''; h.forEach((u, ix) => { rows += '<div class="pg-row"><div class="t">' + (u === 2 ? 'Bottle 500 ml' : u === 1 ? 'Glass 250 ml' : (u * ML) + ' ml') + '<span>Entry ' + (ix + 1) + '</span></div><button class="pg-del" data-i="' + ix + '" aria-label="Delete this entry">Delete</button></div>'; });
+    if (rem > 0) rows += '<div class="pg-row"><div class="t">' + L(rem) + ' logged earlier<span>Total from before, no separate drinks</span></div><button class="pg-del" data-i="r" aria-label="Delete this total">Delete</button></div>';
+    en.innerHTML = '<div class="k"><span>' + (sel === t ? 'Today' : sd.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' })) + '</span><span>' + L(n) + ' of 3 L</span></div><div class="pg-chips">' + chips + '</div><div class="pg-gl" aria-hidden="true">' + gl + '</div>' + (rows || '<div class="pg-empty">No water logged this day.</div>');
+    const sc = en.querySelector('.pg-chips'), pr = sc && sc.querySelector('[aria-pressed=true]'); if (pr) sc.scrollLeft = pr.offsetLeft - sc.clientWidth / 2 + pr.offsetWidth / 2;
+  }
+  document.addEventListener('click', (e) => {
+    const c = e.target.closest('#wt-pg .hit, #wt-en .pg-chips button'); if (c) { sel = c.dataset.k; pg(); return; }
+    const b = e.target.closest('#wt-en .pg-del'); if (!b) return; const k = sel || ymd(new Date()), h = hist[k] || [];
+    if (b.dataset.i === 'r') log[k] = Math.max(0, (log[k] || 0) - Math.max(0, (log[k] || 0) - h.reduce((x, y) => x + y, 0))); else { const u = h.splice(+b.dataset.i, 1)[0] || 0; log[k] = Math.max(0, (log[k] || 0) - u); }
+    if (!log[k]) { delete log[k]; delete hist[k]; } unsent[k] = 1; save(); paint(); clearTimeout(change.tm); change.tm = setTimeout(flush, 800); try { navigator.vibrate && navigator.vibrate(25); } catch (x) {}
+  });
   let busy = false;
   async function flush() {
     if (busy || typeof getKey !== 'function' || !getKey()) return; busy = true;
