@@ -865,6 +865,7 @@ nav.tabs button[aria-selected=true] i { filter: none; }
     <div class="sl-act" id="sl-act">
       <button class="sl-go" id="sl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span id="sl-go-t">Going to sleep</span></button>
       <button class="sl-man" id="sl-man">Add manually</button>
+      <button class="sl-man" id="sl-undo" hidden>Undo</button>
     </div>
     <div class="sl-f" id="sl-f" hidden>
       <div class="r v"><label>Went to bed<input type="datetime-local" id="sl-b"></label><label>Woke up<input type="datetime-local" id="sl-w"></label></div>
@@ -1935,20 +1936,21 @@ $('wo-save').onclick = async () => {
 // Sleep: press "Going to sleep" at bedtime and "I woke up" in the morning, or add a night by hand. One entry per wake-up date; each is sent to the sheet ('sleep' action: date, bed, wake, hours) and retried until the sheet accepts it.
 (function () {
   const $ = (id) => document.getElementById(id); if (!$('sl')) return;
-  const GOAL = 7, K = 'ft_sl', KU = 'ft_sl_unsent', KC = 'ft_sl_cur';
+  const GOAL = 7, K = 'ft_sl', KU = 'ft_sl_unsent', KC = 'ft_sl_cur', KH = 'ft_sl_hist';
   const rd = (k, f) => { try { return JSON.parse(localStorage.getItem(k) || '') || f; } catch (e) { return f; } };
-  let log = rd(K, {}), unsent = rd(KU, {}), cur = rd(KC, null);
+  let log = rd(K, {}), unsent = rd(KU, {}), cur = rd(KC, null), hist = rd(KH, []);
   const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>', SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
   const pad = (n) => String(n).padStart(2, '0'), ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   const hm = (d) => pad(d.getHours()) + ':' + pad(d.getMinutes());
   const loc = (d) => ymd(d) + 'T' + hm(d);
   const t12 = (d) => { let h = d.getHours(); const m = pad(d.getMinutes()), a = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return h + ':' + m + ' ' + a; };
-  const save = () => { try { localStorage.setItem(K, JSON.stringify(log)); localStorage.setItem(KU, JSON.stringify(unsent)); localStorage.setItem(KC, JSON.stringify(cur)); } catch (e) {} };
+  const save = () => { try { localStorage.setItem(K, JSON.stringify(log)); localStorage.setItem(KU, JSON.stringify(unsent)); localStorage.setItem(KC, JSON.stringify(cur)); localStorage.setItem(KH, JSON.stringify(hist.slice(-10))); } catch (e) {} };
   const hmTxt = (h) => { const m = Math.round(h * 60); return [Math.floor(m / 60), m % 60]; };
   const big = (h) => { const [a, b] = hmTxt(h); return a + '<small>h</small>' + pad(b) + '<small>m</small>'; };
   const stamp = (k, hhmm) => { const [y, mo, d] = k.split('-').map(Number), [h, mi] = hhmm.split(':').map(Number); return new Date(y, mo - 1, d, h, mi); };
   function paint() {
     const now = new Date(), t = ymd(now), on = !!cur;
+    hist = hist.filter((a) => Date.now() - a.at < 864e5); $('sl-undo').hidden = !hist.length;
     $('sl').classList.toggle('on', on);
     $('sl-go').innerHTML = (on ? SUN : MOON) + '<span>' + (on ? 'I woke up' : 'Going to sleep') + '</span>';
     if (on) {
@@ -1965,18 +1967,25 @@ $('wo-save').onclick = async () => {
       h += '<div class="' + (i === 0 ? 't' : '') + '" aria-label="' + d.toLocaleDateString('en-IN', { weekday: 'long' }) + ', ' + (v ? hmTxt(v)[0] + ' h ' + hmTxt(v)[1] + ' min' : 'no entry') + '"><span>' + (v > 0 ? '<i class="' + (v >= GOAL ? 'ok' : '') + '" style="height:' + Math.max(12, Math.min(100, Math.round(100 * v / 9))) + '%"></i>' : '') + '</span>' + 'SMTWTFS'[d.getDay()] + '</div>'; }
     $('sl-wk').innerHTML = h;
   }
+  const snap = (k) => hist.push({ at: Date.now(), k: k || null, prev: k && log[k] ? JSON.parse(JSON.stringify(log[k])) : null, cur: cur });
+  function undo() {
+    const a = hist.pop(); if (!a) return;
+    cur = a.cur;
+    if (a.k) { if (a.prev) log[a.k] = a.prev; else delete log[a.k]; unsent[a.k] = a.prev ? 1 : 'del'; }
+    save(); paint(); clearTimeout(put.tm); put.tm = setTimeout(flush, 800); try { navigator.vibrate && navigator.vibrate(25); } catch (x) {}
+  }
   let busy = false;
   async function flush() {
     if (busy || typeof getKey !== 'function' || !getKey()) return; busy = true;
-    try { for (const k of Object.keys(unsent).sort()) { const e = log[k]; if (!e) { delete unsent[k]; save(); continue; }
+    try { for (const k of Object.keys(unsent).sort()) { const e = unsent[k] === 'del' ? { bd: k, b: '00:00', w: '00:00', h: 0 } : log[k]; if (!e) { delete unsent[k]; save(); continue; }
         let r; try { r = await (await fetch(API + '?a=sleep&k=' + encodeURIComponent(getKey()) + '&d=' + encodeURIComponent(JSON.stringify({ date: k, bedDate: e.bd, bed: e.b, wake: e.w, hours: e.h })) + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', redirect: 'follow' })).json(); } catch (x) { break; }
-        if (r && r.ok) { if (log[k] === e) delete unsent[k]; save(); } else break; }
+        if (r && r.ok) { if (unsent[k] === 'del' || log[k] === e) delete unsent[k]; save(); } else break; }
     } finally { busy = false; }
   }
   function put(bed, wake, add) {
     const h = (wake - bed) / 3600000; if (!(h > 0.1 && h < 24)) return false;
     const k = ymd(wake); let e = { k, bd: ymd(bed), b: hm(bed), w: hm(wake), h: Math.round(h * 100) / 100 };
-    const o = log[k];
+    const o = log[k]; snap(k);
     if (add && o) { const ob = stamp(o.bd, o.b); const nb = ob < bed ? ob : bed; e = { k, bd: ymd(nb), b: hm(nb), w: hm(wake), h: Math.round((o.h + h) * 100) / 100 }; }
     log[k] = e; unsent[k] = 1;
     const cut = new Date(); cut.setDate(cut.getDate() - 120); const ck = ymd(cut); Object.keys(log).forEach((x) => { if (x < ck) delete log[x]; });
@@ -1984,17 +1993,18 @@ $('wo-save').onclick = async () => {
   }
   function openForm(bed, wake) { $('sl-b').value = loc(bed); $('sl-w').value = loc(wake); $('sl-f').hidden = false; $('sl-act').hidden = true; }
   $('sl-go').addEventListener('click', () => {
-    if (!cur) { cur = new Date().toISOString(); save(); paint(); try { navigator.vibrate && navigator.vibrate(25); } catch (e) {} return; }
+    if (!cur) { snap(null); cur = new Date().toISOString(); save(); paint(); try { navigator.vibrate && navigator.vibrate(25); } catch (e) {} return; }
     const bed = new Date(cur), now = new Date();
     if ((now - bed) / 3600000 > 14) { openForm(bed, now); return; }   // forgot to press: confirm the wake time by hand
-    if (put(bed, now, true)) { cur = null; save(); paint(); }
+    const c0 = cur; cur = null; if (put(bed, now, true)) { hist[hist.length - 1].cur = c0; save(); paint(); } else cur = c0;
   });
   $('sl-man').addEventListener('click', () => { const w = new Date(); w.setMinutes(0, 0, 0); w.setHours(6); const b = new Date(w); b.setDate(b.getDate() - 1); b.setHours(23); if (new Date() < w) w.setDate(w.getDate() - 1), b.setDate(b.getDate() - 1); openForm(b, w); });
+  $('sl-undo').addEventListener('click', undo);
   $('sl-cx').addEventListener('click', () => { $('sl-f').hidden = true; $('sl-act').hidden = false; });
   $('sl-sv').addEventListener('click', () => {
     const b = new Date($('sl-b').value), w = new Date($('sl-w').value);
     if (isNaN(b) || isNaN(w) || !put(b, w, false)) { $('sl-w').style.borderColor = '#D33'; return; }
-    $('sl-w').style.borderColor = ''; cur = null; save(); $('sl-f').hidden = true; $('sl-act').hidden = false; paint(); });
+    $('sl-w').style.borderColor = ''; hist[hist.length - 1].cur = cur; cur = null; save(); $('sl-f').hidden = true; $('sl-act').hidden = false; paint(); });
   window.ftSleepSync = (rows) => { let ch = false; (rows || []).forEach((r) => { const k = r[0], bed = String(r[1] || ''), wake = String(r[2] || ''), h = +r[3] || 0; if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || unsent[k] || !/^\d{1,2}:\d{2}$/.test(bed) || !/^\d{1,2}:\d{2}$/.test(wake) || !h) return;
       const w = stamp(k, wake), b = new Date(w.getTime() - h * 3600000), o = log[k]; if (!o || o.h !== h || o.b !== hm(b)) { log[k] = { k, bd: ymd(b), b: hm(b), w: wake, h }; ch = true; } }); if (ch) { save(); paint(); } };
   window.addEventListener('online', flush);
