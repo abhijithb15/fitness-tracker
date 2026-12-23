@@ -1152,6 +1152,7 @@ function build(d) {
   if (q['Today km'] != null) t.km = num(q['Today km']);
   if (q['Today calories (est.)'] != null) t.kcal = Math.max(t.kcal, num(q['Today calories (est.)']));
   if (q['Today steps (est.)'] != null) t.steps = Math.max(t.steps, num(q['Today steps (est.)']));
+  try { window.ftWaterKcal && window.ftWaterKcal(t.kcal); } catch (e) {}
 
   // Plan for the coming days
   let week = Array.isArray(d.week) ? d.week.map(([k, rows]) => [k, rows || []]) : null;
@@ -2081,27 +2082,32 @@ $('wo-save').onclick = async () => {
 // Water: counted in 250 ml units, goal 10 (2.5 L). A glass is 1 unit (250 ml), a hospital bottle is 2 (500 ml). Kept on the phone; each day is sent to the sheet ('water' action: cups, ml, goal) and retried until the sheet accepts it.
 (function () {
   const $ = (id) => document.getElementById(id); if (!$('wt')) return;
-  const GOAL = 10, ML = 250, K = 'ft_wt', KU = 'ft_wt_unsent', KH = 'ft_wt_hist';
-  const rd = (k, f) => { try { return JSON.parse(localStorage.getItem(k) || '') || f; } catch (e) { return f; } };
-  let log = rd(K, {}), unsent = rd(KU, {}), hist = rd(KH, {});
+  const BASE = 10, ML = 250, K = 'ft_wt', KU = 'ft_wt_unsent', KH = 'ft_wt_hist', KG = 'ft_wt_goal';
   const pad = (n) => String(n).padStart(2, '0'), ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-  const save = () => { try { localStorage.setItem(K, JSON.stringify(log)); localStorage.setItem(KU, JSON.stringify(unsent)); localStorage.setItem(KH, JSON.stringify(hist)); } catch (e) {} };
+  const rd = (k, f) => { try { return JSON.parse(localStorage.getItem(k) || '') || f; } catch (e) { return f; } };
+  let log = rd(K, {}), unsent = rd(KU, {}), hist = rd(KH, {}), goals = rd(KG, {});
+  let GD = ymd(new Date()), GOAL = Math.max(BASE, goals[GD] || BASE);
+  const roll = () => { const t = ymd(new Date()); if (t !== GD) { GD = t; GOAL = Math.max(BASE, goals[t] || BASE); } };
+  const gl = (k) => { roll(); return k === GD ? GOAL : goals[k] || BASE; };
+  // Goal follows the day's exercise: 2.5 L, plus 250 ml for every ~200 kcal burned (up to +1 L). It only goes up during the day and is kept for each day.
+  window.ftWaterKcal = (kcal) => { roll(); const t = GD, ex = Math.min(4, Math.round((+kcal || 0) / 200)), g = Math.max(GOAL, BASE + ex); if (g !== GOAL || goals[t] !== g) { GOAL = g; goals[t] = g; const cut = new Date(); cut.setDate(cut.getDate() - 120); const ck = ymd(cut); Object.keys(goals).forEach((x) => { if (x < ck) delete goals[x]; }); unsent[t] = unsent[t] || (log[t] ? 1 : 0); if (!unsent[t]) delete unsent[t]; save(); paint(); } };
+  const save = () => { try { localStorage.setItem(K, JSON.stringify(log)); localStorage.setItem(KU, JSON.stringify(unsent)); localStorage.setItem(KH, JSON.stringify(hist)); localStorage.setItem(KG, JSON.stringify(goals)); } catch (e) {} };
   const L = (u) => +(u * ML / 1000).toFixed(2) + ' L';
   const wave = (y, shift) => { const W = 260, a = 7; let x = -W + shift, p = 'M' + x + ' ' + y;
     for (let k = 0; x < 400; k++, x += W / 2) p += ' Q' + (x + W / 4) + ' ' + (y + (k % 2 ? a : -a)) + ' ' + (x + W / 2) + ' ' + y;
     return p + ' L' + x + ' 210 L' + (-W) + ' 210 Z'; };
   function paint() {
-    const now = new Date(), t = ymd(now), n = log[t] || 0, f = Math.min(1, n / GOAL), full = n >= GOAL;
+    roll(); const now = new Date(), t = ymd(now), n = log[t] || 0, f = Math.min(1, n / GOAL), full = n >= GOAL;
     // empty card = pale; the water rises with every drink and fills the whole card at the goal
     const y = 206 - f * 222;
     $('wt-p1').setAttribute('d', wave(y, 0)); $('wt-p2').setAttribute('d', wave(y + 14 * (1 - f), 87));
     $('wt').classList.toggle('full', full);
     $('wt-n').textContent = L(n);
     const left = GOAL - n;
-    $('wt-sub').textContent = n === 0 ? '2.5 L goal · 10 glasses' : left > 0 ? L(left) + ' to go · 2.5 L goal' : 'Goal met · 2.5 L goal';
+    $('wt-sub').textContent = (n === 0 ? L(GOAL) + ' goal · ' + GOAL + ' glasses' : left > 0 ? L(left) + ' to go · ' + L(GOAL) + ' goal' : 'Goal met · ' + L(GOAL) + ' goal') + (GOAL > BASE ? ' (+' + L(GOAL - BASE) + ' for exercise)' : '');
     $('wt-undo').hidden = n === 0;
     let h = ''; for (let i = 6; i >= 0; i--) { const d = new Date(now); d.setDate(d.getDate() - i); const k = ymd(d), v = i === 0 ? n : (log[k] || 0);
-      h += '<div class="' + (i === 0 ? 't' : '') + '" aria-label="' + d.toLocaleDateString('en-IN', { weekday: 'long' }) + ', ' + L(v) + '"><span>' + (v > 0 ? '<i style="height:' + Math.max(12, Math.min(100, Math.round(100 * v / GOAL))) + '%"></i>' : '') + '</span>' + 'SMTWTFS'[d.getDay()] + '</div>'; }
+      h += '<div class="' + (i === 0 ? 't' : '') + '" aria-label="' + d.toLocaleDateString('en-IN', { weekday: 'long' }) + ', ' + L(v) + '"><span>' + (v > 0 ? '<i style="height:' + Math.max(12, Math.min(100, Math.round(100 * v / gl(k)))) + '%"></i>' : '') + '</span>' + 'SMTWTFS'[d.getDay()] + '</div>'; }
     $('wt-wk').innerHTML = h; pg();
   }
 
@@ -2114,17 +2120,17 @@ $('wo-save').onclick = async () => {
     const now = new Date(), t = ymd(now), days = []; if (!sel) sel = t;
     for (let i = 13; i >= 0; i--) { const d = new Date(now); d.setDate(d.getDate() - i); const k = ymd(d); days.push({ k, d, v: log[k] || 0 }); }
     const avg = (a) => a.reduce((x, y) => x + y.v, 0) / a.length, a7 = avg(days.slice(7)), p7 = avg(days.slice(0, 7));
-    const met = days.filter((x) => x.v >= GOAL).length, best = Math.max(...days.map((x) => x.v));
-    let st = 0, i = days[13].v >= GOAL ? 13 : 12; for (; i >= 0 && days[i].v >= GOAL; i--) st++;
-    const W = 320, H = 132, pb = 20, bw = 16, gap = (W - 14 * bw) / 13, mx = Math.max(GOAL * 1.2, best), Y = (v) => (H - pb) - (H - pb - 8) * v / mx;
+    const met = days.filter((x) => x.v >= gl(x.k)).length, best = Math.max(...days.map((x) => x.v));
+    let st = 0, i = days[13].v >= gl(days[13].k) ? 13 : 12; for (; i >= 0 && days[i].v >= gl(days[i].k); i--) st++;
+    const W = 320, H = 132, pb = 20, bw = 16, gap = (W - 14 * bw) / 13, mx = Math.max(Math.max(...days.map((x) => gl(x.k))) * 1.2, best), Y = (v) => (H - pb) - (H - pb - 8) * v / mx;
     let svg = '<svg class="pg-ch" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Water over the last 14 days">';
-    svg += '<line x1="0" x2="' + W + '" y1="' + Y(GOAL) + '" y2="' + Y(GOAL) + '" stroke="#2E86DE" stroke-opacity=".55" stroke-dasharray="4 4"/><text x="' + W + '" y="' + (Y(GOAL) - 4) + '" text-anchor="end">Goal 2.5 L</text>';
+    svg += '<text x="' + W + '" y="8" text-anchor="end">Dash = that day\'s goal</text>';
     days.forEach((x, n) => { const bx = n * (bw + gap), y = Y(x.v), h = Math.max(x.v ? 3 : 0, (H - pb) - y);
-      svg += '<g class="hit" data-k="' + x.k + '"><rect x="' + (bx - 2) + '" y="0" width="' + (bw + 4) + '" height="' + H + '" fill="transparent"/>' + (x.v ? '<rect x="' + bx + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="5" fill="' + (x.v >= GOAL ? '#2E86DE' : '#A5CFF7') + '"/>' : '<rect x="' + bx + '" y="' + (H - pb - 3) + '" width="' + bw + '" height="3" rx="1.5" fill="#000" opacity=".08"/>') +
-        '<text x="' + (bx + bw / 2) + '" y="' + (H - 5) + '" text-anchor="middle" style="' + (x.k === sel ? 'font-weight:800;fill:#242428' : '') + '">' + 'SMTWTFS'[x.d.getDay()] + '</text>' + (x.k === sel ? '<rect x="' + bx + '" y="' + (H - 2) + '" width="' + bw + '" height="2" rx="1" fill="#242428"/>' : '') + '</g>'; });
+      svg += '<g class="hit" data-k="' + x.k + '"><rect x="' + (bx - 2) + '" y="0" width="' + (bw + 4) + '" height="' + H + '" fill="transparent"/>' + (x.v ? '<rect x="' + bx + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="5" fill="' + (x.v >= gl(x.k) ? '#2E86DE' : '#A5CFF7') + '"/>' : '<rect x="' + bx + '" y="' + (H - pb - 3) + '" width="' + bw + '" height="3" rx="1.5" fill="#000" opacity=".08"/>') +
+        '<line x1="' + (bx - 3) + '" x2="' + (bx + bw + 3) + '" y1="' + Y(gl(x.k)) + '" y2="' + Y(gl(x.k)) + '" stroke="#0B2A57" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="3 2"/>' + '<text x="' + (bx + bw / 2) + '" y="' + (H - 5) + '" text-anchor="middle" style="' + (x.k === sel ? 'font-weight:800;fill:#242428' : '') + '">' + 'SMTWTFS'[x.d.getDay()] + '</text>' + (x.k === sel ? '<rect x="' + bx + '" y="' + (H - 2) + '" width="' + bw + '" height="2" rx="1" fill="#242428"/>' : '') + '</g>'; });
     svg += '</svg>';
     const dl = p7 > 0 ? a7 - p7 : null, dtxt = dl === null ? '' : Math.abs(dl) < 0.25 ? 'Same as the week before.' : (dl > 0 ? 'Up ' : 'Down ') + L(Math.abs(dl)) + ' a day on the week before.';
-    const tip = a7 >= GOAL ? 'Goal reached on average. Keep it steady.' : 'About ' + L(GOAL - a7) + ' a day short of 2.5 L. A 500 ml bottle after each meal closes most of it.';
+    const ga = days.slice(7).reduce((x, y) => x + gl(y.k), 0) / 7, tip = a7 >= ga ? 'Goal reached on average. Keep it steady.' : 'About ' + L(ga - a7) + ' a day short of your goal. A 500 ml bottle after each meal closes most of it.';
     box.innerHTML = '<div class="k"><span><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#2E86DE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.3 6 10.5a6 6 0 0 1-12 0C6 9.300 12 3 12 3z"/></svg> Water</span><span>14 days</span></div>' +
       '<div class="pg-big">' + L(a7).replace(' L', '') + '<small>L a day</small></div><div class="pg-sub">Average of the last 7 days</div>' + svg +
       '<div class="pg-st"><div><b>' + met + '<small style="font-size:11px;font-weight:600;color:var(--t2)"> / 14</small></b><span>Goal days</span></div><div><b>' + st + '</b><span>Goal streak</span></div><div><b>' + L(best) + '</b><span>Best day</span></div></div>' +
@@ -2132,10 +2138,10 @@ $('wo-save').onclick = async () => {
     // entries of the chosen day
     const n = log[sel] || 0, h = (hist[sel] || []).slice(), sum = h.reduce((x, y) => x + y, 0), rem = n - sum, sd = new Date(sel + 'T00:00:00');
     let chips = ''; days.slice(7).forEach((x) => { chips += '<button data-k="' + x.k + '" aria-pressed="' + (x.k === sel) + '" class="' + (x.v ? '' : 'no') + '">' + (x.k === t ? 'Today' : SH(x.d)) + '<i></i></button>'; });
-    let gl = ''; for (let g = 0; g < Math.min(GOAL, Math.max(n, 0) + 0, GOAL); g++) gl += GL(true); for (let g = Math.min(n, GOAL); g < GOAL; g++) gl += GL(false); if (n > GOAL) gl += '<em>+' + L(n - GOAL) + '</em>';
+    const gs = gl(sel); let gls = ''; for (let g = 0; g < Math.min(n, gs); g++) gls += GL(true); for (let g = Math.min(n, gs); g < gs; g++) gls += GL(false); if (n > gs) gls += '<em>+' + L(n - gs) + '</em>';
     let rows = ''; h.forEach((u, ix) => { rows += '<div class="pg-row"><div class="t">' + (u === 2 ? 'Bottle 500 ml' : u === 1 ? 'Glass 250 ml' : (u * ML) + ' ml') + '<span>Entry ' + (ix + 1) + '</span></div><button class="pg-del" data-i="' + ix + '" aria-label="Delete this entry">Delete</button></div>'; });
     if (rem > 0) rows += '<div class="pg-row"><div class="t">' + L(rem) + ' logged earlier<span>Total from before, no separate drinks</span></div><button class="pg-del" data-i="r" aria-label="Delete this total">Delete</button></div>';
-    en.innerHTML = '<div class="k"><span>' + (sel === t ? 'Today' : sd.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' })) + '</span><span>' + L(n) + ' of 2.5 L</span></div><div class="pg-chips">' + chips + '</div><div class="pg-gl" aria-hidden="true">' + gl + '</div>' + (rows || '<div class="pg-empty">No water logged this day.</div>');
+    en.innerHTML = '<div class="k"><span>' + (sel === t ? 'Today' : sd.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' })) + '</span><span>' + L(n) + ' of ' + L(gl(sel)) + '</span></div><div class="pg-chips">' + chips + '</div><div class="pg-gl" aria-hidden="true">' + gls + '</div>' + (rows || '<div class="pg-empty">No water logged this day.</div>');
     const sc = en.querySelector('.pg-chips'), pr = sc && sc.querySelector('[aria-pressed=true]'); if (pr) sc.scrollLeft = pr.offsetLeft - sc.clientWidth / 2 + pr.offsetWidth / 2;
   }
   document.addEventListener('click', (e) => {
@@ -2148,7 +2154,7 @@ $('wo-save').onclick = async () => {
   async function flush() {
     if (busy || typeof getKey !== 'function' || !getKey()) return; busy = true;
     try { for (const k of Object.keys(unsent).sort()) { const cups = log[k] || 0;
-        let r; try { r = await (await fetch(API + '?a=water&k=' + encodeURIComponent(getKey()) + '&d=' + encodeURIComponent(JSON.stringify({ date: k, cups, ml: cups * ML, goal: GOAL })) + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', redirect: 'follow' })).json(); } catch (e) { break; }
+        let r; try { r = await (await fetch(API + '?a=water&k=' + encodeURIComponent(getKey()) + '&d=' + encodeURIComponent(JSON.stringify({ date: k, cups, ml: cups * ML, goal: gl(k) })) + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', redirect: 'follow' })).json(); } catch (e) { break; }
         if (r && r.ok) { if ((log[k] || 0) === cups) delete unsent[k]; save(); } else break; }
     } finally { busy = false; }
   }
