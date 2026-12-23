@@ -680,6 +680,7 @@ body.loading .card::after, body.loading .wj::after { content: ''; position: abso
 .sl-l { display: flex; align-items: center; gap: 6px; font-size: 15px; opacity: .8; } .sl-l svg { width: 18px; height: 18px; flex: none; }
 .sl-n { display: block; font-size: 34px; font-weight: 800; line-height: 1.15; margin-top: 6px; font-variant-numeric: tabular-nums; letter-spacing: 0; }
 .sl-n small { font-size: 16px; font-weight: 600; opacity: .75; margin: 0 5px 0 2px; }
+.sl-sc { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 2px 9px; border-radius: 11px; font-size: 12px; font-weight: 700; font-style: normal; letter-spacing: 0; line-height: 1.4; color: #fff; background: #16A34A; } .sl-sc.m { background: #D97706; } .sl-sc.l { background: #DC2626; }
 .sl-sub { display: block; font-size: 13px; opacity: .8; margin-top: 2px; }
 .sl-wk { display: flex; gap: 6px; height: 86px; flex: none; }
 .sl-wk div { width: 18px; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; opacity: .8; }
@@ -1971,6 +1972,9 @@ $('wo-save').onclick = async () => {
   const hmTxt = (h) => { const m = Math.round(h * 60); return [Math.floor(m / 60), m % 60]; };
   const big = (h) => { const [a, b] = hmTxt(h); return a + '<small>h</small>' + pad(b) + '<small>m</small>'; };
   const stamp = (k, hhmm) => { const [y, mo, d] = k.split('-').map(Number), [h, mi] = hhmm.split(':').map(Number); return new Date(y, mo - 1, d, h, mi); };
+  // Sleep score (0-100): up to 70 for hours (7 h = full) + up to 30 for bedtime (full if before 11 pm, minus 1 point per 4 min later)
+  const score = (e) => { const bm = (() => { const [h, m] = e.b.split(':').map(Number); return (h * 60 + m - 1080 + 1440) % 1440; })(); return Math.round(70 * Math.min(1, e.h / GOAL) + 30 - Math.min(30, Math.max(0, bm - 300) / 4)); };
+  const scEl = (e) => { const v = score(e); return '<i class="sl-sc' + (v >= 80 ? '' : v >= 60 ? ' m' : ' l') + '" title="Sleep score">' + v + '</i>'; };
   function paint() {
     const now = new Date(), t = ymd(now), on = !!cur;
     hist = hist.filter((a) => Date.now() - a.at < 864e5); $('sl-undo').hidden = !hist.length;
@@ -1982,7 +1986,7 @@ $('wo-save').onclick = async () => {
     } else {
       const ks = Object.keys(log).sort(), last = ks.length ? log[ks[ks.length - 1]] : null;
       if (last) { const [bd, wk] = [stamp(last.bd, last.b), stamp(last.k, last.w)];
-        $('sl-n').innerHTML = big(last.h); const d = last.h - GOAL;
+        $('sl-n').innerHTML = big(last.h) + scEl(last); const d = last.h - GOAL;
         $('sl-sub').textContent = 'Last night · ' + t12(bd) + ' to ' + t12(wk) + (d >= 0 ? ' · goal met' : ' · ' + Math.round(-d * 60) + ' min short'); }
       else { $('sl-n').innerHTML = '-'; $('sl-sub').textContent = 'Press when you go to bed'; }
     }
@@ -2023,11 +2027,11 @@ $('wo-save').onclick = async () => {
     box.innerHTML = '<div class="k"><span><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#5B4BC4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> Sleep</span><span>14 nights</span></div>' +
       '<div class="pg-big">' + (n7 ? big(avgH) : '-') + '</div><div class="pg-sub">Average of the last 7 nights · goal 7 h</div>' + svg +
       '<div class="pg-st s4"><div><b>' + (n7 ? clk(mean(bo)) : '-') + '</b><span>Average bedtime</span></div><div><b>' + (n7 ? clk(mean(wo)) : '-') + '</b><span>Average wake-up</span></div><div><b>' + met + ' / 14</b><span>Nights at 7 h or more</span></div><div><b>' + (n7 ? dur(debt) : '-') + '</b><span>Short of 7 h, 7 nights</span></div></div>' +
-      '<div class="pg-ins">' + ins + ' Bars run from bedtime to wake-up; dark bars reached 7 h. Tap a row to see that day.</div>';
+      '<div class="pg-ins">' + ins + ' Bars run from bedtime to wake-up; dark bars reached 7 h. Score: up to 70 for hours (7 h is full) and up to 30 for bedtime (full before 11 pm). Tap a row to see that day.</div>';
     const e = log[sel], sd = new Date(sel + 'T00:00:00'); let chips = '';
     days.slice(7).forEach((x) => { chips += '<button data-k="' + x.k + '" aria-pressed="' + (x.k === sel) + '" class="' + (x.e ? '' : 'no') + '">' + (x.k === t ? 'Today' : SH(x.d)) + '<i></i></button>'; });
     let rows = '';
-    if (e) rows += '<div class="pg-row"><div class="t">' + dur(e.h) + '<span>' + t12(stamp(e.bd, e.b)) + ' to ' + t12(stamp(e.k, e.w)) + '</span></div><button class="pg-del" data-a="del" aria-label="Delete this sleep entry">Delete</button></div>';
+    if (e) rows += '<div class="pg-row"><div class="t">' + dur(e.h) + ' · score ' + score(e) + '<span>' + t12(stamp(e.bd, e.b)) + ' to ' + t12(stamp(e.k, e.w)) + '</span></div><button class="pg-del" data-a="del" aria-label="Delete this sleep entry">Delete</button></div>';
     if (cur && sel === t) rows += '<div class="pg-row"><div class="t">Sleeping now<span>Since ' + t12(new Date(cur)) + '</span></div><button class="pg-del" data-a="cur" aria-label="Cancel this sleep">Cancel</button></div>';
     en.innerHTML = '<div class="k"><span>' + (sel === t ? 'Today' : sd.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' })) + '</span><span>Woke up this day</span></div><div class="pg-chips">' + chips + '</div>' + (rows || '<div class="pg-empty">No sleep logged for this day.</div>');
     const sc = en.querySelector('.pg-chips'), pr = sc && sc.querySelector('[aria-pressed=true]'); if (pr) sc.scrollLeft = pr.offsetLeft - sc.clientWidth / 2 + pr.offsetWidth / 2;
