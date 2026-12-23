@@ -2086,16 +2086,16 @@ $('wo-save').onclick = async () => {
 // Water: counted in 250 ml units, goal 10 (2.5 L). A glass is 1 unit (250 ml), a hospital bottle is 2 (500 ml). Kept on the phone; each day is sent to the sheet ('water' action: cups, ml, goal) and retried until the sheet accepts it.
 (function () {
   const $ = (id) => document.getElementById(id); if (!$('wt')) return;
-  const BASE = 10, ML = 250, K = 'ft_wt', KU = 'ft_wt_unsent', KH = 'ft_wt_hist', KG = 'ft_wt_goal';
+  const BASE = 10, ML = 250, K = 'ft_wt', KU = 'ft_wt_unsent', KH = 'ft_wt_hist', KG = 'ft_wt_goal', KT = 'ft_wt_time';
   const pad = (n) => String(n).padStart(2, '0'), ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   const rd = (k, f) => { try { return JSON.parse(localStorage.getItem(k) || '') || f; } catch (e) { return f; } };
-  let log = rd(K, {}), unsent = rd(KU, {}), hist = rd(KH, {}), goals = rd(KG, {});
+  let log = rd(K, {}), unsent = rd(KU, {}), hist = rd(KH, {}), goals = rd(KG, {}), times = rd(KT, {});
   let GD = ymd(new Date()), GOAL = Math.max(BASE, goals[GD] || BASE);
   const roll = () => { const t = ymd(new Date()); if (t !== GD) { GD = t; GOAL = Math.max(BASE, goals[t] || BASE); } };
   const gl = (k) => { roll(); return k === GD ? GOAL : goals[k] || BASE; };
   // Goal follows the day's exercise: 2.5 L, plus 250 ml for every ~200 kcal burned (up to +1 L). It only goes up during the day and is kept for each day.
   window.ftWaterKcal = (kcal) => { roll(); const t = GD, ex = Math.min(4, Math.round((+kcal || 0) / 200)), g = Math.max(GOAL, BASE + ex); if (g !== GOAL || goals[t] !== g) { GOAL = g; goals[t] = g; const cut = new Date(); cut.setDate(cut.getDate() - 120); const ck = ymd(cut); Object.keys(goals).forEach((x) => { if (x < ck) delete goals[x]; }); unsent[t] = unsent[t] || (log[t] ? 1 : 0); if (!unsent[t]) delete unsent[t]; save(); paint(); } };
-  const save = () => { try { localStorage.setItem(K, JSON.stringify(log)); localStorage.setItem(KU, JSON.stringify(unsent)); localStorage.setItem(KH, JSON.stringify(hist)); localStorage.setItem(KG, JSON.stringify(goals)); } catch (e) {} };
+  const save = () => { try { localStorage.setItem(K, JSON.stringify(log)); localStorage.setItem(KU, JSON.stringify(unsent)); localStorage.setItem(KH, JSON.stringify(hist)); localStorage.setItem(KG, JSON.stringify(goals)); localStorage.setItem(KT, JSON.stringify(times)); } catch (e) {} };
   const L = (u) => +(u * ML / 1000).toFixed(2) + ' L';
   const wave = (y, shift) => { const W = 260, a = 7; let x = -W + shift, p = 'M' + x + ' ' + y;
     for (let k = 0; x < 400; k++, x += W / 2) p += ' Q' + (x + W / 4) + ' ' + (y + (k % 2 ? a : -a)) + ' ' + (x + W / 2) + ' ' + y;
@@ -2119,6 +2119,7 @@ $('wo-save').onclick = async () => {
   let sel = null;
   const DAYN = (d) => d.toLocaleDateString('en-IN', { weekday: 'short' }), SH = (d) => DAYN(d) + ' ' + d.getDate();
   const GL = (on) => '<svg viewBox="0 0 24 28" class="' + (on ? 'on' : '') + '" aria-hidden="true"><path d="M5 3h14l-1.6 20.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8z"/></svg>';
+  const tmv = (x) => { if (!/^\d{1,2}:\d{2}$/.test(x || '')) return ''; let [h, m] = x.split(':').map(Number); const a = h >= 12 ? 'pm' : 'am'; return (h % 12 || 12) + ':' + pad(m) + ' ' + a; };
   function pg() {
     const box = $('wt-pg'), en = $('wt-en'); if (!box || !en) return;
     const now = new Date(), t = ymd(now), days = []; if (!sel) sel = t;
@@ -2143,7 +2144,7 @@ $('wo-save').onclick = async () => {
     const n = log[sel] || 0, h = (hist[sel] || []).slice(), sum = h.reduce((x, y) => x + y, 0), rem = n - sum, sd = new Date(sel + 'T00:00:00');
     let chips = ''; days.slice(7).forEach((x) => { chips += '<button data-k="' + x.k + '" aria-pressed="' + (x.k === sel) + '" class="' + (x.v ? '' : 'no') + '">' + (x.k === t ? 'Today' : SH(x.d)) + '<i></i></button>'; });
     const gs = gl(sel); let gls = ''; for (let g = 0; g < Math.min(n, gs); g++) gls += GL(true); for (let g = Math.min(n, gs); g < gs; g++) gls += GL(false); if (n > gs) gls += '<em>+' + L(n - gs) + '</em>';
-    let rows = ''; h.forEach((u, ix) => { rows += '<div class="pg-row"><div class="t">' + (u === 2 ? 'Bottle 500 ml' : u === 1 ? 'Glass 250 ml' : (u * ML) + ' ml') + '<span>Entry ' + (ix + 1) + '</span></div><button class="pg-del" data-i="' + ix + '" aria-label="Delete this entry">Delete</button></div>'; });
+    let rows = ''; h.forEach((u, ix) => { rows += '<div class="pg-row"><div class="t">' + (u === 2 ? 'Bottle 500 ml' : u === 1 ? 'Glass 250 ml' : (u * ML) + ' ml') + '<span>' + (tmv((times[sel] || [])[ix]) || 'Time not recorded') + '</span></div><button class="pg-del" data-i="' + ix + '" aria-label="Delete this entry">Delete</button></div>'; });
     if (rem > 0) rows += '<div class="pg-row"><div class="t">' + L(rem) + ' logged earlier<span>Total from before, no separate drinks</span></div><button class="pg-del" data-i="r" aria-label="Delete this total">Delete</button></div>';
     en.innerHTML = '<div class="k"><span>' + (sel === t ? 'Today' : sd.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' })) + '</span><span>' + L(n) + ' of ' + L(gl(sel)) + '</span></div><div class="pg-chips">' + chips + '</div><div class="pg-gl" aria-hidden="true">' + gls + '</div>' + (rows || '<div class="pg-empty">No water logged this day.</div>');
     const sc = en.querySelector('.pg-chips'), pr = sc && sc.querySelector('[aria-pressed=true]'); if (pr) sc.scrollLeft = pr.offsetLeft - sc.clientWidth / 2 + pr.offsetWidth / 2;
@@ -2151,8 +2152,8 @@ $('wo-save').onclick = async () => {
   document.addEventListener('click', (e) => {
     const c = e.target.closest('#wt-pg .hit, #wt-en .pg-chips button'); if (c) { sel = c.dataset.k; pg(); return; }
     const b = e.target.closest('#wt-en .pg-del'); if (!b) return; const k = sel || ymd(new Date()), h = hist[k] || [];
-    if (b.dataset.i === 'r') log[k] = Math.max(0, (log[k] || 0) - Math.max(0, (log[k] || 0) - h.reduce((x, y) => x + y, 0))); else { const u = h.splice(+b.dataset.i, 1)[0] || 0; log[k] = Math.max(0, (log[k] || 0) - u); }
-    if (!log[k]) { delete log[k]; delete hist[k]; } unsent[k] = 1; save(); paint(); clearTimeout(change.tm); change.tm = setTimeout(flush, 800); try { navigator.vibrate && navigator.vibrate(25); } catch (x) {}
+    if (b.dataset.i === 'r') log[k] = Math.max(0, (log[k] || 0) - Math.max(0, (log[k] || 0) - h.reduce((x, y) => x + y, 0))); else { const u = h.splice(+b.dataset.i, 1)[0] || 0; if (times[k]) times[k].splice(+b.dataset.i, 1); log[k] = Math.max(0, (log[k] || 0) - u); }
+    if (!log[k]) { delete log[k]; delete hist[k]; delete times[k]; } unsent[k] = 1; save(); paint(); clearTimeout(change.tm); change.tm = setTimeout(flush, 800); try { navigator.vibrate && navigator.vibrate(25); } catch (x) {}
   });
   let busy = false;
   async function flush() {
@@ -2163,9 +2164,9 @@ $('wo-save').onclick = async () => {
     } finally { busy = false; }
   }
   const change = (dv) => { const t = ymd(new Date()), h = hist[t] || (hist[t] = []);
-    if (dv > 0) h.push(dv); else { const last = h.pop() || 1; dv = -Math.min(last, log[t] || 0); }
-    log[t] = Math.max(0, Math.min(40, (log[t] || 0) + dv)); if (!log[t]) { delete log[t]; delete hist[t]; }
-    const cut = new Date(); cut.setDate(cut.getDate() - 120); const ck = ymd(cut); Object.keys(log).forEach((k) => { if (k < ck) delete log[k]; }); Object.keys(hist).forEach((k) => { if (k < ck) delete hist[k]; });
+    const tm = times[t] || (times[t] = []); if (dv > 0) { h.push(dv); const d0 = new Date(); tm[h.length - 1] = pad(d0.getHours()) + ':' + pad(d0.getMinutes()); } else { tm.length = Math.min(tm.length, h.length); tm.splice(h.length - 1, 1); const last = h.pop() || 1; dv = -Math.min(last, log[t] || 0); }
+    log[t] = Math.max(0, Math.min(40, (log[t] || 0) + dv)); if (!log[t]) { delete log[t]; delete hist[t]; delete times[t]; }
+    const cut = new Date(); cut.setDate(cut.getDate() - 120); const ck = ymd(cut); Object.keys(log).forEach((k) => { if (k < ck) delete log[k]; }); Object.keys(hist).forEach((k) => { if (k < ck) { delete hist[k]; delete times[k]; } });
     unsent[t] = 1; save(); paint(); clearTimeout(change.tm); change.tm = setTimeout(flush, 1500); try { navigator.vibrate && navigator.vibrate(25); } catch (e) {} };
   $('wt-add').addEventListener('click', () => change(1));
   $('wt-add2').addEventListener('click', () => change(2));
