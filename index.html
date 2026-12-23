@@ -1996,7 +1996,7 @@ $('wo-save').onclick = async () => {
     if (!cur) { snap(null); cur = new Date().toISOString(); save(); paint(); try { navigator.vibrate && navigator.vibrate(25); } catch (e) {} return; }
     const bed = new Date(cur), now = new Date();
     if ((now - bed) / 3600000 > 14) { openForm(bed, now); return; }   // forgot to press: confirm the wake time by hand
-    const c0 = cur; cur = null; if (put(bed, now, true)) { hist[hist.length - 1].cur = c0; save(); paint(); } else cur = c0;
+    const c0 = cur; cur = null; if (put(bed, now, true)) { hist[hist.length - 1].cur = c0; save(); paint(); } else { snap(null); hist[hist.length - 1].cur = c0; save(); paint(); $('sl-sub').textContent = 'Under 6 min, not saved'; }
   });
   $('sl-man').addEventListener('click', () => { const w = new Date(); w.setMinutes(0, 0, 0); w.setHours(6); const b = new Date(w); b.setDate(b.getDate() - 1); b.setHours(23); if (new Date() < w) w.setDate(w.getDate() - 1), b.setDate(b.getDate() - 1); openForm(b, w); });
   $('sl-undo').addEventListener('click', undo);
